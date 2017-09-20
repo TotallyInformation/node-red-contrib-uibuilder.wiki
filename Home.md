@@ -1,5 +1,9 @@
 Confused? Don't worry, that is my poor writing style not you!
 
+This library makes it very easy to create any number of different web pages from Node-RED. Each of those pages can use and front-end (e.g. client/browser) design and code you like and you can easily add front-end libraries using the node. Or, for simple things, just use JQuery to dynamically display information passed from Node-RED.
+
+<hr>
+
 When you install this node and add it to a flow, you get a new web page created. By default, that is at the url `/uibuilder`.
 
 The page that is created looks pretty naff. But it is illustrating quite a lot. Mainly that you get access to messages sent from Node-RED and can send messages back as well. You don't need to reload the page to see those messages. But you do need to do something to make those messages appear on the page. 
