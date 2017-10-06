@@ -26,8 +26,12 @@ on the same machine as the browser, this will be `http://localhost:1880/uibuilde
 Now you can use the button in the web page to send a message back to Node-RED, the data will appear
 in the debug output pane. Then you can use the Inject node to send a message to the browser.
 
+## Screenshots
+[[/images/uibuilderfe.png|Screenshot of browser window]]
+
 ## Example Flow
 Import this to Node-RED and deploy.
+[[/images/uibuilder-flow.png|Screenshot of flow]]
 ```json
 [{"id":"56888c14.108754","type":"inject","z":"106ba95c.ff91e7","name":"","topic":"","payload":"{\"fred\":\"jim\", \"billy\": 500}","payloadType":"json","repeat":"","crontab":"","once":false,"x":130,"y":160,"wires":[["36210ab8.3e1b76"]]},{"id":"c60764c8.90faa8","type":"debug","z":"106ba95c.ff91e7","name":"uibuilder-debug","active":true,"console":"false","complete":"true","x":480,"y":160,"wires":[]},{"id":"36210ab8.3e1b76","type":"uibuilder","z":"106ba95c.ff91e7","name":"a","url":"uibuilder","fwdInMessages":false,"x":280,"y":160,"wires":[["c60764c8.90faa8"]]}]
 ```
