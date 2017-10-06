@@ -103,6 +103,7 @@ These go in `~/.node-red/uibuilder/uibuilder/src`
             node for details on how to use UIbuilder.
         </p>
         <h2>Dynamic Data (via JQuery)</h2>
+        <p>UIBuilder Front-End Version: <span id="feVersion"></span></p>
         <p>Websocket State: <span id="socketConnectedState"></span></p>
         <p>Messages Received: <span id="msgsReceived"></span></p>
         <p>Control Messages Received: <span id="msgsControl"></span></p>
@@ -198,9 +199,10 @@ $( document ).ready(function() {
     $('#msgsControl').text( uibuilder.get('msgsCtrl') )
     $('#msgsSent').text( uibuilder.get('msgsSent') )
     $('#socketConnectedState').text( uibuilder.get('ioConnected') )
-    
+    $('#feVersion').text( uibuilder.get('version') )
+
     // Turn on debugging
-    uibuilder.set('debug', true)
+    uibuilder.set('debug', false)
     
     // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
     // Note that you can also listen for 'msgsReceived' as they are updated at the same time
@@ -245,6 +247,11 @@ $( document ).ready(function() {
         $('#showCtrlMsg').text(JSON.stringify(uibuilder.get('ctrlMsg')))
     })
 
+    //Manually send a message back to Node-RED after 2 seconds
+    window.setTimeout(function(){
+        console.info('Sending a message back to Node-RED - after 2s delay')
+        uibuilder.send( { 'topic':'uibuilderfe', 'payload':'I am a message sent from the uibuilder front end' } )
+    }, 2000)
 })
 
 // ----- UTILITY FUNCTIONS ----- //
@@ -318,8 +325,8 @@ Normally, you wouldn't have this file in your local `src` folder, it would be pi
 const uibuilder = function () {
     const self  = this
 
-    self.version     = '0.4.0'
-    self.debug       = true
+    self.version     = '0.4.1'
+    self.debug       = false
 
     /** msg object. Const so you cannot replace it.
      * Updated on Socket.IO events.
@@ -408,9 +415,9 @@ const uibuilder = function () {
         self.uiReturn.set('msgsReceived', self.msgsReceived + 1)
 
         // Test auto-response - not really required but useful when getting started
-        if (self.debug) {
-            self.sendMsg({payload: 'From: uibuilderfe - we got a message from you, thanks'})
-        }
+        //if (self.debug) {
+        //    self.send({payload: 'From: uibuilderfe - we got a message from you, thanks'})
+        //}
 
     }) // -- End of websocket receive DATA msg from Node-RED -- //
 
@@ -502,7 +509,7 @@ const uibuilder = function () {
      * NR will generally expect the msg to contain a payload topic
      * @param {object} msgToSend The msg object to send.
      */
-    self.sendMsg = function(msgToSend) {
+    self.send = function(msgToSend) {
         debug && console.info('uibuilderfe: msg sent - Namespace: ' + self.ioNamespace)
         debug && console.dir(msgToSend)
 
@@ -605,7 +612,7 @@ const uibuilder = function () {
         /** Helper fn, Send a message to NR
          * Example: uibuilder.sendMsg({payload:'Hello'})
          */
-        sendMsg : self.sendMsg
+        send : self.send
 
     } // --- End of return callback functions --- //
 
