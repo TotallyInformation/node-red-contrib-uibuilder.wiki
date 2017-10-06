@@ -36,7 +36,7 @@ node in the example flow has its URL set to `moon`.
 
 ### 4. Copy/amend the template files
 You should now have a folder `~/.node-red/uibuilder/moon/src`. You need to copy over the files
-shown below into that folder.
+shown below into that folder. You will be replacing the files that the deployment of the node has copied over for you.
 
 ### 5. Open the uibuilder URL
 In your favourite browser, navigate to the moon url. If you are using default settings and running Node-RED
@@ -44,6 +44,60 @@ on the same machine as the browser, this will be http://localhost:1880/moon.
 
 Now you can use the button in the web page to send a message back to Node-RED, the data will appear
 in the debug output pane. Then you can use the Inject node to send a message to the browser.
+
+### Example Flow
+Import this to Node-RED & deploy.
+```json
+[
+    {
+        "id": "65c207ab.b53e08",
+        "type": "debug",
+        "z": "106ba95c.ff91e7",
+        "name": "moonjs-debug",
+        "active": true,
+        "console": "false",
+        "complete": "true",
+        "x": 480,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "2283ab5e.70d5a4",
+        "type": "uibuilder",
+        "z": "106ba95c.ff91e7",
+        "name": "moonjs",
+        "url": "moon",
+        "fwdInMessages": false,
+        "customFoldersReqd": true,
+        "x": 270,
+        "y": 260,
+        "wires": [
+            [
+                "65c207ab.b53e08"
+            ]
+        ]
+    },
+    {
+        "id": "eb50e622.116878",
+        "type": "inject",
+        "z": "106ba95c.ff91e7",
+        "name": "",
+        "topic": "uibuilder-moon",
+        "payload": "{\"lib\":\"moon\", \"testNum\": 500}",
+        "payloadType": "json",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "x": 130,
+        "y": 260,
+        "wires": [
+            [
+                "2283ab5e.70d5a4"
+            ]
+        ]
+    }
+]
+```
 
 ## Example front-end files
 These go in `~/.node-red/uibuilder/moon/src`
@@ -428,57 +482,4 @@ pre .string { color: green; }
 .boolean { color: blue; }
 .null { color: magenta; }
 .key { color: red; }
-```
-### Flow
-Import this to Node-RED
-```json
-[
-    {
-        "id": "65c207ab.b53e08",
-        "type": "debug",
-        "z": "106ba95c.ff91e7",
-        "name": "moonjs-debug",
-        "active": true,
-        "console": "false",
-        "complete": "true",
-        "x": 480,
-        "y": 260,
-        "wires": []
-    },
-    {
-        "id": "2283ab5e.70d5a4",
-        "type": "uibuilder",
-        "z": "106ba95c.ff91e7",
-        "name": "moonjs",
-        "url": "moon",
-        "fwdInMessages": false,
-        "customFoldersReqd": true,
-        "x": 270,
-        "y": 260,
-        "wires": [
-            [
-                "65c207ab.b53e08"
-            ]
-        ]
-    },
-    {
-        "id": "eb50e622.116878",
-        "type": "inject",
-        "z": "106ba95c.ff91e7",
-        "name": "",
-        "topic": "uibuilder-moon",
-        "payload": "{\"lib\":\"moon\", \"testNum\": 500}",
-        "payloadType": "json",
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "x": 130,
-        "y": 260,
-        "wires": [
-            [
-                "2283ab5e.70d5a4"
-            ]
-        ]
-    }
-]
 ```
