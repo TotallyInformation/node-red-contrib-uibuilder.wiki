@@ -299,8 +299,8 @@ Normally, you wouldn't have this file in your local `src` folder, it would be pi
  *       .sendMsg               - Shortcut to send a msg back to Node-RED manually
  *     Attributes with change events (only accessible via .get method except for msg)
  *       .msg          - Copy of the last msg sent from Node-RED over Socket.IO
- *       .sendMsg      - Copy of the last msg sent by us to Node-RED
- *       .ctrlMsg      - Copy of the last control msg received by us from Node-RED
+ *       .send         - Copy of the last msg sent by us to Node-RED
+ *       .ctrlMsg      - Copy of the last control msg received by us from Node-RED (Types: ['shutdown','server connected'])
  *       .msgsReceived - How many standard messages have we received
  *       .msgsSent     - How many messages have we sent
  *       .msgsCtrl     - How many control messages have we received
@@ -325,7 +325,7 @@ Normally, you wouldn't have this file in your local `src` folder, it would be pi
 const uibuilder = function () {
     const self  = this
 
-    self.version     = '0.4.1'
+    self.version     = '0.4.2'
     self.debug       = false
 
     /** msg object. Const so you cannot replace it.
@@ -450,9 +450,9 @@ const uibuilder = function () {
         */
 
         // Test auto-response
-        if (self.debug) {
-            self.sendMsg({payload: 'We got a control message from you, thanks'})
-        }
+        //if (self.debug) {
+        //    self.send({payload: 'We got a control message from you, thanks'})
+        //}
 
     }) // -- End of websocket receive CONTROL msg from Node-RED -- //
 
