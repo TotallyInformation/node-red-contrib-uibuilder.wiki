@@ -202,7 +202,7 @@ $( document ).ready(function() {
     $('#feVersion').text( uibuilder.get('version') )
 
     // Turn on debugging
-    uibuilder.set('debug', false)
+    uibuilder.set('debug', true)
     
     // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
     // Note that you can also listen for 'msgsReceived' as they are updated at the same time
