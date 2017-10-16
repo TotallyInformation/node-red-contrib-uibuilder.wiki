@@ -128,13 +128,16 @@ These go in `~/.node-red/uibuilder/uibuilder/src`
     <!-- OPTIONAL: JQuery can be removed if not required -->
     <script src="vendor/jquery/dist/jquery.min.js"></script>
     <!-- REQUIRED: Sets up Socket listeners and the msg object -->
-    <script src="uibuilderfe.js"></script>
+    <script src="uibuilderfe.min.js"></script>
     <!-- OPTIONAL: You probably want this. Put your custom code here -->
     <script src="index.js"></script>
 
 </body>
 </html>
 ```
+
+Note that you can use uibuilderfe.js if you want to be able to debug my front-end library more easily.
+
 ### index.css
 ```css
 body {font-family: sans-serif;}
@@ -191,8 +194,6 @@ div, p, code { margin:0.3em; padding: 0.3em;}
  *       .ioNamespace - Get the namespace from the current URL
  *       .ioPath      - make sure client uses Socket.IO version from the uibuilder module (using path)
  *       .ioTransport - ['polling', 'websocket']
- *
- *   makeMeAnObject(thing, attribute='payload') - Utility function: make sure that 'thing' is an object
  */
 
 // When JQuery is ready, update
@@ -205,7 +206,7 @@ $( document ).ready(function() {
     $('#feVersion').text( uibuilder.get('version') )
 
     // Turn on debugging (default is off)
-    uibuilder.debug(true)
+    //uibuilder.debug(true)
     
     // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
     // Note that you can also listen for 'msgsReceived' as they are updated at the same time
