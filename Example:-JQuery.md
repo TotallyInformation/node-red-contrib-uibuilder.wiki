@@ -13,18 +13,22 @@ Open a terminal/command prompt, cd to `~/.node-red` (most platforms including Wi
 After restarting Node-RED, import the flow given below and deploy. Note that the instance of the uibuilder
 node in the example flow has its URL set to `uibuilder` which is the default.
 
-### 3. Copy/amend the template files
-You should now have a folder `~/.node-red/uibuilder/uibuilder/src`. You need to copy over the files
-shown below into that folder. You will be replacing the files that the deployment of the node has copied over for you.
+### 3. Amend the template files
+You should now have a folder `~/.node-red/uibuilder/uibuilder/src`. The deployment of the node instance has copied over the template index.(html|js|css) files for you. You can now edit those to meet your own requirements. This example assumes you are using the originals.
 
-Note that you are generally better off using the default master files rather than the ones here as those are more likely to be the latest versions.
+If you want to update to the latest master template files, simply delete or rename your copies and force a redeployment of the node.
 
 ### 4. Open the uibuilder URL
 In your favourite browser, navigate to the `/uibuilder` url. If you are using default settings and running Node-RED
 on the same machine as the browser, this will be `http://localhost:1880/uibuilder`.
 
-Now you can use the button in the web page to send a message back to Node-RED, the data will appear
-in the debug output pane. Then you can use the Inject node to send a message to the browser.
+The JQuery example doesn't currently have a button to send a message back to Node-RED but you can open your browser's developer console and type in something like:
+
+```javascript
+uibuilder.send( {payload: 'What a breeze!'} )
+```
+
+The msg should then appear in the debug window of Node-RED.
 
 ## Screenshots
 [[/images/uibuilderfe.png|Screenshot of browser window]]
