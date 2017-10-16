@@ -1,4 +1,4 @@
-Here is an example using RIOT with uibuilder to show values from MQTT (or elsewhere) and send on messages using a switch and select box.
+Here is an example using RIOT with uibuilder to show values from MQTT (or elsewhere) and send on messages from a switch and select box.
 
 In the dependencies section of `~/.node-red/package.json` add (along with whatever you normally have):
 ```
