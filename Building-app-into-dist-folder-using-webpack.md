@@ -53,7 +53,8 @@ var webpackJQueryPluginConf = new webpack.ProvidePlugin({
 
 module.exports = {
   entry: [
-    './uibuilder/' + url + '/src/index.js'
+    './uibuilder/' + url + '/src/index.js',
+    'normalize.css'
   ],
   output: {
       path: path.resolve(__dirname, 'uibuilder/' + url + '/dist'),
@@ -79,6 +80,12 @@ module.exports = {
         test: /\.css$/,
         exclude: /node_modules/,
         loader: 'style-loader!css-loader'
+      },
+      {
+        // this is necessary as normally we do not want css from node modules
+        // so for normalize.css have to include an explicit rule
+        test: /normalize.css$/,
+        loader: 'style-loader!css-loader'
       }
     ]
   }
@@ -93,6 +100,7 @@ Make a copy of `index.html` (in the `uibuilder/wptest/src` folder) and call it `
     <script src="vendor/jquery/dist/jquery.min.js"></script>
     <script src="uibuilderfe.min.js"></script>
     <script src="index.js"></script>
+    <link rel="stylesheet" href="vendor/normalize.css/normalize.css">
 ```
 Those are no longer required as those will all be bundled into `bundle.min.js`
 
