@@ -104,7 +104,13 @@ Make a copy of `index.html` (in the `uibuilder/wptest/src` folder) and call it `
 ```
 Those are no longer required as those will all be bundled into `bundle.min.js`
 
-This aspect is a bit of an issue. It is necessary to keep the original index.html for when the page is being displayed from the src folder rather than dist. It does mean that there are two versions to maintain. Looking at this problem is on the todo list.
+If using uibuilder version 0.4.7 or above then also remove the line
+```
+    <script src="/uibuilder/socket.io/socket.io.js"></script>
+```
+as socket.io client will automatically be bundled in.
+
+Having to have two versions of index.html is a bit of an issue. It is necessary to keep the original index.html for when the page is being displayed from the src folder rather than dist, so there are two versions to maintain. Looking at this problem is on the todo list.
 
 Add to the front of `index.js`
 ```
@@ -139,7 +145,5 @@ Todo:
 * Add riot specific build instructions.
 * Cope with multiple uibuilder pages.
 * Try to improve the requirement for multiple index.html
-* Bundle normalize.css
-* Bundle socket.io.js
 
 
