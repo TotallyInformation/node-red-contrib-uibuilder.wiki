@@ -371,4 +371,68 @@ One issue that had to be overcome is that when the browser is refreshed or initi
 
 If anyone who knows more about css than I do would like to provide the css for a fancier looking switch then please do.
 
+### Experimental - Add tags dynamically
+
+This covers some experiments that allow tags to be added dynamically from the node-red flow by sending messages to the uibuilder node. This is not adding new **types** of tags, just adding instances of existing tags to the page at run time.
+
+This is accomplished using the placeholder node type, so the first thing to do is to add this to the file `dashboard-tags.tag`.
+```
+!--
+  This is a placeholder tag within which a tag of any type may be instantiated
+  at run time by sending the uibuilder node a message.
+  Configure the placeholder tag with a topic that the message will have and
+  in the message set that topic and the payload to and object containing the
+  key "tagtype" set to the type of tag to be instantiated. Any other attributes
+  in the payload will be passed on to the instantiated type.
+  For example include in the application
+  <placeholder topic="ph001"></placeholder>
+  then send it a message
+  {topic: "ph001", payload: {tagtype: "dblt-value", topic: "topic/one"}}
+  If another message with topic ph001 is passed to the uibuilder node then
+  the existing dynamic tag will be removed and a new one created as defined by
+  the new message.
+-->
+<placeholder>
+  <script>
+    var mounted = false
+    var tag = null
+    this.on('update', function() {
+      var msg = uibuilder.get("msg")
+      if (msg.topic == opts.topic) {
+        if (this.mounted) {
+          this.root.removeChild(this.root.childNodes[0])
+          this.mounted = false
+        }
+        tag = document.createElement(msg.payload.tagtype)
+        var payload = msg.payload
+        for (var k in payload) {
+          if (payload.hasOwnProperty(k)) {
+            if (payload[k] !== "tag") {
+              tag.setAttribute(k, payload[k])
+            }
+          }
+        }
+        this.root.appendChild(tag)
+        riot.mount(tag, msg.payload.tagtype)
+        this.mounted = true
+      }
+    })
+  </script>
+</placeholder>
+```
+The comments at the front explain (hopefully) reasonable well how to use it. To demonstrate its use add this to `application-tags.tag` before the closure of the app div.
+```
+    <p>Placeholder ph001:</p>
+    <placeholder topic="ph001"></placeholder>
+    <p>Placeholder ph002:</p>
+    <placeholder topic="ph002"></placeholder>
+```
+and use this flow
+```json
+[{"id":"7be939b5.af86c8","type":"uibuilder","z":"251597c3.8396e8","name":"","topic":"","url":"home","fwdInMessages":false,"allowScripts":false,"allowStyles":false,"debugFE":false,"x":310.5,"y":163,"wires":[["dbee3905.275c7"]]},{"id":"e52b1aa4.1090e8","type":"inject","z":"251597c3.8396e8","name":"topic/one On","topic":"topic/one","payload":"On","payloadType":"str","repeat":"3","crontab":"","once":false,"x":401,"y":309,"wires":[["738e30b9.71b4e"]]},{"id":"b42be742.a8c12","type":"inject","z":"251597c3.8396e8","name":"topic/one Off","topic":"topic/one","payload":"Off","payloadType":"str","repeat":"5","crontab":"","once":false,"x":405,"y":340,"wires":[["738e30b9.71b4e"]]},{"id":"dbee3905.275c7","type":"switch","z":"251597c3.8396e8","name":"","property":"command","propertyType":"msg","rules":[{"t":"null"},{"t":"else"}],"checkall":"true","outputs":2,"x":448.5,"y":163,"wires":[["738e30b9.71b4e","c3d15ed.7ce93a"],["4f0391b0.b04868"]]},{"id":"4f0391b0.b04868","type":"function","z":"251597c3.8396e8","name":"Topic repeater","func":"// Given messages containing topic/payload values this saves the latest payload for each topic\n// and passes the message on.\n// If it receives a message with msg.command set to 'reload' it retransmits each saved pair as\n// individual messages.\n// If it receives a message with msg.command set to 'reset' it removes all saved data\nif (msg.command && msg.command === 'reload') {\n    // a reload message so re-send all messages saved\n    var keys = context.keys();\n    for (var i = 0; i < keys.length; i++) {\n        node.send({topic: keys[i], payload: context.get(keys[i])});\n    }\n    msg = null;\n} else if (msg.command && msg.command === 'reset') {\n    // a reset command so remove all saved messages\n    var keys = context.keys();\n    for (var i = 0; i < keys.length; i++) {\n        context.set(keys[i], undefined);\n    }\n    msg= null;\n} else {\n    // a normal message so add/update the payload for this topic, provided there is a topic\n    if (msg.topic) {\n        context.set(msg.topic, msg.payload);\n    }\n}\n// pass on the message unless it has been nulled\nreturn msg;\n","outputs":"1","noerr":0,"x":338.5,"y":265,"wires":[["7be939b5.af86c8"]]},{"id":"1bceb41a.73e694","type":"inject","z":"251597c3.8396e8","name":"topic/two 123.456","topic":"topic/two","payload":"123.456","payloadType":"num","repeat":"","crontab":"","once":false,"x":413,"y":395,"wires":[["738e30b9.71b4e"]]},{"id":"faab15e6.f82ec8","type":"inject","z":"251597c3.8396e8","name":"topic/two -73.5","topic":"topic/two","payload":"-73.5","payloadType":"num","repeat":"","crontab":"","once":false,"x":403,"y":427,"wires":[["738e30b9.71b4e"]]},{"id":"1c8cf52.85b7a0b","type":"link in","z":"251597c3.8396e8","name":"Simulated  MQTT In","links":["738e30b9.71b4e"],"x":83.5,"y":264,"wires":[["4f0391b0.b04868"]]},{"id":"738e30b9.71b4e","type":"link out","z":"251597c3.8396e8","name":"Simulated MQTT Out","links":["1c8cf52.85b7a0b"],"x":737.5,"y":136,"wires":[]},{"id":"a4c7955b.911278","type":"comment","z":"251597c3.8396e8","name":"Simulated MQTT Out","info":"","x":664.5,"y":184,"wires":[]},{"id":"1911ff6b.e20249","type":"comment","z":"251597c3.8396e8","name":"Simulated MQTT In","info":"","x":95,"y":209,"wires":[]},{"id":"e35e46f3.62c5d8","type":"inject","z":"251597c3.8396e8","name":"ph001, dblt-value, topic/one","topic":"ph001","payload":"{\"tagtype\":\"dblt-value\",\"topic\":\"topic/one\"}","payloadType":"json","repeat":"","crontab":"","once":false,"x":426,"y":489,"wires":[["738e30b9.71b4e"]]},{"id":"d2fc81e1.c67a4","type":"inject","z":"251597c3.8396e8","name":"ph001, dblt-switch, topic/one","topic":"ph001","payload":"{\"tagtype\":\"dblt-switch\",\"topic\":\"topic/one\"}","payloadType":"json","repeat":"","crontab":"","once":false,"x":428,"y":521,"wires":[["738e30b9.71b4e"]]},{"id":"a425e584.4a747","type":"inject","z":"251597c3.8396e8","name":"ph002, dblt-value, topic/two","topic":"ph002","payload":"{\"tagtype\":\"dblt-value\",\"topic\":\"topic/two\",\"extras\":\"somestring\"}","payloadType":"json","repeat":"","crontab":"","once":false,"x":710,"y":485,"wires":[["738e30b9.71b4e"]]}]
+```
+This provides three extra inject nodes to the flow given earlier. The left hand two inject a dblt-value tag or a dblt-switch tag into placeholder ph001 and the third injects a dblt-value into placeholder ph002
+
+I have not implemented the emptying of a placeholder yet, and there is an issue with the fact that after instantiating the tag no value will appear until the next message with a value for that tag is provided. These should be addressed shortly.
+
 Colin Law
