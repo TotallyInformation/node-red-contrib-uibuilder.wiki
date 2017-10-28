@@ -1,4 +1,6 @@
-This is a slightly more advanced example than the basic MoonJS one. The installation and setup is the same, use the following files:
+This is a slightly more advanced example than the basic MoonJS one. The installation and setup is the same, use the following files.
+
+Note that processing of updated from Node-RED happens in the `mounted` hook. That is one way of setting up the change processes. Feel free to think up other ways and add them to the WIKI!
 
 # index.html
 ```html
