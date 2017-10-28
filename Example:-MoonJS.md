@@ -175,24 +175,19 @@ These go in `~/.node-red/uibuilder/moon/src`
         
     </div>
 
-    <!-- <script>
-        // Progressive web app needs a service worker - @see https://github.com/GoogleChromeLabs/airhorn/tree/master/app
-        if('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('serviceworker.js', { scope: window.location.pathname })
-                .then(function(registration) {
-                    console.log('Service Worker Registered')
-                })
-            navigator.serviceWorker.ready.then(function(registration) {
-                console.log('Service Worker Ready')
-            })
-        }
-    </script> -->
-    <!-- Socket.IO is loaded only once for all instances -->
+    <!-- These MUST be in the right order. Note no leading / -->
+    <!-- REQUIRED: Socket.IO is loaded only once for all instances
+                   Without this, you don't get a websocket connection -->
     <script src="/uibuilder/socket.io/socket.io.js"></script>
     <!-- Note no leading / -->
+    <!-- OPTIONAL: JQuery can be removed if not required -->
     <!-- <script src="vendor/jquery/dist/jquery.min.js"></script> -->
+    <!-- REQUIRED: Sets up Socket listeners and the msg object -->
     <script src="vendor/moonjs/dist/moon.min.js"></script>    <!-- //prod version -->
     <!-- <script src="vendor/moonjs/dist/moon.js"></script>   //dev version -->
+    <!-- <script src="uibuilderfe.js"></script>   //dev version -->
+    <script src="uibuilderfe.min.js"></script> <!--    //prod version -->
+    <!-- OPTIONAL: You probably want this. Put your custom code here -->
     <script src="index.js"></script>
 
 </body>
@@ -221,255 +216,126 @@ These go in `~/.node-red/uibuilder/moon/src`
  * It has been changed to remove JQuery but use MoonJS
  */
 
-const debug = true,
-      ioChannels = {control: 'uiBuilderControl', client: 'uiBuilderClient', server: 'uiBuilder'},
-      msgCounter = {control: 0, sent: 0, data: 0},
-      //cookies = [],
-      retryMs = 2000 // retry ms period for manual socket reconnections workaround
-
-var timerid,
-    msg = {},
-    ioNamespace = '', // '/' + readCookie('uibuilder-namespace'),
-    socket
-
-// Get the namespace from the current URL rather than a cookie which seems unreliable
-// if last element is '', take [-1]
-var u = window.location.pathname.split('/')
-ioNamespace = u.pop()
-if (ioNamespace === '') ioNamespace = u.pop()
-// Socket.IO namespace HAS to start with a leading slash
-ioNamespace = '/' + ioNamespace
-
-debug && console.log('IO Namespace: ' + ioNamespace)
-
-// Create the socket - make sure client uses Socket.IO version from the uibuilder module (using path)
-socket = io(ioNamespace, {
-    path: '/uibuilder/socket.io',
-    transports: ['polling', 'websocket']
-})
+"use strict";
 
 // Attach a Moon instance to html element with id "app"
 const app1 = new Moon({
     el: "#app",
     data: {
-        startMsg: "Moon has started, waiting for messages",
-        counterBtn: 0,
+        startMsg    : "Moon has started, waiting for messages",
+        feVersion   : '',
+        counterBtn  : 0,
         msgsReceived: 0,
-        msgsControl: 0,
-        msgsSent:0,
-        msgRecvd: '[Nothing]',
-        msgSent: '[Nothing]'
-    },
+        msgsControl : 0,
+        msgsSent    : 0,
+        msgRecvd    : '[Nothing]',
+        msgSent     : '[Nothing]',
+        msgCtrl     : '[Nothing]',
+        inputText   : ''
+    }, // --- End of data --- //
     computed: {
         hLastRcvd: {
             get: function() {
                 const msgRecvd = this.get('msgRecvd')
                 if (typeof msgRecvd === 'string') return 'Last Message Received = ' + msgRecvd
-                else return 'Last Message Received = ' + syntaxHighlight(msgRecvd)
+                else return 'Last Message Received = ' + this.callMethod('syntaxHighlight', [msgRecvd])
             }
         },
         hLastSent: {
             get: function() {
                 const msgSent = this.get('msgSent')
                 if (typeof msgSent === 'string') return 'Last Message Sent = ' + msgSent
-                else return 'Last Message Sent = ' + syntaxHighlight(msgSent)
+                else return 'Last Message Sent = ' + this.callMethod('syntaxHighlight', [msgSent])
+            }
+        },
+        hMsgCtrl: {
+            get: function() {
+                const msgCtrl = this.get('msgCtrl')
+                if (typeof msgCtrl === 'string') return 'Last Message Sent = ' + msgCtrl
+                //else return 'Last Message Sent = ' + this.callMethod('syntaxHighlight', [msgCtrl])
+                else return 'Last Message Sent = ' + JSON.stringify(msgCtrl)
             }
         }
-    },
+    }, // --- End of computed --- //
     methods: {
-      increment: function() {
-        // Increment the count by one
-        this.set('counterBtn', this.get('counterBtn') + 1);
-        sendMsg( { topic: msg.topic, payload: { 'type': 'counterBtn', 'data': this.get('counterBtn') } } )
-      }
-    }
-});
-
-// When the socket is connected .................
-socket.on('connect', function() {
-    debug && console.log('SOCKET CONNECTED - Namespace: ' + ioNamespace)
-
-    // Reset any reconnect timers
-    if (timerid) {
-        window.clearTimeout(timerid)
-        retryMs = 2000
-        timerid = null
-    }
-
-    // When Node-RED uibuilder template node sends a msg over Socket.IO...
-    socket.on(ioChannels.server, function(receivedMsg) {
-        debug && console.info('uibuilder:socket.connect:socket.on.data - msg received - Namespace: ' + ioNamespace)
-        debug && console.dir(receivedMsg)
-
-        // Make sure that msg is an object & not null
-        if ( receivedMsg === null ) {
-            receivedMsg = {}
-        } else if ( typeof receivedMsg !== 'object' ) {
-            receivedMsg = { 'payload': receivedMsg }
-        }
-
-        // Save the msg for further processing
-        msg = receivedMsg
-
-        // Track how many messages have been received
-        msgCounter.data++
-
-        // update the UI
-        app1.set( 'msgRecvd', msg)
-        app1.set('msgsReceived', msgCounter.data);
+        increment: function() {
+            // Increment the count by one
+            this.set('counterBtn', this.get('counterBtn') + 1)
+            let topic = (this.get('msgRecvd')).topic || 'uibuilder/moon'
+            uibuilder.send( { 'topic': topic, 'payload': { 'type': 'counterBtn', 'btnCount': this.get('counterBtn'), 'message': this.get('inputText') } } )
+        },
+        // return formatted HTML version of JSON object
+        syntaxHighlight: function(json) {
+            json = JSON.stringify(json, undefined, 4)
+            json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                var cls = 'number'
+                if (/^"/.test(match)) {
+                    if (/:$/.test(match)) {
+                        cls = 'key'
+                    } else {
+                        cls = 'string'
+                    }
+                } else if (/true|false/.test(match)) {
+                    cls = 'boolean'
+                } else if (/null/.test(match)) {
+                    cls = 'null'
+                }
+                return '<span class="' + cls + '">' + match + '</span>'
+            })
+        } // --- End of syntaxHighlight --- //
+    }, // --- End of methods --- //
+    hooks: { // Available hooks: init,mounted,updated,destroyed
         
-        // TODO: Add a check for a pre-defined global function here
-        //       to make it easier for users to add their own code
-        //       to process receipt of new msg
-        //       OR MAYBE use msg.prototype to add a function?
+        mounted: function(){
+            console.debug('app mounted - setting up uibuilder watchers')
 
-        // Test auto-response - not really required but useful when getting started
-        //if (debug) {
-        //    sendMsg({payload: 'We got a message from you, thanks'})
-        //}
+            this.set( 'feVersion', uibuilder.get('version'))
 
-    }) // -- End of websocket receive DATA msg from Node-RED -- //
+            // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
+            // Note that you can also listen for 'msgsReceived' as they are updated at the same time
+            // but newVal relates to the attribute being listened to.
+            uibuilder.onChange('msg', function(newVal){
+                console.info('property msg changed!', newVal)
+                app1.set( 'msgRecvd', newVal)
+            })
+            // As noted, we could get the msg here too
+            uibuilder.onChange('msgsReceived', function(newVal){
+                console.info('New msg sent FROM Node-RED over Socket.IO. Total Count: ', newVal)
+                app1.set( 'msgsReceived', newVal)
+            })
 
-    // Receive a CONTROL msg from Node-RED
-    socket.on(ioChannels.control, function(receivedCtrlMsg) {
-        debug && console.info('uibuilder:socket.connect:socket.on.control - msg received - Namespace: ' + ioNamespace)
-        debug && console.dir(receivedCtrlMsg)
+
+            // If a message is sent back to Node-RED
+            uibuilder.onChange('sentMsg', function(newVal){
+                console.info('property sentMsg changed!', newVal)
+                app1.set( 'msgSent', newVal)
+            })
+            uibuilder.onChange('msgsSent', function(newVal){
+                console.info('New msg sent TO Node-RED over Socket.IO. Total Count: ', newVal)
+                app1.set('msgsSent', newVal )
+            })
 
 
-        // Make sure that msg is an object & not null
-        if ( receivedCtrlMsg === null ) {
-            receivedCtrlMsg = {}
-        } else if ( typeof receivedCtrlMsg !== 'object' ) {
-            receivedCtrlMsg = { 'payload': receivedCtrlMsg }
-        }
+            // If we receive a control message from Node-RED
+            uibuilder.onChange('ctrlMsg', function(newVal){
+                console.info('property msgCtrl changed!', newVal)
+                app1.set( 'msgCtrl', newVal)
+            })
+            uibuilder.onChange('msgsCtrl', function(newVal){
+                console.info('New CONTROL msg sent FROM Node-RED over Socket.IO. Total Count: ', newVal)
+                app1.set('msgsControl', newVal )
+            })
 
-        msgCounter.control++
+            // If Socket.IO connects/disconnects
+            uibuilder.onChange('ioConnected', function(newVal){
+                console.info('Socket.IO Connection Status Changed: ', newVal)
+                app1.set('socketConnectedState', newVal )
+            })
 
-        // Update UI
-        app1.set('msgsControl', msgCounter.control);
-
-        switch(receivedCtrlMsg.type) {
-            case 'shutdown':
-                // We are shutting down
-                break
-            case 'connected':
-                // We are connected to the server
-                break
-            default:
-                // Anything else
-        }
-
-        // Test auto-response
-        //if (debug) {
-        //    sendMsg({payload: 'We got a control message from you, thanks'})
-        //}
-
-    }) // -- End of websocket receive CONTROL msg from Node-RED -- //
-
-}) // --- End of socket connection processing ---
-
-// When the socket is disconnected ..............
-socket.on('disconnect', function(reason) {
-    // reason === 'io server disconnect' - redeploy of Node instance
-    // reason === 'transport close' - Node-RED terminating
-    debug && console.log('SOCKET DISCONNECTED - Namespace: ' + ioNamespace + ', Reason: ' + reason)
-
-    // A workaround for SIO's failure to reconnect after a NR redeploy of the node instance
-    if ( reason === 'io server disconnect' ) {
-        if (timerid) window.clearTimeout(timerid) // we only want one running at a time
-        timerid = window.setTimeout(function(){
-            debug && console.log('Manual SIO reconnect attempt, timeout: ' + retryMs)
-            socket.connect() // Try to reconnect
-            retryMs = retryMs + 1000 // extend timer for next time round
-        }, retryMs)
-    }
-}) // --- End of socket disconnect processing ---
-
-/* We really don't need these, just for interest
-    socket.on('connect_error', function(err) {
-        debug && console.log('SOCKET CONNECT ERROR - Namespace: ' + ioNamespace + ', Reason: ' + err.message)
-        //console.dir(err)
-    }) // --- End of socket connect error processing ---
-    socket.on('connect_timeout', function(data) {
-        debug && console.log('SOCKET CONNECT TIMEOUT - Namespace: ' + ioNamespace)
-        console.dir(data)
-    }) // --- End of socket connect timeout processing ---
-    socket.on('reconnect', function(attemptNum) {
-        debug && console.log('SOCKET RECONNECTED - Namespace: ' + ioNamespace + ', Attempt #: ' + attemptNum)
-    }) // --- End of socket reconnect processing ---
-    socket.on('reconnect_attempt', function(attemptNum) {
-        debug && console.log('SOCKET RECONNECT ATTEMPT - Namespace: ' + ioNamespace + ', Attempt #: ' + attemptNum)
-    }) // --- End of socket reconnect_attempt processing ---
-    socket.on('reconnecting', function(attemptNum) {
-        debug && console.log('SOCKET RECONNECTING - Namespace: ' + ioNamespace + ', Attempt #: ' + attemptNum)
-    }) // --- End of socket reconnecting processing ---
-    socket.on('reconnect_error', function(err) {
-        debug && console.log('SOCKET RECONNECT ERROR - Namespace: ' + ioNamespace + ', Reason: ' + err.message)
-        //console.dir(err)
-    }) // --- End of socket reconnect_error processing ---
-    socket.on('reconnect_failed', function(data) {
-        debug && console.log('SOCKET RECONNECT FAILED - Namespace: ' + ioNamespace)
-        console.dir(data)
-    }) // --- End of socket reconnect_failed processing ---
-    socket.on('ping', function() {
-        debug && console.log('SOCKET PING - Namespace: ' + ioNamespace)
-    }) // --- End of socket ping processing ---
-    socket.on('pong', function(data) {
-        debug && console.log('SOCKET PONG - Namespace: ' + ioNamespace + ', Data: ' + data)
-    }) // --- End of socket pong processing ---
-*/
-
-// ----- UTILITY FUNCTIONS ----- //
-// send a msg back to Node-RED, NR will generally expect the msg to contain a payload topic
-var sendMsg = function(msgToSend) {
-    debug && console.info('uibuilder:msg sent - Namespace: ' + ioNamespace)
-    debug && console.dir(msgToSend)
-
-    // Track how many messages have been sent
-    msgCounter.sent++
-
-    app1.set( 'msgSent', msgToSend)
-    app1.set( 'msgsSent', msgCounter.sent )
-
-    socket.emit(ioChannels.client, msgToSend)
-} // --- End of Send Msg Fn --- //
-
-// return formatted HTML version of JSON object
-function syntaxHighlight(json) {
-    json = JSON.stringify(json, undefined, 4)
-    json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
-        var cls = 'number';
-        if (/^"/.test(match)) {
-            if (/:$/.test(match)) {
-                cls = 'key';
-            } else {
-                cls = 'string';
-            }
-        } else if (/true|false/.test(match)) {
-            cls = 'boolean';
-        } else if (/null/.test(match)) {
-            cls = 'null';
-        }
-        return '<span class="' + cls + '">' + match + '</span>';
-    });
-}
-
-function readCookie(name,c,C,i){
-    // @see http://stackoverflow.com/questions/5639346/what-is-the-shortest-function-for-reading-a-cookie-by-name-in-javascript
-    if(cookies.length > 0){ return cookies[name]; }
-
-    c = document.cookie.split('; ');
-    cookies = {};
-
-    for(i=c.length-1; i>=0; i--){
-        C = c[i].split('=');
-        cookies[C[0]] = C[1];
-    }
-
-    return cookies[name];
-}
-// ----------------------------- //
+        } // --- End of mounted hook --- //
+    } // --- End of hooks --- //
+}) // --- End of app1 --- //
 
 // EOF
 ```
