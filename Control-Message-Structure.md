@@ -12,7 +12,12 @@ But other properties can be added as required.
 
 Initially, only 2 control messages have been used. 
 - type = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. This message includes an extra property `"debug": <boolean>`
+
 - type = `shutdown` (**server** -> _client_): Sent when the node instance is either redeployed or removed from Node-RED.
+
+- type = `client disconnect`
+
+- type = `socket error`
 
 # Questions
 Please add any questions you want answering here - please start them with your initials
