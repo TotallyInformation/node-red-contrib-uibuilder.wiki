@@ -10,14 +10,28 @@ The general structure of a control message is:
 ```
 But other properties can be added as required.
 
-Initially, only 2 control messages have been used. 
-- type = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. This message includes an extra property `"debug": <boolean>`
+Initially, only 2 control messages have been used. Two more have now been added. Each of these is (v0.4.8+) copied to output port 2 - you will need debug nodes to show the whole msg as msg.payload is not used. msg.topic is also added from the last input msg or from the node itself.
+- type = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. 
+  Additional properties:
+
+  - `"debug": <boolean>` - tells the client whether uibuilderfe.js should use debug mode or not
+  - `"_socketId": socket.id` - ensures control msg only sent to the correct client
 
 - type = `shutdown` (**server** -> _client_): Sent when the node instance is either redeployed or removed from Node-RED.
 
-- type = `client disconnect`
+- type = `client disconnect` (**server** only)
+  Additional properties:
 
-- type = `socket error`
+  - `"_socketId": socket.id` - so we know which client disconnected
+  - `"reason": <string>` - The disconnection reason
+
+- type = `socket error` (**server** only)
+  Additional properties:
+
+  - `"_socketId": socket.id` - so we know which client errored
+  - `"error": <string>` - The error
+
+While no control messages are currently sent from the client to the server, you can do this manually by using `uibuilder.sendCtrl(msg)`
 
 # Questions
 Please add any questions you want answering here - please start them with your initials
