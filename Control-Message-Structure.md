@@ -35,7 +35,16 @@ While no control messages are currently sent from the client to the server, you 
 
 Note that if you reload a connected client page, you get a disconnect msg followed by a connect **but** they have different client ids because Socket.IO assigns a new one on connect.
 
-# Questions
+# What to use control messages for
+Some ideas
+
+- Send standard information to new client connections
+- Keep track of utilisation of your web app (analytics, charging, ...)
+- Send alerts if too many clients connect (or too few)
+
+# Questions, thoughts and ideas for future design
+
+## Questions
 Please add any questions you want answering here - please start them with your initials
 
 - JK: Should the server have a 2nd output port for passing on control messages? OR should they be passed out of the standard port. If using the standard port, should there be an option to turn them on/off? 
@@ -46,7 +55,7 @@ Please add any questions you want answering here - please start them with your i
 - JK: Should the server send out control messages from itself to the chosen output port?
   Generally, I'm assuming that control msgs go from client to server or server to client. Do we, for example, want a control message when the server loses touch with a client?
 
-# Ideas
+## Ideas
 Please add any ideas you have here for further discussion and design. Please start with your initials.
 
 - CDL: Topic cache/repeater in the server. The suggestion is that (optionally) the uibuilder server will save the most recent payload for each topic it receives. Then on receipt of a 'reload' control message from the client it will send messages containing those topics/payloads back to the client. I think it would be useful if there were a short time delay before sending the messages back as under some circumstances the client may send multiple such requests in succession and by waiting then the requests can be combined. Maybe something like 250ms which will not be noticeable to the user. Probably there is a need for the flow to be able to tell the server to clear its cache, presumably by the flow sending a control message to the node. One further point is the the topic/payload messages sent back to the client should be identifiable as reloads rather than original in case the client app needs to know that. Perhaps add a 'uibuilder_reload' attribute to the messages.
