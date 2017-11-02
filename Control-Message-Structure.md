@@ -31,7 +31,9 @@ Initially, only 2 control messages have been used. Two more have now been added.
   - `"_socketId": socket.id` - so we know which client errored
   - `"error": <string>` - The error
 
-While no control messages are currently sent from the client to the server, you can do this manually by using `uibuilder.sendCtrl(msg)` (uibuilderfe v0.4.8+)
+While no control messages are currently sent from the client to the server, you can do this manually by using `uibuilder.sendCtrl(msg)` (uibuilderfe v0.4.8+).
+
+Note that if you reload a connected client page, you get a disconnect msg followed by a connect **but** they have different client ids because Socket.IO assigns a new one on connect.
 
 # Questions
 Please add any questions you want answering here - please start them with your initials
