@@ -31,7 +31,7 @@ Initially, only 2 control messages have been used. Two more have now been added.
   - `"_socketId": socket.id` - so we know which client errored
   - `"error": <string>` - The error
 
-While no control messages are currently sent from the client to the server, you can do this manually by using `uibuilder.sendCtrl(msg)`
+While no control messages are currently sent from the client to the server, you can do this manually by using `uibuilder.sendCtrl(msg)` (uibuilderfe v0.4.8+)
 
 # Questions
 Please add any questions you want answering here - please start them with your initials
