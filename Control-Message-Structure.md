@@ -52,8 +52,6 @@ Please add any questions you want answering here - please start them with your i
   CDL: I suggest the 2nd output port solution. I can't see any reason to not do that, and if the user wants to use the messages then it is simpler if they appear on a different port.
 
   JK: Thanks Colin, I agree.
-- JK: Should the server send out control messages from itself to the chosen output port?
-  Generally, I'm assuming that control msgs go from client to server or server to client. Do we, for example, want a control message when the server loses touch with a client?
 
 ## Ideas
 Please add any ideas you have here for further discussion and design. Please start with your initials.
