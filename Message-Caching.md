@@ -1,5 +1,14 @@
+One issue found is that the front-end page is generally not ready (or even loaded) when messages are already being received by the node instance. In addition, when someone loads a new instance of the front-end, it won't receive any previous messages either. This is especially problematic for dashboards.
 
-# Moved from the [control messages WIKI page](Control-Message-Structure)
+To combat this issue, we need to somehow cache incoming messages and play them forwards to any new client (or one that is reloaded).
+
+This page is for design notes, questions and ideas on the best approach for caching.
+
+## Requirements
+
+- uibuilder has to send control messages when a new client is connected. It also needs to receive control messages from the client when the DOM is loaded since, in some cases, that will happen _after_ uibuilderfe is loaded and run (and hence the websocket connection made).
+
+### Moved from the [control messages WIKI page](Control-Message-Structure)
 
 - CDL: Topic cache/repeater in the server. The suggestion is that (optionally) the uibuilder server will save the most recent payload for each topic it receives. Then on receipt of a 'reload' control message from the client it will send messages containing those topics/payloads back to the client. I think it would be useful if there were a short time delay before sending the messages back as under some circumstances the client may send multiple such requests in succession and by waiting then the requests can be combined. Maybe something like 250ms which will not be noticeable to the user. Probably there is a need for the flow to be able to tell the server to clear its cache, presumably by the flow sending a control message to the node. One further point is the the topic/payload messages sent back to the client should be identifiable as reloads rather than original in case the client app needs to know that. Perhaps add a 'uibuilder_reload' attribute to the messages.
 
