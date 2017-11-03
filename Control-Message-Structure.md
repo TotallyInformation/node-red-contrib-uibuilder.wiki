@@ -56,4 +56,4 @@ Please add any questions you want answering here - please start them with your i
 ## Ideas
 Please add any ideas you have here for further discussion and design. Please start with your initials.
 
-**NOTE**: I've moved the comments on caching to its own page.
+**NOTE**: I've moved the comments on caching to its [own page](Message-Caching).
