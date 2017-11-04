@@ -10,7 +10,8 @@ The general structure of a control message is:
 ```
 But other properties can be added as required.
 
-Initially, only 2 control messages have been used. Two more have now been added. Each of these is (v0.4.8+) copied to output port 2 - you will need debug nodes to show the whole msg as msg.payload is not used. msg.topic is also added from the last input msg or from the node itself.
+Initially, only 2 control messages were used. Three more have now been added. Each of these is (v0.4.8+) copied to output port 2 - you will need debug nodes to show the whole msg as msg.payload is not used. msg.topic is also added from the last input msg or from the node itself.
+
 - type = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. 
 
   Additional properties:
