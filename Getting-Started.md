@@ -32,3 +32,7 @@ Obviously, change the list of packages to your own requirements. The names must 
 The `debug` setting lets you get at detailed logs of what is happening when you use uibuilder. A log file is created at `~/.node-red/uibuilder.log`.
 
 _Note_: As always, `~/.node-red` is shorthand for the folder containing the "userDir" for the user running Node-RED. This may be different if you have changed it in the startup command for running Node-RED.
+
+Now you know the basics and should have a working example. There are a number of different examples in this WIKI. These will help you explore some popular, lightweight, front-end libraries such as MoonJS and Riot. They will also give you an insight to some of the things you need to deal with and how to do so.
+
+The How To pages in this WIKI cover a number of specific challenges such as [making sure new/reloaded client connections get a basic set of data from the server](Message-Caching), [creating a mobile browser app](Use-on-Mobile-Browsers), [sending messages from Node-RED to a specific client](Sending-Messages-to-Specific-Client-Instances) and so on.
