@@ -6,36 +6,36 @@ The control channel is there to keep control information separate to the general
 
 The general structure of a control message is:
 ```json
-{ "type": "<text>" }
+{ "uibuilderCtrl": "<text>" }
 ```
 But other properties can be added as required.
 
 Initially, only 2 control messages were used. Three more have now been added. Each of these is (v0.4.8+) copied to output port 2 - you will need debug nodes to show the whole msg as msg.payload is not used. msg.topic is also added from the last input msg or from the node itself.
 
-- type = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. 
+- uibuilderCtrl = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. 
 
   Additional properties:
 
   - `"debug": <boolean>` - tells the client whether uibuilderfe.js should use debug mode or not
   - `"_socketId": socket.id` - ensures control msg only sent to the correct client
 
-- type = `shutdown` (**server** -> _client_): Sent when the node instance is either redeployed or removed from Node-RED.
+- uibuilderCtrl = `shutdown` (**server** -> _client_): Sent when the node instance is either redeployed or removed from Node-RED.
 
-- type = `client disconnect` (**server** only)
+- uibuilderCtrl = `client disconnect` (**server** only)
 
   Additional properties:
 
   - `"_socketId": socket.id` - so we know which client disconnected
   - `"reason": <string>` - The disconnection reason
 
-- type = `socket error` (**server** only)
+- uibuilderCtrl = `socket error` (**server** only)
 
   Additional properties:
 
   - `"_socketId": socket.id` - so we know which client errored
   - `"error": <string>` - The error
 
-- type = `ready for content` (**client** -> _server_): Indicates the browser client is ready to receive messages from the server.
+- uibuilderCtrl = `ready for content` (**client** -> _server_): Indicates the browser client is ready to receive messages from the server.
   
   (uibuilderfe v0.4.8+) By default, this is sent when the browser's window.load event fires indicating that the DOM is fully loaded as are all of the external resources. For some front-end libraries, even this may be too soon. So you can turn off the default with `uibuilder.utoSendReady(false)` and then send this message yourself - possible at the end of the FE libraries "mounted" event.
 
