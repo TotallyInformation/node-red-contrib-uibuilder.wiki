@@ -19,3 +19,5 @@ Each of those applications can use any front-end (e.g. client/browser) design an
 Each application is given a communications "socket" that lets you very easily send and receive information between the Node-RED server and the application client (in the browser). It uses the same message format that you use in Node-RED itself. In the front-end, the uibuilder library gives you the ability to track when a new `msg` is received so you (or your chosen front-end library) can do something with it.
 
 # Getting Started
+
+See the [Getting Started](Getting-Started) page in this WIKI.
