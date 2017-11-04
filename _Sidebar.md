@@ -4,7 +4,7 @@
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [Structure and types of control messages](Control-Message-Structure)
 - Examples
-  - [Basic JQuery app](Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
+  - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
   - [Basic Riot app](Example:-RiotJS)
   - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
   - [Basic MoonJS app](Example:-MoonJS)
