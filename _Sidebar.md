@@ -1,16 +1,16 @@
-- [In Progress](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Currently-In-Development)
-- [To Do](https://github.com/TotallyInformation/node-red-contrib-uibuilder/blob/master/TODO.md) What's coming up for uibuilder?
-- [Latest Changes](https://github.com/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
-- [Structure and types of control messages](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Control-Message-Structure)
+- [In Progress](Currently-In-Development)
+- [To Do](/TotallyInformation/node-red-contrib-uibuilder/blob/master/TODO.md) What's coming up for uibuilder?
+- [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
+- [Structure and types of control messages](Control-Message-Structure)
 - Examples
-  - [Basic JQuery app](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
-  - [Basic Riot app](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-RiotJS)
-  - [Slightly extended Riot app](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
-  - [Basic MoonJS app](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-MoonJS)
-  - [Slightly extended MoonJS example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example,-MoonJS-with-Mini.CSS)
+  - [Basic JQuery app](Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
+  - [Basic Riot app](Example:-RiotJS)
+  - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
+  - [Basic MoonJS app](Example:-MoonJS)
+  - [Slightly extended MoonJS example](Example,-MoonJS-with-Mini.CSS)
 - How To
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
   - [Cache & Replay Messages](Message-Caching)
-  - [Use with mobile browsers](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Use-on-Mobile-Browsers)
-  - [Use webpack to optimise front-end libraries and code](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Building-app-into-dist-folder-using-webpack)
-  - [How to contribute & coding standards](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/How-to-Contribute-and-Coding-Standards)
+  - [Use with mobile browsers](Use-on-Mobile-Browsers)
+  - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
+  - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
