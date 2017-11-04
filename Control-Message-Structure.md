@@ -12,6 +12,7 @@ But other properties can be added as required.
 
 Initially, only 2 control messages have been used. Two more have now been added. Each of these is (v0.4.8+) copied to output port 2 - you will need debug nodes to show the whole msg as msg.payload is not used. msg.topic is also added from the last input msg or from the node itself.
 - type = `server connected` (**server** -> _client_): Sent when Socket.IO connects to client. 
+
   Additional properties:
 
   - `"debug": <boolean>` - tells the client whether uibuilderfe.js should use debug mode or not
@@ -20,20 +21,35 @@ Initially, only 2 control messages have been used. Two more have now been added.
 - type = `shutdown` (**server** -> _client_): Sent when the node instance is either redeployed or removed from Node-RED.
 
 - type = `client disconnect` (**server** only)
+
   Additional properties:
 
   - `"_socketId": socket.id` - so we know which client disconnected
   - `"reason": <string>` - The disconnection reason
 
 - type = `socket error` (**server** only)
+
   Additional properties:
 
   - `"_socketId": socket.id` - so we know which client errored
   - `"error": <string>` - The error
 
-While no control messages are currently sent from the client to the server, you can do this manually by using `uibuilder.sendCtrl(msg)` (uibuilderfe v0.4.8+).
+- type = `ready for content` (**client** -> _server_): Indicates the browser client is ready to receive messages from the server.
+  
+  (uibuilderfe v0.4.8+) By default, this is sent when the browser's window.load event fires indicating that the DOM is fully loaded as are all of the external resources. For some front-end libraries, even this may be too soon. So you can turn off the default with `uibuilder.utoSendReady(false)` and then send this message yourself - possible at the end of the FE libraries "mounted" event.
 
-Note that if you reload a connected client page, you get a disconnect msg followed by a connect **but** they have different client ids because Socket.IO assigns a new one on connect.
+  Additional properties:
+
+  - `"cache-control": "REPLAY"` - to be used with the companion node [node-red-contrib-infocache](https://github.com/TotallyInformation/node-red-contrib-infocache). This will trigger a replay of all cached messages for this client.
+  - `"_socketId": socket.id` - so we know which client (re)loaded & is ready for messages.
+
+
+You can also send messages manually from the client to the server by using `uibuilder.sendCtrl(msg)` (uibuilderfe v0.4.8+).
+
+Notes:
+
+- If you reload a connected client page, you get a disconnect msg followed by a connect **but** they have different client ids because Socket.IO assigns a new one on connect.
+- On first loading or on reloading a page, you will get a 'ready for content' control message sent from the client after the servers 'connected' message.
 
 # What to use control messages for
 Some ideas
