@@ -16,6 +16,7 @@ Initially, only 2 control messages were used. Three more have now been added. Ea
 
   Additional properties:
 
+  - `"cache-control": "REPLAY"` - to be used with the companion node [node-red-contrib-infocache](https://github.com/TotallyInformation/node-red-contrib-infocache). This will trigger a replay of all cached messages for this client.
   - `"debug": <boolean>` - tells the client whether uibuilderfe.js should use debug mode or not
   - `"_socketId": socket.id` - ensures control msg only sent to the correct client
 
