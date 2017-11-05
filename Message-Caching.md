@@ -7,3 +7,7 @@ To combat these issues, we need to somehow cache incoming messages and play them
 You can either handle this manually or better still, use the companion node [node-red-contrib-infocache](https://github.com/TotallyInformation/node-red-contrib-infocache). Simply send the control messages from the uibuilder instance to the input of an infocache node and it will resend all cached messages back to the individual client when the client is ready to deal with them.
 
 By default, this will happen when the window.load event fires. But if you are using a front-end library like Riot, Vue, etc. you can override this by setting `uibuilder.autoSendReady(false)` and then use `uibuilder.sendCtrl({'type':'ready for content', 'cache-control':'REPLAY'})` when your app is ready for content (e.g. perhaps at the end of the `app.mounted` event).
+
+## Example without using node-red-contrib-infocache
+
+There is a simple example cache on [this WIKI page](Cache-and-Replay-Messages-without-using-node-red-contrib-infocache). It shows how to do a simple cache with just a function node and a loop from the uibuilder control message port.
