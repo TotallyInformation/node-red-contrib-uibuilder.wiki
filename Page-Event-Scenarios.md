@@ -16,7 +16,7 @@ CDL: but note that these could (I think) occur in either order.
 
 ## Socket dropped and reconnected
 
-'server disconnected', 'server connected'*
+'server disconnected', 'server connected'
 
 CDL: (Edited) To replicate this (on my Android phone at least, don't know about others) open the page and switch away from it. Leave it for 10 minutes or so till the socket disconnected message appears, then re-open it on the phone. This generates the connected message but no page reload. This is why we had to put in the repeating re-connect attempts as sometimes it did not re-connect automatically - see issue #9
 
