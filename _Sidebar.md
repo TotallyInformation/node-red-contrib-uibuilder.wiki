@@ -12,6 +12,7 @@
 - How To
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
   - [Cache & Replay Messages](Message-Caching)
+  - [Cache without a helper node](Cache-and-Replay-Messages-without-using-node-red-contrib-infocache)
   - [Use with mobile browsers](Use-on-Mobile-Browsers)
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
