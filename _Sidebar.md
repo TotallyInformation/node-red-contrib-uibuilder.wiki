@@ -14,5 +14,6 @@
   - [Cache & Replay Messages](Message-Caching)
   - [Cache without a helper node](Cache-and-Replay-Messages-without-using-node-red-contrib-infocache)
   - [Use with mobile browsers](Use-on-Mobile-Browsers)
+  - [Create a web page on a sub-path](./Create-a-web-page-in-a-sub-path)
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
