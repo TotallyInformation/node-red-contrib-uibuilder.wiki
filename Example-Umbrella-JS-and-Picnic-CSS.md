@@ -1,5 +1,7 @@
 Thanks to [Dave CJ](https://github.com/dceejay) for this one. Using [Umbrella.JS](https://umbrellajs.com/) for the reactive front-end code and the lightweight CSS framework [Picnic CSS](https://picnicss.com/) for styling.
 
+Umbrella JS is a lightweight alternative to JQuery.
+
 Don't forget that you will need to manually put `umbrella.min.js` and `picnic.min.css` into your `~/.node-red/uibuilder/<node-url>/src` folder along with the files shown here. This example loads the 2 front-end libraries directly but you should really install them using `npm` and reference them correctly if building a production system as this allows you to update them along with other dependencies.
 
 # index.html
