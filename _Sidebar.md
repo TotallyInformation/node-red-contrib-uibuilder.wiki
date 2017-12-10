@@ -9,6 +9,7 @@
   - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
+  - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
 - How To
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
   - [Cache & Replay Messages](Message-Caching)
