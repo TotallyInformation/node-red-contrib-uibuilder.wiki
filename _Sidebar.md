@@ -10,6 +10,7 @@
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
+  - [Example Show MQTT device info using Moon with caching](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example-Show-MQTT-device-info-using-Moon-with-caching)
 - How To
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
   - [Cache & Replay Messages](Message-Caching)
