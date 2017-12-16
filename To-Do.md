@@ -1,5 +1,5 @@
 # Completed
-See the [Change Log](CHANGELOG.md) for details of what has been completed
+See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
 # In progress
 These are things that have been started but I'm not quite happy to fully sign off as yet. They probably need further enhancing.
