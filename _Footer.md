@@ -1,0 +1,1 @@
+Please feel free to add comments to the page (clearly mark with your initials & please add a commit msg so we know what has changed). Add something to this footer. Respond in the #uibuilder Node-RED Slack channel, PM me in Slack or respond on the Google Group! I will make sure all comments & suggestions are represented here.
