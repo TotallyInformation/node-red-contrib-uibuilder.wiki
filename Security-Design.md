@@ -80,7 +80,7 @@ The API must return a valid token that the client page must store in shared stor
 
 * [ ] Decide if Socket.IO connection check is really needed (`io.use()`) - probably not if we want to allow a channel to stay open for control messages.
 * [ ] Decide if JWT check should be done on page loads or not - see [Login Function](#login-function). And/Or decide whether that should be optional.
-* [ ] Move JWT Secret out of node settings - probably needs to be external for now (MVP) along with validation code to support an external flow for login processing.
+* [ ] **Move JWT Secret out of node settings** - Current location is not secure - probably needs to be external for now (MVP) along with validation code to support an external flow for login processing.
 * [ ] (maybe) Work out how to limit JWT checks to page resources and not images, styles, scripts
 
 ### Front End
