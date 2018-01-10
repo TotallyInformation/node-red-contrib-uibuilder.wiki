@@ -2,6 +2,11 @@ This page aims to set out the requirements and outline design for security for u
 
 The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. pages) and Socket.IO connections.
 
+## Caveats
+
+* I am not a full-time developer and have limited resources for this project. **No assurance of security can be provided** by me I'm afraid. You use this software at your own risk.
+* You **MUST** provide your own risk assessment, security testing and assurance.
+
 ## Requirements
 
 * MUST use [JWT](https://jwt.io/).
