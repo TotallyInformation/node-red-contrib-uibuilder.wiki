@@ -6,6 +6,7 @@ The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. 
 
 * I am not a full-time developer and have limited resources for this project. **No assurance of security can be provided** by me I'm afraid. You use this software at your own risk.
 * You **MUST** provide your own risk assessment, security testing and assurance.
+* The use of JWT and logins makes no sense at all unless you are **running Node-RED with TLS** or have Node-RED secured behind a reverse proxy that is providing TLS (e.g. using HTTPS for everything). Failure to do so results in the possibility of tokens being intercepted and reused by 3rd-parties and in login details being passed in clear text.
 
 ## Requirements
 
