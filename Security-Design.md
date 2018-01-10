@@ -4,13 +4,14 @@ The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. 
 
 ## Requirements
 
-* MUST use [JWT](https://jwt.io/)
-* MUST be optional (admin switch)
-* MUST provide both page and API login capability (MVP: can be external flows)
-* MUST validate token on both page load and receipt of Socket.IO msg from client, MAY validate token on Socket.IO client connection
-* SHOULD validate same client (MVP: IP address check), would have to be optional since not all clients will have stable IP addresses
+* MUST use [JWT](https://jwt.io/).
+* MUST be optional (admin switch).
+* MUST provide both page and API login capability (MVP: can be external flows).
+* MUST validate token on both page load and receipt of Socket.IO msg from client, MAY validate token on Socket.IO client connection.
+* SHOULD validate same client (MVP: IP address check), would have to be optional since not all clients will have stable IP addresses.
 * MUST timeout token validity as per best practice for JWT/Token auth.
-* MUST be able to work with cookies disabled
+* MUST be able to work with cookies disabled.
+* MAY provide login capability (both API and page logins likely to be required) - MVP: probably handle externally.
 
 NB: "MVP" = [Minimum Viable Product](https://www.techopedia.com/definition/27809/minimum-viable-product-mvp).
 
