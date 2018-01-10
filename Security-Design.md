@@ -6,7 +6,7 @@ The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. 
 
 * MUST use [JWT](https://jwt.io/).
 * MUST be optional (admin switch).
-* MUST provide both page and API login capability (MVP: can be external flows).
+* MUST provide both page and API login capability (MVP: can be external flows). _Though see the section on [Login Function](#login-function) and the [To Do list](#to-do) for questions on whether page load checks are really required.
 * MUST validate token on both page load and receipt of Socket.IO msg from client, MAY validate token on Socket.IO client connection.
 * SHOULD validate same client (MVP: IP address check), would have to be optional since not all clients will have stable IP addresses.
 * MUST timeout token validity as per best practice for JWT/Token auth.
