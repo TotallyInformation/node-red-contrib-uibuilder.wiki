@@ -19,13 +19,15 @@ The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. 
 * MUST be able to work with cookies disabled.
 * MAY provide login capability (both API and page logins likely to be required) - MVP: probably handle externally.
 
+* MAY have 2 timestamps: #1 is token expiry and is auto-extended whenever the token is validated (new token sent back to the client on the control channel). #2 is a login expiry that isn't typically auto-extended.
+
 NB: "MVP" = [Minimum Viable Product](https://www.techopedia.com/definition/27809/minimum-viable-product-mvp).
 
 ## Implementation Outline
 
 * Add switch to uibuilder node (rest of the outline assumes switch is on)
 * _Uibuilder does NOT check token validity for resource loads (e.g. js/css files)_ - don’t think that can be differentiated without switching from the static library to `RED.nodeHttp.use()`
-* "On failure" = Token received from client is not valid OR token is valid but has timed out (now > token expiry timestamp)
+* "On failure" = Token received from client is not valid OR token is valid but has timed out (now > token expiry timestamp). Or, if 2 timestamps used, if now > either timestamp.
 
 ### Node Processing
 
@@ -48,7 +50,9 @@ NB: "MVP" = [Minimum Viable Product](https://www.techopedia.com/definition/27809
     * Drop incoming msg
       Allows for the client to take further actions and for node to do further processes if required (future??)
       Client becomes responsible for re-login.
-  * On success - process as normal
+  * On success
+    * (maybe) auto-extend token expiry timestamp
+    * Process incoming msg as normal
 
 #### Login function
 
