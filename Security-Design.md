@@ -48,8 +48,10 @@ NB: "MVP" = [Minimum Viable Product](https://www.techopedia.com/definition/27809
     * Call to login function ??
   * On failure - Option 2
     * Drop incoming msg
+
       Allows for the client to take further actions and for node to do further processes if required (future??)
       Client becomes responsible for re-login.
+
   * On success
     * (maybe) auto-extend token expiry timestamp
     * Process incoming msg as normal
