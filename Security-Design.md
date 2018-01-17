@@ -10,59 +10,76 @@ The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. 
 
 ## Requirements
 
-* MUST use [JWT](https://jwt.io/).
-* MUST be optional (admin switch).
-* MUST provide both page and API login capability (MVP: can be external flows).
-* MUST validate token on both page load and receipt of Socket.IO msg from client, MAY validate token on Socket.IO client connection. _Though see the section on [Login Function](#login-function) and the [To Do list](#to-do) for questions on whether page load checks are really required._
-* SHOULD validate same client (MVP: IP address check), would have to be optional since not all clients will have stable IP addresses.
-* MUST timeout token validity as per best practice for JWT/Token auth.
-* MUST be able to work with cookies disabled.
-* MAY provide login capability (both API and page logins likely to be required) - MVP: probably handle externally.
+### Internal to uibuilder back end 
 
-* MAY have 2 timestamps: #1 is token expiry and is auto-extended whenever the token is validated (new token sent back to the client on the control channel). #2 is a login expiry that isn't typically auto-extended.
+* [ ] MUST log a warning if token processing is used without also requiring TLS (https)
+  * [ ] MUST log to uibuilder log
+  * [ ] MUST log to Node-RED log
+  * [ ] MUST log to Admin debug sidebar
+
+* [ ] MUST log a warning if page security is used without socket security (but not if socket security is used without page security)
+  * [ ] MUST log to uibuilder log
+  * [ ] MUST log to Node-RED log
+  * [ ] MUST log to Admin debug sidebar
+
+* [x] MUST provide a capability to validate tokens on requests for web resources (html, jk, css, etc):
+  * [x] MAY provide the capability via an ExpressJS middleware function that is common to all instances of uibuilder.
+  * [ ] MAY provide the capability by extending the node's admin UI to include a JavaScript function (individual to each node instance and able to access global/flow variables).
+
+* [ ] MUST provide a capability to validate tokens on _incoming_ Socket.IO messages:
+  * [ ] MUST provide a hook (external function capability, contained in Node-RED's `settings.js` file and so called for all instances of uibuilder) for token validation on receipt of all Socket.IO messages from the front-end client. The hooked function MUST return a boolean (true/false). 
+  * [ ] MAY provide a hook by extending the node's admin UI to include a JavaScript function (individual to each node instance and able to access global/flow variables).
+  * [ ] If the hook is null or undefined, uibuilder MUST not process any tokens and MUST assume that all traffic is valid.
+  * [ ] MUST EITHER process the returned hook function boolean such that TRUE will pass the incoming msg to the downstream flow as normal. FALSE will drop the incoming msg but will return a _control_ msg back to the client indicating that the token is invalid.
+  * [ ] OR allow the validation hook function to return either the boolean or a token. If a token is returned, the process MUST treat this as a success _but_ MUST also return the new token to the client via a Socket.IO control message (for token refresh processing).
+
+* [ ] MAY provide a capability to validate tokens on _outgoing_ Socket.IO messages (server to client):
+  * [ ] MUST provide a hook (external function capability, contained in Node-RED's `settings.js` file and so called for all instances of uibuilder) for client validation. The hooked function MUST return a boolean (true/false). 
+  * [ ] MAY provide a hook by extending the node's admin UI to include a JavaScript function (individual to each node instance and able to access global/flow variables).
+  * [ ] If the hook is null or undefined, uibuilder MUST not process any tokens and MUST assume that all traffic is valid.
+  * [ ] MUST EITHER process the returned hook function boolean such that TRUE will pass the outgoing msg to the client as normal. FALSE will drop the incoming msg but will return a _control_ msg back to the client indicating that the token is invalid.
+  * [ ] OR allow the validation hook function to return either the boolean or a token. If a token is returned, the process MUST treat this as a success _but_ MUST also return the new token to the client via a Socket.IO control message (for token refresh processing).
+
+* [ ] MAY provide functions to create and validate tokens based on a 2 known sets of data (1 for login, 1 for encrypting into the token and later validation).
+
+   Note that, in the initial release, the creation and validation of tokens MAY be done externally. Later releases MAY provide the capabilities internally to simplify processing for flow authors. Also note that login processing MAY take 2 forms - a login API and a login page.
+
+### Internal to the uibuilder front end
+
+* [ ] MUST provide a function that can save a token to local storage.
+* [ ] MUST provide a function that can retrieve a token from local storage and insert it to every Socket.IO msg to the back-end.
+* [ ] MUST provide a function to delete a token from local storage.
+* [ ] MUST provide a function to process an incoming invalid token control message from the back-end.
+* [ ] SHOULD provide a way to receive and save URL's for processing logins.
+* [ ] SHOULD provide a function to make a call to an API for login processing (API will take any properties to process for login, will return an error string if login fails or a valid token that will be put into local storage.
+* [ ] SHOULD provide a function to redirect the client page to a login page.
+* [ ] MUST be able to work with cookies disabled.
+
+### External to uibuilder
+
+If these capabilities are not or until they _are_ provided within uibuilder ...
+
+* [ ] MUST use [JWT](https://jwt.io/).
+* [ ] MAY provide both page and API login capability. MUST provide at least one of these.
+* [ ] Login processing MUST either save the token to local storage (on successful page login), or return the token as text (on successful API login).
+* [ ] tokens MAY have 2 timestamps: #1 is token expiry and is auto-extended whenever the token is validated (new token sent back to the client on the control channel). #2 is a login expiry that isn't typically auto-extended.
+* [ ] MUST provide a Token Validation hook function:
+   * [ ] SHOULD validate that each token comes from the client it was issued to (MVP: IP address check, would have to be optional since not all clients will have stable IP addresses).
+   * [ ] MUST return at least a true/false (see above).
+   * [ ] MAY instead return a new token (for token refresh processing).
+   * [ ] MAY validate token on both page load and receipt of Socket.IO msg from client, MAY validate token on Socket.IO client connection. (via a common hook function perhaps).
+   * [ ] MUST timeout token validity as per best practice for JWT/Token auth.
+* [ ] MAY provide a Client Validation hook function (for authorising outbound messages if required).
 
 NB: "MVP" = [Minimum Viable Product](https://www.techopedia.com/definition/27809/minimum-viable-product-mvp).
 
+
+
 ## Implementation Outline
-
-* Add switch to uibuilder node (rest of the outline assumes switch is on)
-* _Uibuilder does NOT check token validity for resource loads (e.g. js/css files)_ - don’t think that can be differentiated without switching from the static library to `RED.nodeHttp.use()`
-* "On failure" = Token received from client is not valid OR token is valid but has timed out (now > token expiry timestamp). Or, if 2 timestamps used, if now > either timestamp.
-
-### Node Processing
-
-* Warn (via control msg & node,warn() ) if not using https
-* On request to load (GET/POST/DELETE/etc) from the main path
-  * Send cookie: Contains URL path & JWT switch status
-  * Perform token validity check
-  * On failure
-    * Call to login function
-* On receipt of any Socket.IO msg
-  * Perform token validity check
-  * On failure - common
-    * Send back a control msg to client (jwt_auth_fail)
-    * Send a control msg to NR (for downstream processing on port 2)
-    * (Destroy token)?
-  * On failure - option 1
-    * Disconnect client
-    * Call to login function ??
-  * On failure - Option 2
-    * Drop incoming msg
-
-      Allows for the client to take further actions and for node to do further processes if required (future??)
-      Client becomes responsible for re-login.
-
-  * On success
-    * (maybe) auto-extend token expiry timestamp
-    * Process incoming msg as normal
-
-#### Login function
-
-Particularly where the JWT check fails when loading a page resource, it isn't clear whether the node should redirect to a login page. Possibly, this should be optional since the _assumption should be that no sensitive data will be delivered directly, only via Socket.IO_ and in that case, it doesn't matter if the resources load.
 
 ### FE Client Processing
 
-* Decode cookie: JWT switch status (default to false if cookie not available)
+* Decode cookie: JWT switch status (default to false if cookie not available) & login URL's
 * Check for token
   * If received
     * Add to local storage
@@ -92,9 +109,7 @@ The API must return a valid token that the client page must store in shared stor
 ### Node
 
 * [ ] Decide if Socket.IO connection check is really needed (`io.use()`) - probably not if we want to allow a channel to stay open for control messages.
-* [ ] Decide if JWT check should be done on page loads or not - see [Login Function](#login-function). And/Or decide whether that should be optional.
 * [ ] **Move JWT Secret out of node settings** - Current location is not secure - probably needs to be external for now (MVP) along with validation code to support an external flow for login processing.
-* [ ] (maybe) Work out how to limit JWT checks to page resources and not images, styles, scripts
 
 ### Front End
 
