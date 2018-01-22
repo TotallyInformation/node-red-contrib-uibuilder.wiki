@@ -13,6 +13,12 @@ These are things that have been started but I'm not quite happy to fully sign of
 # Next
 This is what needs working on next.
 
+* Add example flows to the Node-RED library.
+
+* Security
+
+  Specifically, security for Socket.IO. See the Security Design WIKI page for details.
+
 # Enhancements
 These would be nice to do at some point and would make the node more robust and a easier to use in places.
 
