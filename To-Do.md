@@ -1,16 +1,21 @@
 # Completed
+
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
 # In progress
+
 These are things that have been started but I'm not quite happy to fully sign off as yet. They probably need further enhancing.
 
 - All passing of code & css from the backend.
+
   This is live but only in a very simplistic way. Suggested enhancements:
 
   - Passed code should _replace_ the previous.
+
     Currently, it is always added.
 
 # Next
+
 This is what needs working on next.
 
 * Add example flows to the Node-RED library.
@@ -20,6 +25,7 @@ This is what needs working on next.
   Specifically, security for Socket.IO. See the Security Design WIKI page for details.
 
 # Enhancements
+
 These would be nice to do at some point and would make the node more robust and a easier to use in places.
 
 Please feel free to contribute a pull request if you would like to.
@@ -36,6 +42,7 @@ Please feel free to contribute a pull request if you would like to.
   Maybe try to use ExpressJS path list. Otherwise will probably need a breaking change to move the setting to a configuration node.
 
 - Add safety validation checks to `msg` before allowing it to be sent/received to/from front-end
+
   Started: script/style is removed if disallowed in settings, uibuilder control msgs dropped (since v1.0.0)
 
 - See Security Design in the WIKI. ~~Add integrated ExpressJS security to Socket.IO~~
@@ -55,9 +62,11 @@ Please feel free to contribute a pull request if you would like to.
 - If using `dist` code, Add a check for new file changes in local `src` folder
 
 # Possibilities for further thought
+
 These are random thoughts that might make it into the To Do list but really need more thought before committing to them.
 
 - Investigate replacement of JQuery with something lighter
+
   JQuery is included as a dependency but its use is entirely optional. So not really making a big impact.
 
   Possible options:
@@ -70,6 +79,7 @@ These are random thoughts that might make it into the To Do list but really need
 
 - Add sender IP address when sending msg from browser - so that Node-RED can
   differentiate where things are coming from.
+
   The `_socketId` obviously already identifies the originator technically but additional info might be helpful.
   _Possibly make this optional. Maybe have other optional data too such as device_
 
@@ -78,9 +88,11 @@ These are random thoughts that might make it into the To Do list but really need
 - _We might need to add some checks for updated master templates? Maybe issue a warning? Not sure._
 
 - Auto-create an index page with links to each uibuilder instance.
-  Could add a description field to the node.
-  Could be a REST API?
+
+  - Could add a description field to the node.
+  - Could be a REST API?
 
 - Maybe create a webworker version of `uibuilderfe` -
   That would enable reading of response headers for a more reliable pickup of the ioNamespace.
+
   Would keep it as a separate version as it only works with newer browsers.
