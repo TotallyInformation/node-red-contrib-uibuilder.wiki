@@ -24,18 +24,23 @@ These would be nice to do at some point and would make the node more robust and 
 
 Please feel free to contribute a pull request if you would like to.
 
+- Add instance source folder location edit field to admin interface to allow it to go somewhere different.
+
 - Extend middleware hook feature to allow for different middleware for each node instance
   instead of one for all instances.
 
 - Add validation to `url` setting
-  Allow A-Z, a-z, 0-9, _, - and / only. Limit to 50 characters (maybe less)
+
+  Allow A-Z, a-z, 0-9, _, - and / only. Limit to 50 characters (maybe less).
+
+  Maybe try to use ExpressJS path list. Otherwise will probably need a breaking change to move the setting to a configuration node.
 
 - Add safety validation checks to `msg` before allowing it to be sent/received to/from front-end
   Started: script/style is removed if disallowed in settings, uibuilder control msgs dropped (since v1.0.0)
 
-- Add integrated ExpressJS security to Socket.IO
+- See Security Design in the WIKI. ~~Add integrated ExpressJS security to Socket.IO~~
 
-- Process `httpNodeAuth`
+- See Security Design in the WIKI. ~~Process `httpNodeAuth`~~
 
 - Add ability to auto-install missing modules.
 
