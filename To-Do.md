@@ -14,8 +14,8 @@ These are things that have been started but I'm not quite happy to fully sign of
 This is what needs working on next.
 
 * Add example flows to the Node-RED library.
-
-* Security
+* Add link to instance source folder in admin interface.
+* Security:
 
   Specifically, security for Socket.IO. See the Security Design WIKI page for details.
 
