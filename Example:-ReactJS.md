@@ -136,8 +136,55 @@ export default UserData
 
 ```
 
-## 5. Import the Component in your 
-`import UserData from './scenes/UserData'`
+## 5. Import the Component in your App.js
+```
+import UserData from './scenes/UserData'
+
+class App extends Component {
+  render() {
+	return (
+		<div className="App">
+			<UserData title="User Data">
+			</UserData>
+		</div>
+	);
+  }
+}
+```
+
+## 6. Overwrite your public/index.html with the following:
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
+
+    <title>React Ui</title>
+  </head>
+  <body>
+	<div id="app">
+		<h1>
+			Welcome to REACT-UIbuilder for Node-RED!
+		</h1>
+	</div>
+	<div id="root">
+		<div id="app">
+		</div>
+	</div>
+  </body>
+</html>
+```
+
+## Make a simlink for the build-dist folder
+`node-red-project/node_modules/node-red-contrib-uibuilder/nodes/src'-> src/libs/uibuilder/`
+
+## Make a simlink for the uibuilder folder in the react project.
+`my-app/build -> 'Node-red-project/uibuilder/uibuilderNodeName/dist`
 
 # Note [Important]
 TODO Need to fix line 161 in uibuilderfe.js (uibuilderfe.min.js)
