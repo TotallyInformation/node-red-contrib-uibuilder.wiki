@@ -136,6 +136,9 @@ export default UserData
 
 ```
 
+## 5. Import the Component in your 
+`import UserData from './scenes/UserData'`
+
 # Note [Important]
 TODO Need to fix line 161 in uibuilderfe.js (uibuilderfe.min.js)
 For now, you can only comment the line manually... for the project to compile.
