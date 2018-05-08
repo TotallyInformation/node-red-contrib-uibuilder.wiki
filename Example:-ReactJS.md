@@ -1,7 +1,7 @@
 # Example: ReactJS
 This is a quick introduction on how you can use Node-red, uibuilder and react all together.
 
-You can find a node-red-reactJS template [here](https://github.com/fakstory/node-red-contrib-react/)
+You can find a node-red-contrib-react template [here](https://github.com/fakstory/node-red-contrib-react/)
 
 ## 1. Install ReactJS & uibuilder using npm
 Open a terminal/command prompt, cd to your node-red project
