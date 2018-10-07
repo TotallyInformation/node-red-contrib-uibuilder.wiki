@@ -11,11 +11,11 @@
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
-  - [Example Show MQTT device info using Moon with caching](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example-Show-MQTT-device-info-using-Moon-with-caching)
+  - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
   - [Basic ReactJS](./Example:-ReactJS)
   - [Simple Vue.js app](./Simple-Example-using-VueJS)
 - How To
-  - [How to send data when a client connects or reloads the page](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/How-to-send-data-when-a-client-connects-or-reloads-the-page)
+  - [How to send data when a client connects or reloads the page](How-to-send-data-when-a-client-connects-or-reloads-the-page)
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
   - [Cache & Replay Messages](Message-Caching)
   - [Cache without a helper node](Cache-and-Replay-Messages-without-using-node-red-contrib-infocache)
