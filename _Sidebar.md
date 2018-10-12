@@ -1,6 +1,5 @@
 - [Getting Started](Getting-Started)
-- [In Progress](Currently-In-Development)
-- [To Do](To-Do) What's coming up for uibuilder?
+- [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [Structure and types of control messages](Control-Message-Structure)
 - [Security Design](Security-Design)
