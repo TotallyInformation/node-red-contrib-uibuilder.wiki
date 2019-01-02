@@ -27,7 +27,7 @@ These are things that have been started but I'm not quite happy to fully sign of
 
     Currently, it is always added. Needs an ID adding.
 
-  - Add example flows to the Node-RED library. Started, 2 already added.
+- Add example flows to the Node-RED library. Started, 2 already added.
 
 # Next
 
