@@ -2,6 +2,13 @@
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
+# Next Gen Thoughts
+
+* Standardise data schema for components. Provide an element ID. Allowing a msg to be sent to a specific instance of a component.
+* Create some standard component names. Allowing for standards across multiple libraries.
+* Create some standard components in one of the libraries. Probably VueJS now it has matured a lot.
+* Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
+
 # In progress
 
 These are things that have been started but I'm not quite happy to fully sign off as yet. They probably need further enhancing.
