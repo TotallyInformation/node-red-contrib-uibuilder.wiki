@@ -7,7 +7,13 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * Standardise data schema for components. Provide an element ID. Allowing a msg to be sent to a specific instance of a component.
 * Create some standard component names. Allowing for standards across multiple libraries.
 * Create some standard components in one of the libraries. Probably VueJS now it has matured a lot.
+
+* Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
+
+* Split back-end code so that library/path loads are moved to a configuration node, allowing it to be used by multiple uibuilder node instances without having to re-run.
 * Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
+* Add editors to admin ui so that files can be edited without needing access to the filing system. Initially perhaps just the 3 index files. Later on perhaps add a filing system selector - but limited JUST to the appropriate src folder.
+* Add build steps and devDependencies to allow for build steps when adding components.
 
 # In progress
 
@@ -19,14 +25,14 @@ These are things that have been started but I'm not quite happy to fully sign of
 
   - Passed code should _replace_ the previous.
 
-    Currently, it is always added.
+    Currently, it is always added. Needs an ID adding.
+
+  - Add example flows to the Node-RED library. Started, 2 already added.
 
 # Next
 
 This is what needs working on next.
 
-* Add example flows to the Node-RED library.
-* Add link to instance source folder in admin interface.
 * Security:
 
   Specifically, security for Socket.IO. See the Security Design WIKI page for details.
