@@ -4,6 +4,8 @@ Users of frameworks that normally use a build step to deploy code - such as WebP
 
 Before starting however, I should say that you *don't need any of this* unless you are creating a complex VueJS single page app. Check out the [simple Vue example](./Simple-Example-using-VueJS), that doesn't use a build step and it works fine, VueJS is far more efficient than Angular and a build step is much less critical. I've also built a more complex Vue-based home dashboard that receives large amounts of information every 30-60 seconds and it works well even on mobile devices - still no build step involved.
 
+Also note that you should be able to adapt these instructions to other frameworks that also want a build stage. Please feel free to contribute other pages with instructions specific to other frameworks.
+
 # Setup
 
 1. Install the uibuilder node and the front-end framework you need. Here we will use VueJS as an example.
