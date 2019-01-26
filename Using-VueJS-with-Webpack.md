@@ -2,7 +2,7 @@ WORK IN PROGRESS
 
 Users of frameworks that normally use a build step to deploy code - such as WebPack - sometimes seem to struggle with using uibuilder. This page aims to explain a simple approach that works.
 
-## Setup
+# Setup
 
 1. Install the uibuilder node and the front-end framework you need. Here we will use VueJS as an example.
 2. Add an instance of the uibuilder node to your Node-RED flow along with any data you want to feed to it and any output processing. See the [basic VueJS page of this WIKI](./Simple-Example-using-VueJS) for an example. Deploy the flow.
@@ -103,9 +103,64 @@ Alter the `index.html` file like this:
 
 Keep the rest of the file the same.
 
-Note that you are not including any of the "standard" JavaScript files now except for socket.io, they have all been packed into a single file. You can also include the Socket.IO client in your build if you like but there are some complexities. 
+Note that you are not including any of the "standard" JavaScript files now except for socket.io, they have all been packed into a single file. You can also include the Socket.IO client in your build if you like but there are some complexities, please look them up and deal with them rather than raising an issue with uibuilder. 
 
-10. 
+This again is an absolutely bare minimum example of course.
+
+## Create `app.js`
+
+```javascript
+// NOTE: If no path is given, webpack will look for installed modules
+//       If a path is given, it is relative to the folder containing this file
+import Vue from 'vue'
+import App from './App.vue'
+// NOTE: Adjust the relative path (or use an absolute path) according to the acutal
+//       location of the uibuilderfe.js file
+//       In most installations, this will be 3 levels above the folder containing this file
+import uibuilder from './../../../../node_modules/node-red-contrib-uibuilder/nodes/src/uibuilderfe.js'
+
+new Vue({
+    el: '#app',
+    render: h => h(App),
+    mounted: function(){
+        console.debug('Vue:mounted - setting up uibuilder watchers')
+
+        console.log(uibuilder)
+
+        // Save confusion by keeping a specific reference to this Vue app
+        const vueApp = this
+
+        // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
+        // Note that you can also listen for 'msgsReceived' as they are updated at the same time
+        // but newVal relates to the attribute being listened to.
+        uibuilder.onChange('msg', function(newVal){
+            console.debug('Vue:mounted:UIBUILDER: property msg changed! ', newVal)
+
+        }) // ---- End of uibuilder.onChange() watcher function ---- //
+
+    }, // --- End of mounted hook --- //
+})
+```
+
+I will be trying to simplify the include for uibuilderfe.js in a future release.
+
+Once again, this is a bare minimum example.
+
+# Getting it all to work
+
+Now that you have everything available in the `src` and root folders, you can (from the root folder) run `npm run build` which will pack everything together and create `dist/main.js`.
+
+Finally, you need to copy your `manifest.json`, `index.html` and `index.css` files from `src` to `dest` and then either redeploy your uibuilder node or restart Node-RED.
+
+That last step makes the uibuilder instance switch from using the `src` folder to using the `dist` folder (something that I will improve in a future release of uibuilder). You only have to do that once.
+
+Of course, you now need to remember to run the build step whenever you change a JavaScript or .vue file.
+
+## Troubleshooting
+
+If you have any issues, firstly pare everything back to this minimal example so that you know you have the basics correct.
+
+Then add complexity piece-by-piece until you find the issue. This example works so make sure you've followed the steps carefully.
 
 # Optimising
 
@@ -118,3 +173,9 @@ It isn't necessarily the best approach to have a single, very large js file with
 If the front-end libraries that you are using *don't* have any *CSS* or other *assets* that need to be loaded in your html page - such as images for example. Then you don't actually need to install the library into `~/node-red` as the standard instructions say.
 
 There is no real harm in installing them - other than using up some disk space and resources - but any code won't be used since you are using webpack to pack all of the code into your `dist/main.js` file.
+
+# Improving this page
+
+I am far from being a webpack expert so I am certain there are better ways to do things. If you find a better way, **please** get in touch so that everyone can benefit.
+
+Thanks, Julian.
