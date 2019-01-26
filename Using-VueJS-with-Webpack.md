@@ -33,7 +33,7 @@ On a command line, navigate to the `<instance-url>` folder then do the following
 ```
 npm init -y
 npm --save install vue
-npm install --save-dev webpack webpack-cli vue-loader vue-template-compiler vue-style-loader css-loader
+npm install --save-dev webpack webpack-cli copy-webpack-plugin vue-loader vue-template-compiler vue-style-loader css-loader
 ```
 
 If you want to, you can make `vue` a dev-dependency too since the version that is used by uibuilder is installed in your `~/.node-red` userDir folder.
@@ -54,23 +54,39 @@ Add the following to the `package.json` file that has been created for you in th
 
 ```javascript
 'use strict'
+
 const { VueLoaderPlugin } = require('vue-loader')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
+
 module.exports = {
-  mode: 'development',
-  entry: [
-    './src/index.js'
-  ],
-  module: {
-    rules: [
-      {
-        test: /\.vue$/,
-        use: 'vue-loader'
-      }
-    ]
-  },
-  plugins: [
-    new VueLoaderPlugin()
-  ]
+    mode: 'development',
+    entry: [
+        './src/index.js',
+    ],
+    module: {
+        rules: [
+            {
+                test: /\.vue$/,
+                use: 'vue-loader'
+            }, {
+                test: /\.css$/,
+                use: [
+                    'vue-style-loader',
+                    'css-loader'
+                ]
+            },
+        ]
+    },
+    // @see https://webpack.js.org/plugins/
+    plugins: [
+        new VueLoaderPlugin(),
+        // Copies from wherever to the dist folder
+        new CopyWebpackPlugin([
+            {from: './src/index.html'},
+            {from: './src/index.css'},
+            {from: './src/manifest.json'},
+        ]),
+    ],
 }
 ```
 
@@ -153,13 +169,13 @@ Once again, this is a bare minimum example.
 
 # Getting it all to work
 
-Now that you have everything available in the `src` and root folders, you can (from the root folder) run `npm run build` which will pack everything together and create `dist/main.js`.
+Now that you have everything available in the `src` and root folders, you can (from the root folder) run `npm run build` which will pack everything together and create `dist/main.js`, the example also copies over the other required files from `src` to `dist`.
 
-Finally, you need to copy your `manifest.json`, `index.html` and `index.css` files from `src` to `dest` and then either redeploy your uibuilder node or restart Node-RED.
+Finally, either redeploy your uibuilder node or restart Node-RED. This last step makes the uibuilder instance switch from using the `src` folder to using the `dist` folder (something that I will improve in a future release of uibuilder). You only have to do that once.
 
-That last step makes the uibuilder instance switch from using the `src` folder to using the `dist` folder (something that I will improve in a future release of uibuilder). You only have to do that once.
+Of course, you now need to remember to run the build step whenever you change anything.
 
-Of course, you now need to remember to run the build step whenever you change a JavaScript or .vue file.
+Reload the browser to see any changes.
 
 ## Troubleshooting
 
