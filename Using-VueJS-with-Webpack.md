@@ -107,7 +107,7 @@ Note that you are not including any of the "standard" JavaScript files now excep
 
 This again is an absolutely bare minimum example of course.
 
-## Create `app.js`
+## Change the `index.js` file
 
 ```javascript
 // NOTE: If no path is given, webpack will look for installed modules
