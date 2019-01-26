@@ -21,6 +21,7 @@ Also note that you should be able to adapt these instructions to other framework
                 index.css
                 index.html
                 index.js
+                manifest.json
 ```
 
    Where `<instance-url>` matches the url you specified in the uibuilder node instance.
@@ -165,6 +166,30 @@ Of course, you now need to remember to run the build step whenever you change a 
 If you have any issues, firstly pare everything back to this minimal example so that you know you have the basics correct.
 
 Then add complexity piece-by-piece until you find the issue. This example works so make sure you've followed the steps carefully.
+
+## Final folder/file layout
+
+You should end up with something like this:
+
+```
+~/.node-red/uibuilder/
+    uibuilder/
+        <instance-url>/
+            webpack.config.dev.js
+            package.json
+            node_modules/
+            dist/
+                index.css
+                index.html
+                main.js
+                manifest.json
+            src/
+                index.css
+                index.html
+                index.js
+                manifest.json
+```
+
 
 # Optimising
 
