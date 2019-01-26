@@ -1,6 +1,8 @@
-WORK IN PROGRESS
+**WORK IN PROGRESS** The basics are correct but it would be better to use the VueJS simple example as the basis so that people can compare this to the non-build way of working.
 
 Users of frameworks that normally use a build step to deploy code - such as WebPack - sometimes seem to struggle with using uibuilder. This page aims to explain a simple approach that works.
+
+Before starting however, I should say that you *don't need any of this* unless you are creating a complex VueJS single page app. Check our the [simple Vue example](./Simple-Example-using-VueJS), that doesn't use a build step and it works fine, VueJS is far more efficient than Angular and a build step is much less critical. I've also built a more complex Vue-based home dashboard that receives large amounts of information every 30-60 seconds and it works well even on mobile devices - still no build step involved.
 
 # Setup
 
