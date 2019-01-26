@@ -197,6 +197,8 @@ TBC
 
 It isn't necessarily the best approach to have a single, very large js file with everything packed into it.
 
+In addition, it should be possible to get `src/index.html` across to `dist`. And it should be possible to pack up multiple css files (or build from scss or similar) including any framework ones. Webpack is very powerful and has a steep learning curve all of its own.
+
 # Final note
 
 If the front-end libraries that you are using *don't* have any *CSS* or other *assets* that need to be loaded in your html page - such as images for example. Then you don't actually need to install the library into `~/node-red` as the standard instructions say.
