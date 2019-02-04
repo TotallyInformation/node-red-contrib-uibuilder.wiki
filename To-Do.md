@@ -77,9 +77,9 @@ Please feel free to contribute a pull request if you would like to.
 
   Started: script/style is removed if disallowed in settings, uibuilder control msgs dropped (since v1.0.0)
 
-- See Security Design in the WIKI. ~~Add integrated ExpressJS security to Socket.IO~~
+- See [Security Design in the WIKI](Security-Design). ~~Add integrated ExpressJS security to Socket.IO~~
 
-- See Security Design in the WIKI. ~~Process `httpNodeAuth`~~
+- See [Security Design in the WIKI](Security-Design). ~~Process `httpNodeAuth`~~
 
 - Add ability to auto-install missing modules.
 
