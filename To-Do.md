@@ -23,6 +23,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * Create some standard component names. Allowing for standards across multiple libraries.
 * Create some standard components in one of the libraries. Probably VueJS now it has matured a lot.
 
+* [ ] Review socket security - ensure that it works, provide example middleware.
+
 * Split back-end code so that library/path loads are moved to a configuration node, allowing it to be used by multiple uibuilder node instances without having to re-run.
 
   Not sure about this now. I think that it may be better to stick to a single node per endpoint.
@@ -99,6 +101,8 @@ These are random thoughts that might make it into the To Do list but really need
   Possible options:
 
   - [UmbrellaJS](https://www.npmjs.com/package/umbrellajs)
+
+- Rethink security - ensure both pages and sockets are secured. Allow for external authentication and authorisation. Allow for secure JWT-based approaches.
 
 - Investigate replacement of Socket.IO with something lighter.
 
