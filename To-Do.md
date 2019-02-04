@@ -71,7 +71,7 @@ Please feel free to contribute a pull request if you would like to.
 
   Allow A-Z, a-z, 0-9, _, - and / only. Limit to 50 characters (maybe less).
 
-  Maybe try to use ExpressJS path list. Otherwise will probably need a breaking change to move the setting to a configuration node.
+  Maybe try to use ExpressJS path list. ~~Otherwise will probably need a breaking change to move the setting to a configuration node.~~ Module instance list being maintained (see edit branch for code) - not as comprehensive as the Express path list however.
 
 - Add safety validation checks to `msg` before allowing it to be sent/received to/from front-end
 
@@ -120,8 +120,9 @@ These are random thoughts that might make it into the To Do list but really need
 
 - Auto-create an index page with links to each uibuilder instance.
 
+  - [ ] Add a `RED.httpNode.get` function to the module.exports - started - see editor branch.
+  - Allow use as API, returning JSON instead of a web page.
   - Could add a description field to the node.
-  - Could be a REST API?
   - NOTE: uibuilder started tracking installed instances with their url's in the editor branch.
 
 - Maybe create a webworker version of `uibuilderfe` -
