@@ -4,22 +4,35 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # Next Gen Thoughts
 
+* [ ] Add flag to make use of nodeAuth optional.
+* [ ] Add expandable "Advanced Properties" section in the admin ui. Move the flags into it.
+* [ ] Replace comment block at top of index.js & uibuilder.js with [link to WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods).
+* [ ] Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
+* [ ] Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
+
+  * Need to look up how to use npm programatically.
+  * Likely libraries: jQuery, VueJS (and bootstrap-vue), RiotJS, MoonJS, REACT, UmbrellaJS, Picnic.CSS
+
+* Add build steps and devDependencies to allow for build steps when adding components.
+
 * Standardise data schema for components. Provide an element ID. Allowing a msg to be sent to a specific instance of a component.
 * Create some standard component names. Allowing for standards across multiple libraries.
 * Create some standard components in one of the libraries. Probably VueJS now it has matured a lot.
 
-* Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
-
 * Split back-end code so that library/path loads are moved to a configuration node, allowing it to be used by multiple uibuilder node instances without having to re-run.
-* Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
-* Add editors to admin ui so that files can be edited without needing access to the filing system. Initially perhaps just the 3 index files. Later on perhaps add a filing system selector - but limited JUST to the appropriate src folder.
-* Add build steps and devDependencies to allow for build steps when adding components.
+
+  Not sure about this now. I think that it may be better to stick to a single node per endpoint.
+
 
 # In progress
 
 These are things that have been started but I'm not quite happy to fully sign off as yet. They probably need further enhancing.
 
-- All passing of code & css from the backend.
+* [ ] Edit front-end files (index.js|html|css, etc) from the Node-RED admin ui properties window.
+
+  Started in alt. branch. Documented in [Issue #43](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/43). Note that all (text-based) files in the appropriate src folder will be exposed.
+
+* [ ] All passing of code & css from the backend.
 
   This is live but only in a very simplistic way. Suggested enhancements:
 
@@ -27,7 +40,7 @@ These are things that have been started but I'm not quite happy to fully sign of
 
     Currently, it is always added. Needs an ID adding.
 
-- Add example flows to the Node-RED library. Started, 2 already added.
+* [ ] Add example flows to the Node-RED library. Started, 2 already added.
 
 # Next
 
