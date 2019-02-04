@@ -8,6 +8,10 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [ ] Add expandable "Advanced Properties" section in the admin ui. Move the flags into it.
 * [ ] Replace comment block at top of index.js & uibuilder.js with [link to WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods).
 * [ ] Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
+* [ ] Apply Babel to uibuilderfe.js to allow it to use ES6 with backward compatibility.
+
+  Note the current need for an `endsWith()` polyfill for IE11.
+
 * [ ] Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
 
   * Need to look up how to use npm programatically.
@@ -77,11 +81,6 @@ Please feel free to contribute a pull request if you would like to.
 
 - Add ability to auto-install missing modules.
 
-- Add ability to create resources from the Node-RED admin UI - currently all resources have
-  to be created in the file system. Ideally, we would have editors in the node that allowed HMTL, JavaScript and CSS content to be created. We would also possibly allow such content to be passed on the msg though that could be somewhat dangerous so probably should be an option.
-
-  **In the short term, this could simply be a published sub-flow that takes input and writes to file(s)**
-
 - Use webpack to "compile" resources into distribution folders upon (re)deployment -
   allowing for the use of more resource types such as: less/scss; UI frameworks such as Bootstrap, Foundation, Material UI; jsx or other dynamic templating; front-end frameworks such as VueJS, Angular or REACT.
 
@@ -90,6 +89,8 @@ Please feel free to contribute a pull request if you would like to.
 # Possibilities for further thought
 
 These are random thoughts that might make it into the To Do list but really need more thought before committing to them.
+
+- Think about replacing default jQuery with VueJS & bootstrap-vue?
 
 - Investigate replacement of JQuery with something lighter
 
@@ -117,8 +118,11 @@ These are random thoughts that might make it into the To Do list but really need
 
   - Could add a description field to the node.
   - Could be a REST API?
+  - NOTE: uibuilder started tracking installed instances with their url's in the editor branch.
 
 - Maybe create a webworker version of `uibuilderfe` -
   That would enable reading of response headers for a more reliable pickup of the ioNamespace.
 
   Would keep it as a separate version as it only works with newer browsers.
+
+  Is there a way to discover whether webworkers are available? Or to have a fallback?
