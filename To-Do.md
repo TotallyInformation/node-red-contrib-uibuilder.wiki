@@ -2,6 +2,12 @@
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
+# Priority
+
+These are things that need fixing or doing next.
+
+* [ ] [Issue #40](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/40) - Replace module `get-installed-path` with my own code to remove dependency on `Array.prototype.find`.
+
 # Next Gen Thoughts
 
 * [ ] Add flag to make use of nodeAuth optional.
