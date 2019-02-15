@@ -131,3 +131,7 @@ These are random thoughts that might make it into the To Do list but really need
   Would keep it as a separate version as it only works with newer browsers.
 
   Is there a way to discover whether webworkers are available? Or to have a fallback?
+
+- Layout creator
+
+  Have something that allows layouts to be easily created direct from Node Red. Almost certainly would require tying to a specific library like VueJS. Something like [vue-grid-layout](https://jbaysolutions.github.io/vue-grid-layout/) might be a good starting point.
