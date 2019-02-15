@@ -34,11 +34,11 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 These are things that have been started but I'm not quite happy to fully sign off as yet. They probably need further enhancing.
 
-* [ ] Edit front-end files (index.js|html|css, etc) from the Node-RED admin ui properties window.
+* [x] Edit front-end files (index.js|html|css, etc) from the Node-RED admin ui properties window.
 
   Started in alt. branch. Documented in [Issue #43](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/43). Note that all (text-based) files in the appropriate src folder will be exposed.
 
-* [ ] All passing of code & css from the backend.
+* [ ] Allow passing of code & css from the backend.
 
   This is live but only in a very simplistic way. Suggested enhancements:
 
@@ -47,10 +47,6 @@ These are things that have been started but I'm not quite happy to fully sign of
     Currently, it is always added. Needs an ID adding.
 
 * [ ] Add example flows to the Node-RED library. Started, 2 already added.
-
-# Next
-
-This is what needs working on next.
 
 * Security:
 
@@ -62,7 +58,9 @@ These would be nice to do at some point and would make the node more robust and 
 
 Please feel free to contribute a pull request if you would like to.
 
-- Add instance source folder location edit field to admin interface to allow it to go somewhere different.
+- 
+
+- Add instance source folder location edit field to admin interface to allow it to go somewhere different. Thanks to @Thomseeen for raising this in [Issue 44](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/44).
 
 - Extend middleware hook feature to allow for different middleware for each node instance
   instead of one for all instances.
