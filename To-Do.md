@@ -6,6 +6,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 These are things that need fixing or doing next.
 
+* [ ] Identify all occurrences of `<userDir>/uibuilder/` and replace with a single configuration variable. Same for `<userDir>/uibuilder/<url>`. Preparation for allowing these locations to be moved. Specifically to allow better handling of projects.
 * [ ] Add npm processing
 
    * [ ] Install FE frameworks into `userDir`
