@@ -6,7 +6,14 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 These are things that need fixing or doing next.
 
-* [ ] [Issue #40](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/40) - Replace module `get-installed-path` with my own code to remove dependency on `Array.prototype.find`.
+* [ ] Add npm processing
+
+   * [ ] Install FE frameworks into `userDir`
+   * [ ] For `<userDir>/uibuilder/<url>`:
+
+      * [ ] `npm init -y` (or copy template) to create `<userDir>/uibuilder/<url>/package.json`. Also copy template webpack config file and install webpack if needed.
+      * [ ] `npm build` if a build script is available in package.json
+      * [ ] `npm update` maybe have an `npm outdated` check as well (can return json if needed).
 
 # Next Gen Thoughts
 
@@ -20,7 +27,6 @@ These are things that need fixing or doing next.
 
 * [ ] Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
 
-  * Need to look up how to use npm programatically.
   * Likely libraries: jQuery, VueJS (and bootstrap-vue), RiotJS, MoonJS, REACT, UmbrellaJS, Picnic.CSS
 
 * Add build steps and devDependencies to allow for build steps when adding components.
