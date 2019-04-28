@@ -24,3 +24,5 @@
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
+- v2 Changes
+  - [v2 URI Paths](V2-URI-Paths)
