@@ -13,11 +13,11 @@ The examples shown below are references that you would put into your `index.html
 
   Examples:
 
-  * `<link rel="icon" href="./images/node-blue.ico">`
+  * `<link rel="icon" href="./images/node-blue.ico">` _(exists in `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/src/`)_
   * `<link rel="manifest" href="./manifest.json">`
   * `<link rel="stylesheet" href="./index.css" media="all">`
-  * `<script src="./uibuilderfe.min.js"></script>`
-  * `<script src="./index.js"></script>`
+  * `<script src="./uibuilderfe.min.js"></script>` _(exists in `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/src/`)_
+  * `<script src="./index.js"></script>` _(exists in `<uibRoot>/<instanceName>/src/` or `<uibRoot>/<instanceName>/dest/`)_
 
 * `<httpNodeRoot>/<instanceName>/common` is mapped to the `<uibRoot>/<instanceName>/common/` folder. This will be created if it doesn't exist. Use this to serve up resources that might be common to multiple instances of uibuilder.
 
