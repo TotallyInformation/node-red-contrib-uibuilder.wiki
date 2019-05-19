@@ -1,5 +1,9 @@
 uibuilder v2 brings a number of breaking changes from v1. This page shows the new URI paths that you need to include in your front-end HTML files.
 
+urls or paths that are surrounded with `<...>` are variable. Their definitions are shown at the bottom of the page.
+
+The examples shown below are references that you would put into your `index.html` file to make resources available to your front-end.
+
 * `<httpNodeRoot>/<instanceName>/` is mapped to several folders (shown in priority order):
 
   * `<uibRoot>/<instanceName>/dest/` (only if `index.html` exists there)
@@ -15,7 +19,16 @@ uibuilder v2 brings a number of breaking changes from v1. This page shows the ne
   * `<script src="./uibuilderfe.min.js"></script>`
   * `<script src="./index.js"></script>`
 
+* `<httpNodeRoot>/<instanceName>/common` is mapped to the `<uibRoot>/<instanceName>/common/` folder. This will be created if it doesn't exist. Use this to serve up resources that might be common to multiple instances of uibuilder.
+
+  Example:
+
+  * `<img src="./common/node-blue-192x192.png">`
+
+
 * `<httpNodeRoot>/<moduleName>/vendor/<packageName>/` is mapped to the `<userDir>/node_modules/<packageName>` folder which is where npm will install things when installing to the `userDir` folder.
+
+  uibuilder v2 picks up and serves several common front-end packages automatically (VueJS, REACT, jQuery, etc.) so you can install them yourself if you like. However, it is easier to install them from the uibuilder admin UI, just open any instance of the uibuilder node and click on the "Manage front-end libraries" button.
 
   Examples: 
 
