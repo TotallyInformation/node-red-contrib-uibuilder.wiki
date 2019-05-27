@@ -36,7 +36,7 @@ Middleware is mostly used for security processes to be added into the web server
 
 Previously, uibuilder would make use both of the middleware defined in `httpNodeMiddleware` and its own middleware defined in the uibuilder section of `settings.js`. Neither of these are now available.
 
-This is now replaced by ...TBC...
+This is now replaced by ...TBC - this is one of the last parts I need to finish...
 
 ### Front-end library packages only loaded once
 
