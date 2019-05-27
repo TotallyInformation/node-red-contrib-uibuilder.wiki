@@ -1,4 +1,7 @@
 - [Getting Started](Getting-Started)
+- v2 Changes
+  - [v2 URI Paths](V2-URI-Paths)
+  - [v2 Breaking Changes](v2-Breaking-Changes)
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [Structure and types of control messages](Control-Message-Structure)
@@ -24,5 +27,3 @@
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
-- v2 Changes
-  - [v2 URI Paths](V2-URI-Paths)
