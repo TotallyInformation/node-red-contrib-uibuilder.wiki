@@ -112,3 +112,30 @@ You may remove the jQuery and normalize.css packages if you aren't using them fo
 
 To get the new code, make sure that the appropriate flag is set in advanced settings in the admin UI then delete the `index.html`, `index.js` and `index.css` files. Alternatively, just rename them. The new files will be copied over into the correct folder.
 
+### The uibuilder front-end no longer self-starts
+
+In previous versions, the uibuilder front-end library (`uibuilderfe.js`) self-started itself.
+
+While this made its use very simple, it did add one critical limitation. Once communications between your front-end and Node-RED started, you couldn't change the path. 
+
+This meant that it was impossible to server a uibuilder front-end page from a different server or even to use a sub-folder in the node's `src` code folder.
+
+Now, you have to start the library manually using:
+
+```javascript
+uibuilder.start()
+```
+
+But if you want to have a web page in a sub-folder, you will need to call it like this:
+
+```javascript
+uibuilder.start(namespace. ioPath)
+```
+
+The namespace will be something like `<httpNodeRoot>/<uibUrl>`.
+
+The ioPath will be something like `/<httpNodeRoot>/uibuilder/vendor/socket.io`
+
+You can find these out by looking at a normal, default uibuilder page or by looking  at the details admin page which is accessible from the admin ui for any uibuilder node under the "Path & Module Details" section.
+
+To serve a uibuilder page from a different web server, in addition to the change above, simply load the socket.io client from the one provided by uibuilder. (**NOTE** not yet tested, sorry).
