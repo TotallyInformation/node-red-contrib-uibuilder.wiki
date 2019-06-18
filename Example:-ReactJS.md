@@ -17,15 +17,15 @@ Add the following to your ~/.node-red/settings.js file:
     }
 
 ## 3. Init your uibuilder folder and create your reactjs project
-a. Create a uibuilder node name it react_ui and deploy (you can choose automatic creation of .html and .css files)
-b. 'cd uibuilder'
-c. mkdir src
-d. 'cd src'
-e. Install react in here (https://reactjs.org/tutorial/tutorial.html) 
-`npm install -g create-react-app create-react-app my-app`
-f. cd my-app
-g. IMPORTANT, in your react package file, add "hostpage":"/react_ui"
-h. In your setting file of node-red, add the following:
+1. Create a uibuilder node name it react_ui and deploy (you can choose automatic creation of .html and .css files)
+1. 'cd uibuilder'
+1. mkdir src
+1. 'cd src'
+1. Install react in here (https://reactjs.org/tutorial/tutorial.html) 
+`npm install -g create-react-app && create-react-app my-app`
+1. cd my-app
+1. IMPORTANT, in your react package file, add "hostpage":"/react_ui"
+1. In your setting file of node-red, add the following:
 `uibuilder: { userVendorPackages: ['reactjs'], debug: true },`
 
 ## 4. Create the socket connection React Component
