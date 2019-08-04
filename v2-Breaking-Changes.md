@@ -14,7 +14,7 @@ _This greatly simplifies configuration_.
 
 ### Managing front-end library packages
 
-Many front-end library packages are now auto-discovered: vue, bootstrap, bootstrap-vue, jquery, moonjs, reactjs, riot, angular, picnic, umbrellajs
+Many front-end library packages are now auto-discovered: vue, bootstrap, bootstrap-vue, jquery, moonjs, reactjs, riot, angular, picnic, umbrellajs, etc.
 
 Packages that are not auto-discovered must now be installed using the node's admin UI.
 
@@ -36,7 +36,13 @@ Middleware is mostly used for security processes to be added into the web server
 
 Previously, uibuilder would make use both of the middleware defined in `httpNodeMiddleware` and its own middleware defined in the uibuilder section of `settings.js`. Neither of these are now available.
 
-This is now replaced by ...TBC - this is one of the last parts I need to finish...
+ExpressJS and Socket.IO middleware can now be added to the `<uibRoot>/.config` folder. Dummy template files are provided. Limitations are listed in the comments of the templates. Any middleware specified in `settings.js` is ignored.
+
+In addition, a per-instance middleware definition is also allowed. Both are loaded if present.
+  
+The ExpressJS middleware files are `<uibRoot>/.commonMiddleware.js` and/or `<uibRoot>/<instanceName>/.middleware.js`. The socket.io middleware files are  `<uibRoot>/.commonIoMiddleware.js` and/or `<uibRoot>/<instanceName>/.ioMiddleware.js`.
+
+If you want to use the same middleware as for `httpNodeMiddleware`, alter settings.js to read the uibuilder middleware file.
 
 ### Front-end library packages only loaded once
 
@@ -66,9 +72,9 @@ All vendor packages deployed to `userDir/node_modules` and made available by uib
 
 ### Minimum supported version of Node.JS
 
-The minimum supported version of Node.JS is now v8.5
+The minimum supported version of Node.JS is now v8.6
 
-uibuilder Node.js programming makes increasing use of ES6 features available after Node.js v8.5.
+uibuilder Node.js programming makes increasing use of ES6 features available after Node.js v8.6.
 
 Note that all front-end code including `uibuilder.html` (the admin ui) and `uibuilderfe.js` (the front-end library) using ES5 only in order to retain maximum compatibility with browsers.
 
@@ -90,7 +96,7 @@ In addition, the variable `msgsSentCtrl` is now actually being updated.
 
 This has a knock-on impact to the default `index.js` file.
 
-You will need to change the 
+If you want to track these in your front-end code, monitor them with `uibuilder.onChange('sentMsg', function(newVal){ ... })` and `uibuilder.onChange('sentCtrlMsg', function(newVal){ ... })`. See the default template for details. `msgsSent` and `msgsSentCtrl` are updated accordingly and contain the count of messages since the last page reload.
 
 ### Server file locations
 
@@ -118,7 +124,7 @@ In previous versions, the uibuilder front-end library (`uibuilderfe.js`) self-st
 
 While this made its use very simple, it did add one critical limitation. Once communications between your front-end and Node-RED started, you couldn't change the path. 
 
-This meant that it was impossible to server a uibuilder front-end page from a different server or even to use a sub-folder in the node's `src` code folder.
+This meant that it was impossible to serve a uibuilder front-end page from a different server or even to use a sub-folder in the node's `src` code folder.
 
 Now, you have to start the library manually using:
 
@@ -138,4 +144,10 @@ The ioPath will be something like `/<httpNodeRoot>/uibuilder/vendor/socket.io`
 
 You can find these out by looking at a normal, default uibuilder page or by looking  at the details admin page which is accessible from the admin ui for any uibuilder node under the "Path & Module Details" section.
 
-To serve a uibuilder page from a different web server, in addition to the change above, simply load the socket.io client from the one provided by uibuilder. (**NOTE** not yet tested, sorry).
+To serve a uibuilder page from a different web server, in addition to the change above, simply load the socket.io client from the one provided by uibuilder. (**NOTE** not yet tested, sorry). You may also need to change CORS settings.
+
+### Server/Client Timezone differences
+
+If you have a difference in timezones between your Node-RED server and your client browsers, you can track this with the `serverTimeOffset` variable which is the number of hours that the server is different to the client. 
+    
+Use as `uibuilder.onChange('serverTimeOffset', function(newVal){ ... })`.
