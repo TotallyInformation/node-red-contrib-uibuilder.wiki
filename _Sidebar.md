@@ -7,6 +7,7 @@
 - [Structure and types of control messages](Control-Message-Structure)
 - [[Front-End Library - available properties and methods]]
 - [Security Design](Security-Design)
+- [Getting started with VueJS](./Getting-Started-with-VueJS)
 - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
 - Examples
   - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
