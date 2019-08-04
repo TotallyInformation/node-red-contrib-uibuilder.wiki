@@ -2,9 +2,20 @@
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
+# To Fix
+
+* [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log.
+* [Major] Admin ui: copy index flag not set to true by default?
+* [Minor] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders.
+* [Minor] Admin ui: In file editor, cannot currently rename files.
+* [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
+* [Minor] Admin ui: Improve admin user notifications for install/remove packages
+* [Minor] Use [Glob](https://www.npmjs.com/package/glob) to enhance the source files list.
+
 # Next steps
 
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed.
+* [ ] Add "middleware" similar to the `webSocketNodeVerifyClient` in `settings.js` to allow checks on incoming messages.
 
 ### Admin UI
 
