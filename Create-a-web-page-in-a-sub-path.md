@@ -12,6 +12,8 @@ This assumes that you haven't changed the `httpNodeRoot` setting. If you had cha
 uibuilder.start('/nr/moon', '/nr/uibuilder/vendor/socket.io')
 ```
 
+---
+
 **Note** This requires v1.0.1 or better.
 
 If you want to, you can use multiple web pages with uibuilder. You can even create sub-folders and these are translated to paths:
