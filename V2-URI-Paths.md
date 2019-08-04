@@ -19,7 +19,7 @@ The examples shown below are references that you would put into your `index.html
   * `<script src="./uibuilderfe.min.js"></script>` _(exists in `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/src/`)_
   * `<script src="./index.js"></script>` _(exists in `<uibRoot>/<instanceName>/src/` or `<uibRoot>/<instanceName>/dest/`)_
 
-* `<httpNodeRoot>/<instanceName>/common` is mapped to the `<uibRoot>/<instanceName>/common/` folder. This will be created if it doesn't exist. Use this to serve up resources that might be common to multiple instances of uibuilder.
+* `<httpNodeRoot>/common` is mapped to the `<uibRoot>/common/` folder. This will be created if it doesn't exist. Use this to serve up resources that might be common to multiple instances of uibuilder.
 
   Example:
 
