@@ -1,3 +1,17 @@
+**UPDATE for v2** Please note that v2 changes the paths for vendor files to `../uibuilder/vendor/----`. 
+
+Also note that you have to manually start the library. In this example, you would use
+
+```javascript
+uibuilder.start('/moon', '/uibuilder/vendor/socket.io')
+```
+
+This assumes that you haven't changed the `httpNodeRoot` setting. If you had changed that to, lets say `/nr`, then the above would be:
+
+```javascript
+uibuilder.start('/nr/moon', '/nr/uibuilder/vendor/socket.io')
+```
+
 **Note** This requires v1.0.1 or better.
 
 If you want to, you can use multiple web pages with uibuilder. You can even create sub-folders and these are translated to paths:
