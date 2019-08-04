@@ -2,33 +2,91 @@
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
-# Priority
+# Next steps
 
-These are things that need fixing or doing next.
+* [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed.
 
-* [x] Identify all occurrences of `<userDir>/uibuilder/` and replace with a single configuration variable. Same for `<userDir>/uibuilder/<url>`. Preparation for allowing these locations to be moved. Specifically to allow better handling of projects.
-* [x] Add npm processing
+### Admin UI
 
-   * [x] Install FE frameworks into `userDir`
-   * [x] For `<userDir>/uibuilder/<url>`:
+- New _Advanced settings_ option (hidden by default)
+   - Add flag to make use of project folder optional.
+   - Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
+     giving the ability to have extra control, use a different port and separate security.
+      - Need to make use of Node-RED middleware optional.
+      - Add option to keep backups for edited files + button to reset to backup + hide backup files
 
-      * [x] `npm init -y` (or copy template) to create `<userDir>/uibuilder/<url>/package.json`. Also copy template webpack config file and install webpack if needed.
-      * [x] `npm build` if a build script is available in package.json
-      * [x] `npm update` maybe have an `npm outdated` check as well (can return json if needed).
+- Add npm package delete confirmation - probably via std NR notifications
+- When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
 
-# Next Gen Thoughts
+- Add subfolder support for dist and src, possible for root
 
-* [ ] Add flag to make use of nodeAuth optional.
-* [x] Add expandable "Advanced Properties" section in the admin ui. Move the flags into it.
-* [x] Replace comment block at top of index.js & uibuilder.js with [link to WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods).
+- Add all instances endpoint folders
+
+- ?? Can we add the current nodes URL to the info panel? ?? 
+      [See 'Read node data from node-info panel'](https://discourse.nodered.org/t/read-node-data-from-node-info-pane/10210/5)
+ 
+- Deleting one of the template files will reset it to the default if the copy flag is enabled in the main properties.
+ 
+- Add validation hints for users
+
+- Use `https://api.npms.io/v2/package/<packageName>` to highlight installed modules that have updates
+
+- Add a "Build" button, disabled by default. uibuilder will check whether there is a `package.json` file in the `<uibRoot>/<uibUrl>` folder 
+  and whether it contains a script called "build". If that exists, the build button will be enabled.
+
+     This will need you to have followed the [build instructions in the WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-VueJS-with-Webpack). Or to have come up with some other build process.
+
+    - Add example webpack build file.
+
+- Allow change of uibuilder.url to:
+   - Copy (or rename?) current folder to new folder
+
+- Provide template package.json file to go into `<uibRoot>/<uibUrl>` - provided automatically if user creates a file called package.json.
+
+* File editor needs to handle file uploads.
+* File editor needs to handle sub-folders for src & dist only.
+* File editor needs to handle common folder not just the instance folder.
+* Deal with instance folders build script if found.
+* Build script processing needs the ability to do npm handling for the instance folder not just for userDir.
+
+## New Ideas
+
+* Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED
+* Define msg.uib property as reserved. To allow for comms to specific component types and html ID's.
+   * uibuilderfe: If msg.uib present on incoming normal msg, don't include in normal msg event. Will be used in
+         dedicated uib components to allow a Dashboard-like experience.
+   * ? May need new nodes to make comms easier ?
+* New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
+   * Change FE to allow for rooms.
+* New node: cache - see WIKI cache page for details.
+* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
+
+
+## Maybe
+
+- FE - special control msg to create a new channel or room - to be used for components. Could be a separate node.
+- FE - add function to reload the page - allow for a control msg to do so.
+
+- BE - new node - "component" - Define a component to load {name, file/url, (schema)}. Trigger FE to lazy load the component on new (re)connection. Create socket.io channel
+
+- Allow folder name to be independent of uibuilder.url?
+
+- Consider option to expose both `src` and `dist` folders to the web server. Switchable.
+
+    Not directly related to this feature set but probably quite useful anyway as it would allow admins to switch between them. 
+
+- Add GIT processing?
+   - Is git command available?
+   - is front-end src folder a git repository?
+   - git commit
+   - git push
+
+# Thoughts for vNext
+
 * [ ] Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
 * [ ] Apply Babel to uibuilderfe.js to allow it to use ES6 with backward compatibility.
 
   Note the current need for an `endsWith()` polyfill for IE11.
-
-* [x] Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
-
-  * Likely libraries: jQuery, VueJS (and bootstrap-vue), RiotJS, MoonJS, REACT, UmbrellaJS, Picnic.CSS
 
 * Add build steps and devDependencies to allow for build steps when adding components.
 
