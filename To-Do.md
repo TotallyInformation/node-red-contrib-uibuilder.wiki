@@ -7,26 +7,26 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 These are things that need fixing or doing next.
 
 * [x] Identify all occurrences of `<userDir>/uibuilder/` and replace with a single configuration variable. Same for `<userDir>/uibuilder/<url>`. Preparation for allowing these locations to be moved. Specifically to allow better handling of projects.
-* [ ] Add npm processing
+* [x] Add npm processing
 
-   * [ ] Install FE frameworks into `userDir`
-   * [ ] For `<userDir>/uibuilder/<url>`:
+   * [x] Install FE frameworks into `userDir`
+   * [x] For `<userDir>/uibuilder/<url>`:
 
-      * [ ] `npm init -y` (or copy template) to create `<userDir>/uibuilder/<url>/package.json`. Also copy template webpack config file and install webpack if needed.
-      * [ ] `npm build` if a build script is available in package.json
-      * [ ] `npm update` maybe have an `npm outdated` check as well (can return json if needed).
+      * [x] `npm init -y` (or copy template) to create `<userDir>/uibuilder/<url>/package.json`. Also copy template webpack config file and install webpack if needed.
+      * [x] `npm build` if a build script is available in package.json
+      * [x] `npm update` maybe have an `npm outdated` check as well (can return json if needed).
 
 # Next Gen Thoughts
 
 * [ ] Add flag to make use of nodeAuth optional.
-* [ ] Add expandable "Advanced Properties" section in the admin ui. Move the flags into it.
-* [ ] Replace comment block at top of index.js & uibuilder.js with [link to WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods).
+* [x] Add expandable "Advanced Properties" section in the admin ui. Move the flags into it.
+* [x] Replace comment block at top of index.js & uibuilder.js with [link to WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods).
 * [ ] Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
 * [ ] Apply Babel to uibuilderfe.js to allow it to use ES6 with backward compatibility.
 
   Note the current need for an `endsWith()` polyfill for IE11.
 
-* [ ] Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
+* [x] Add some known FE libraries, allow these to be selected, triggering install if needed, add the correct source links to the initial templates - or at least show the correct source links in the admin ui.
 
   * Likely libraries: jQuery, VueJS (and bootstrap-vue), RiotJS, MoonJS, REACT, UmbrellaJS, Picnic.CSS
 
@@ -59,7 +59,7 @@ These are things that have been started but I'm not quite happy to fully sign of
 
     Currently, it is always added. Needs an ID adding.
 
-* [ ] Add example flows to the Node-RED library. Started, 2 already added.
+* [x] Add example flows to the Node-RED library. Started, 2 already added.
 
 * Security:
 
