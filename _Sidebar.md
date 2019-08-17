@@ -9,6 +9,7 @@
 - [Security Design](Security-Design)
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
+  - [Example charts using Chartkick/Chart.js/Google](./Integrating-Chartkick)
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
