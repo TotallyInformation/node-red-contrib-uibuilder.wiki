@@ -4,6 +4,8 @@ Add an instance of uibuilder to your flows and replace the index.html and index.
 
 I'm loading the chart libraries using a CDN here, the next step would be to install the two packages using uibuilder's npm interface.
 
+The example flow sends a random number to the app every 10 seconds which is used to update the donut chart.
+
 Note that the following flow also includes 2 comment nodes containing the html and javascript
 
 ## flow
