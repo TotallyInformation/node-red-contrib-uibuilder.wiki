@@ -154,7 +154,7 @@ var app1 = new Vue({
 }) // --- End of app1 --- //
 
 // EOF
-``
+```
 
 ## my-component.vue
 
