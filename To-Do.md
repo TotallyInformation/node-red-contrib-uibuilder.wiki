@@ -16,6 +16,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed.
 * [ ] Add "middleware" similar to the `webSocketNodeVerifyClient` in `settings.js` to allow checks on incoming messages.
+* [ ] Add index web page for the `common` folder.
 
 ### Admin UI
 
