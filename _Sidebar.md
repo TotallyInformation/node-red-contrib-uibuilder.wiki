@@ -10,7 +10,7 @@
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Dynamically load .vue files without a build step](./Dynamically-load-.vue-files-without-a-build-step)
-  - [Example charts using Chartkick/Chart.js/Google](./Integrating-Chartkick)
+  - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
