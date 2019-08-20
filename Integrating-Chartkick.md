@@ -87,6 +87,8 @@ Note that the following flow also includes 2 comment nodes containing the html a
 ```
 
 ## javascript
+
+```javascript
 /* jshint browser: true, esversion: 5 */
 /* globals document,Vue,window,uibuilder */
 // @ts-nocheck
@@ -164,6 +166,4 @@ var app1 = new Vue({
 }) // --- End of app1 --- //
 
 // EOF
-```javascript
-
 ```
