@@ -1,7 +1,7 @@
 Vue single file components support the usage of using different processors than the default HTML for templates, JavaScript for the script, and CSS for the style. To do so, you can add the `lang="<processor name>"` attribute to the outer tag. For example, to use SCSS instead of CSS, use `<style lang="scss">`. Below follows a non-exhaustive list of boilerplates to set up pre-processing capabilities for each type. 
 
 ## Prerequisites
-Set up `http-vue-loader` following the instructions on [the previous page](./Dynamically-load-.vue-files-without-a-build-step).
+Set up `http-vue-loader` following the instructions on the [Dynamically load .vue files without a build step](./Dynamically-load-.vue-files-without-a-build-step) page.
 
 ## SCSS
 To add SCSS support, you will need [`Sass.js`](https://github.com/medialize/sass.js). This functions as a browser-based compiler for SASS/SCSS. It is fairly heavy, and users may experience this in the load times. However, while the Sass.js instructions describe that users on Node should use `node-sass` instead, this won't work if you are creating a frontend without a build step. 
