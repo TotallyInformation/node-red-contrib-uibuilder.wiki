@@ -1,6 +1,6 @@
 **UPDATE 2019-09-02**: Updated for uibuilder v2.0.1, confirmed to work with MoonJS v0.11.0
 
-This is a slightly more advanced example than the basic MoonJS one. The installation and setup is the same, use the following files.
+This is a slightly more advanced example than the basic MoonJS one. The installation and setup is the same, use the following files. This example is included with uibuilder and can be found in the the Examples library.
 
 Note that processing of updated from Node-RED happens in the `mounted` hook. That is one way of setting up the change processes. Feel free to think up other ways and add them to the WIKI!
 
