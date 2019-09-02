@@ -1,3 +1,5 @@
+**Note**: This page has not been updated for uibuilder v2 so may need some tweaking. If you use webpack, please consider updating this page.
+
 ### How to use webpack to bundle a uibuilder app into the dist folder for most efficient operation when page loading).
 
 This is not necessarily fully authoritative as I am still learning about webpack, so any input will be received gladly, but it does seem to work for me.
