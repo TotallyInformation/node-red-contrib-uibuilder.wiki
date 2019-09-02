@@ -1,3 +1,5 @@
+**NOTE**: Needs updating for uibuilder v2. If you use REACT with uibuilder, please consider updating this article. Thanks.
+
 # Example: ReactJS
 This is a quick introduction on how you can use Node-red, uibuilder and react all together.
 
