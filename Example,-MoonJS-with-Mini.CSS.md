@@ -1,4 +1,4 @@
-**UPDATE 2019-09-02**: Updated for uibuilder v2.0.1, confirmed to work with MoonJS v0.11.0
+**UPDATE 2019-09-02**: Updated for uibuilder v2.0.1, confirmed to work with [MoonJS](https://kbrsh.github.io/moon/) v0.11.0
 
 This is a slightly more advanced example than the basic MoonJS one. The installation and setup is the same, use the following files. This example is included with uibuilder and can be found in the the Examples library.
 
