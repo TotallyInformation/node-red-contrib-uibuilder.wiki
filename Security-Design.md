@@ -1,3 +1,5 @@
+**Note**: This page is now out of date. uibuilder v2 has made some fundamental changes, some of which will support better approaches to security but I've yet to fully explore them and come up with examples. I will update this page when I have.
+
 This page aims to set out the requirements and outline design for security for uibuilder. 
 
 The aim is to enable [JWT](https://jwt.io/) capability for both resources (e.g. pages) and Socket.IO connections.
