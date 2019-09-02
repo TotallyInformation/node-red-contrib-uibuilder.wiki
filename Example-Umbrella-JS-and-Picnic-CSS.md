@@ -1,3 +1,5 @@
+**NOTE**: Needs updating for uibuilder v2. If you use UmbrellaJS with uibuilder, please consider updating this article. Thanks.
+
 Thanks to [Dave CJ](https://github.com/dceejay) for this one. Using [Umbrella.JS](https://umbrellajs.com/) for the reactive front-end code and the lightweight CSS framework [Picnic CSS](https://picnicss.com/) for styling.
 
 Umbrella JS is a lightweight alternative to JQuery.
