@@ -1,49 +1,22 @@
-Here is a quick example using [UIbuilder](https://flows.nodered.org/node/node-red-contrib-uibuilder) which is an alternative UI for Node-RED.
+**UPDATE 2019-09-02**: Updated for uibuilder v2.
 
-It demonstrates the use of a lightweight front-end library, [MoonJS](http://moonjs.ga/), which can be a lot faster and easier to work with than Node-RED's built-in Dashboard UI once you reach the point of needing to customise the UI beyond the standard capabilities of Dashboard.
+Here is a quick example using [uibuilder](https://flows.nodered.org/node/node-red-contrib-uibuilder) which is an alternative UI for Node-RED.
+
+It demonstrates the use of a lightweight front-end library, [MoonJS](https://kbrsh.github.io/moon/), which can be a lot faster and easier to work with than Node-RED's built-in Dashboard UI once you reach the point of needing to customise the UI beyond the standard capabilities of Dashboard.
 
 This is a really quick demo of what you can do with uibuilder. MoonJS is a lightweight alternative to the likes
 of Angular (used by Dashboard), REACT, VueJS, etc. It is fast and _really_ easy to use.
 
 Here are the steps to set up (details given below):
 
-1. Install MoonJS & uibuilder using npm
-2. Add reference for MoonJS to settings.js
-3. Restart Node-RED and add a uibuilder node with input and output nodes (see the flow for the simplest of examples)
-4. Copy the template html, js and css files from the uibuilder master folder to the uibuilder folder in your userDir. Amend as per the examples below
+1. Install uibuilder using the Node-RED pallete manager 
+2. Add a uibuilder node & deploy
+3. Install `moonjs` & `normalize.css` using uibuilder's library manager
+3. Add input and output nodes (see the flow for the simplest of examples)
+4. Edit the index.[html,js,css] files as per the examples below
 5. Open the uibuilder URL and send msg's both ways to see it working.
 
 Note that I will assume your `userDir` is at `~/.node-red` which is the default.
-
-### 1. Install MoonJS & uibuilder using npm
-Open a terminal/command prompt, cd to `~/.node-red` (most platforms including Windows PowerShell, `%USERPROFILE%\.node-red` for Windows cmd prompt).
-
-`npm install node-red-contrib-uibuilder moonjs --save`
-
-### 2. Add reference for MoonJS to settings.js
-Add the following to your `~/.node-red/settings.js` file:
-```javascript
-    uibuilder: {
-        userVendorPackages: ['moonjs'],
-        debug: true
-    }
-```
-Don't forget to fix any preceding/trailing comma's to ensure that the JavaScript object is valid.
-
-### 3. Restart Node-RED and add a uibuilder node with input and output nodes
-After restarting Node-RED, import the flow given below and deploy. Note that the instance of the uibuilder
-node in the example flow has its URL set to `moon`.
-
-### 4. Copy/amend the template files
-You should now have a folder `~/.node-red/uibuilder/moon/src`. You need to copy over the files
-shown below into that folder. You will be replacing the files that the deployment of the node has copied over for you.
-
-### 5. Open the uibuilder URL
-In your favourite browser, navigate to the moon url. If you are using default settings and running Node-RED
-on the same machine as the browser, this will be http://localhost:1880/moon.
-
-Now you can use the button in the web page to send a message back to Node-RED, the data will appear
-in the debug output pane. Then you can use the Inject node to send a message to the browser.
 
 ### Example Flow
 Import this to Node-RED & deploy.
@@ -100,21 +73,11 @@ Import this to Node-RED & deploy.
 ```
 
 ## Example front-end files
-These go in `~/.node-red/uibuilder/moon/src`
+
 ### index.html
 ```html
 <!doctype html>
-<html lang="en">
-  <!--
-    This is the default, template html for uibuilder.
-    It is only meant to demonstrate the use of JQuery to dynamically
-    update the ui based on incoming/outgoing messages from/to the
-    Node-RED server.
-
-    You will want to alter this to suite your own needs. To do so,
-    copy this file to <userDir>/uibuilder/<url>/src.
-  -->
-<head>
+<html lang="en"><head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
@@ -122,30 +85,10 @@ These go in `~/.node-red/uibuilder/moon/src`
     <title>Node-RED UI Builder</title>
     <meta name="description" content="Node-RED UI Builder">
 
-    <link rel="icon" href="images/node-red.ico">
+    <link rel="icon" href="images/node-blue.ico">
 
-    <!-- See https://goo.gl/OOhYW5 -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#3f51b5">
-
-    <!-- Used if adding to homescreen for Chrome on Android. Fallback for manifest.json -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Node-RED UI Builder">
-
-    <!-- Used if adding to homescreen for Safari on iOS -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Node-RED UI Builder">
-
-    <!-- Homescreen icons for Apple mobile use if required
-        <link rel="apple-touch-icon" href="/images/manifest/icon-48x48.png">
-        <link rel="apple-touch-icon" sizes="72x72" href="/images/manifest/icon-72x72.png">
-        <link rel="apple-touch-icon" sizes="96x96" href="/images/manifest/icon-96x96.png">
-        <link rel="apple-touch-icon" sizes="144x144" href="/images/manifest/icon-144x144.png">
-        <link rel="apple-touch-icon" sizes="192x192" href="/images/manifest/icon-192x192.png">
-    -->
-    <link rel="stylesheet" href="vendor/normalize.css/normalize.css" media="all">
-    <link rel="stylesheet" href="index.css" media="all">
+    <link rel="stylesheet" href="../uibuilder/vendor/normalize.css/normalize.css" media="all">
+    <link rel="stylesheet" href="./index.css" media="all">
 
 </head>
 <body>
@@ -154,7 +97,7 @@ These go in `~/.node-red/uibuilder/moon/src`
             UIbuilder + Moon for Node-RED
         </h1>
         <p>
-            This is a uibuilder test using <a href="http://moonjs.ga/">Moon.JS</a> as a front-end library.
+            This is a uibuilder test using <a href="https://kbrsh.github.io/moon/">Moon.JS</a> as a front-end library.
             See the 
             <a href="https://github.com/TotallyInformation/node-red-contrib-uibuilder">node-red-contrib-uibuilder</a>
             README for details on how to use UIbuilder.
@@ -178,26 +121,24 @@ These go in `~/.node-red/uibuilder/moon/src`
     <!-- These MUST be in the right order. Note no leading / -->
     <!-- REQUIRED: Socket.IO is loaded only once for all instances
                    Without this, you don't get a websocket connection -->
-    <script src="/uibuilder/socket.io/socket.io.js"></script>
-    <!-- Note no leading / -->
-    <!-- OPTIONAL: JQuery can be removed if not required -->
-    <!-- <script src="vendor/jquery/dist/jquery.min.js"></script> -->
-    <!-- REQUIRED: Sets up Socket listeners and the msg object -->
-    <script src="vendor/moonjs/dist/moon.min.js"></script>    <!-- //prod version -->
-    <!-- <script src="vendor/moonjs/dist/moon.js"></script>   //dev version -->
-    <!-- <script src="uibuilderfe.js"></script>   //dev version -->
-    <script src="uibuilderfe.min.js"></script> <!--    //prod version -->
-    <!-- OPTIONAL: You probably want this. Put your custom code here -->
-    <script src="index.js"></script>
+    <script src="../uibuilder/vendor/socket.io/socket.io.js"></script>
+    <script src="../uibuilder/vendor/moonjs/dist/moon.min.js"></script>    <!-- //prod version -->
+    <!-- <script src="../uibuilder/vendor/moonjs/dist/moon.js"></script>   //dev version -->
+    <!-- <script src="./uibuilderfe.js"></script>   //dev version -->
+    <script src="./uibuilderfe.min.js"></script> <!--    //prod version -->
+    <!-- OPTIONAL: Put your custom code in here -->
+    <script src="./index.js"></script>
 
 </body>
 </html>
 ```
 ### index.js
 ```JavaScript
-/*global document,$,window,io */
+/* jshint browser: true, esversion: 5, asi: true */
+/* globals document,Moon,window,uibuilder */
+// @ts-nocheck
 /*
-  Copyright (c) 2017 Julian Knight (Totally Information)
+  Copyright (c) 2019 Julian Knight (Totally Information)
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -289,6 +230,13 @@ const app1 = new Moon({
         
         mounted: function(){
             console.debug('app mounted - setting up uibuilder watchers')
+
+            /** **REQUIRED** Start uibuilder comms with Node-RED @since v2.0.0-dev3
+             * Pass the namespace and ioPath variables if hosting page is not in the instance root folder
+             * e.g. If you get continual `uibuilderfe:ioSetup: SOCKET CONNECT ERROR` error messages.
+             * e.g. uibuilder.start('/nr/uib', '/nr/uibuilder/vendor/socket.io') // change to use your paths/names
+             */
+            uibuilder.start()
 
             this.set( 'feVersion', uibuilder.get('version'))
 
