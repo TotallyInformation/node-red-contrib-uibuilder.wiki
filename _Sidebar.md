@@ -16,15 +16,11 @@
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
 - Examples
+  - [Simple Caching Example]()
   - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
-  - [Basic Riot app](./Example:-RiotJS)
-  - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
-  - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
   - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
-  - [Basic ReactJS](./Example:-ReactJS)
-  - [Simple Vue.js app](./Simple-Example-using-VueJS)
 - How To
   - [How to send data when a client connects or reloads the page](How-to-send-data-when-a-client-connects-or-reloads-the-page)
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
@@ -35,3 +31,8 @@
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
+- v1 Examples (these need updating to uibuilder v2)
+  - [Basic Riot app](./Example:-RiotJS)
+  - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
+  - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
+  - [Basic ReactJS](./Example:-ReactJS)
