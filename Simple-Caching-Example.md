@@ -1,4 +1,4 @@
-A simple example of how to do caching with a function node is included with uibuilder v2. You can import the example from the library in Node-RED.
+A simple example of how to do caching with a function node is included with uibuilder v2.0.2 or above. You can import the example from the library in Node-RED.
 
 ## References
 
