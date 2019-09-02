@@ -1,26 +1,25 @@
-This is an example of using uibuilder with just JQuery. JQuery is included in the node installation by default. These are, in fact, the default master template files that are copied into your local folder.
+**UPDATE 2019-09-02**: Updated for uibuilder v2.
 
-For simple use, JQuery is adequate to enable you to dynamically update the UI as messages come into the node and across to the front end over Socket.IO. For more advanced use, consider using a front-end library such as Moon or Riot, there are examples for these in the uibuilder WIKI.
+This is an example of using uibuilder with just JQuery. JQuery is included in the node installation by default. 
+
+This example is included in the uibuilder installation. Import it from the examples.
+
+For simple use, JQuery can be adequate to enable you to dynamically update the UI as messages come into the node and across to the front end over Socket.IO. For more advanced use, consider using a front-end library such as the default VueJS.
 
 Note that I will assume your `userDir` is at `~/.node-red` which is the default.
 
-### 1. Install uibuilder using npm
-Open a terminal/command prompt, cd to `~/.node-red` (most platforms including Windows PowerShell, `%USERPROFILE%\.node-red` for Windows cmd prompt).
+## Installation
 
-`npm install node-red-contrib-uibuilder --save`
+For easy installation, use the import menu, and choose the jquery entry from the uibuilder examples. Then amend the index.(html|js|css) files from the text contained in the comment nodes.
 
-### 2. Restart Node-RED and add a uibuilder node with input and output nodes
-After restarting Node-RED, import the flow given below and deploy. Note that the instance of the uibuilder
-node in the example flow has its URL set to `uibuilder` which is the default.
+To manually install:
 
-### 3. Amend the template files
-You should now have a folder `~/.node-red/uibuilder/uibuilder/src`. The deployment of the node instance has copied over the template index.(html|js|css) files for you. You can now edit those to meet your own requirements. This example assumes you are using the originals.
-
-If you want to update to the latest master template files, simply delete or rename your copies and force a redeployment of the node.
-
-### 4. Open the uibuilder URL
-In your favourite browser, navigate to the `/uibuilder` url. If you are using default settings and running Node-RED
-on the same machine as the browser, this will be `http://localhost:1880/uibuilder`.
+1. Install uibuilder using Node-RED's palette manager
+2. Add a uibuilder node and deploy
+3. Amend the template files index.(html|js|css) according to the examples given here
+2. Add input and output nodes & re-deploy
+4. Open the `jq` URL In your favourite browser. If you are using default settings and running Node-RED
+on the same machine as the browser, this will be `http://localhost:1880/jq`.
 
 The JQuery example doesn't currently have a button to send a message back to Node-RED but you can open your browser's developer console and type in something like:
 
@@ -37,74 +36,161 @@ The msg should then appear in the debug window of Node-RED.
 Import this to Node-RED and deploy.
 [[/images/uibuilder-flow.png|Screenshot of flow]]
 ```json
-[{"id":"56888c14.108754","type":"inject","z":"106ba95c.ff91e7","name":"","topic":"","payload":"{\"fred\":\"jim\", \"billy\": 500}","payloadType":"json","repeat":"","crontab":"","once":false,"x":130,"y":160,"wires":[["36210ab8.3e1b76"]]},{"id":"c60764c8.90faa8","type":"debug","z":"106ba95c.ff91e7","name":"uibuilder-debug","active":true,"console":"false","complete":"true","x":480,"y":160,"wires":[]},{"id":"36210ab8.3e1b76","type":"uibuilder","z":"106ba95c.ff91e7","name":"a","url":"uibuilder","fwdInMessages":false,"x":280,"y":160,"wires":[["c60764c8.90faa8"]]}]
+[
+    {
+        "id": "a8ef56e9.e61a98",
+        "type": "debug",
+        "z": "63281c77.40a064",
+        "name": "jquery-debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 650,
+        "y": 2080,
+        "wires": []
+    },
+    {
+        "id": "2eb501ec.6cb09e",
+        "type": "uibuilder",
+        "z": "63281c77.40a064",
+        "name": "jQuery Example",
+        "topic": "",
+        "url": "jq",
+        "fwdInMessages": false,
+        "allowScripts": false,
+        "allowStyles": false,
+        "copyIndex": true,
+        "showfolder": false,
+        "x": 460,
+        "y": 2100,
+        "wires": [
+            [
+                "a8ef56e9.e61a98"
+            ],
+            [
+                "54132099.1a374"
+            ]
+        ]
+    },
+    {
+        "id": "8f8cb1e.3cc5a5",
+        "type": "inject",
+        "z": "63281c77.40a064",
+        "name": "",
+        "topic": "uibuilder-jquery",
+        "payload": "{\"lib\":\"jquery\", \"testNum\": 500}",
+        "payloadType": "json",
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "x": 320,
+        "y": 2100,
+        "wires": [
+            [
+                "2eb501ec.6cb09e"
+            ]
+        ]
+    },
+    {
+        "id": "54132099.1a374",
+        "type": "debug",
+        "z": "63281c77.40a064",
+        "name": "uib controls",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 650,
+        "y": 2120,
+        "wires": []
+    },
+    {
+        "id": "f08129f6.4ada58",
+        "type": "comment",
+        "z": "63281c77.40a064",
+        "name": "uibuilder/jQuery Example",
+        "info": "[Front-End](/jq)\n\n## Configuration\n\nInstall jQuery via the nodes configuration panel.\n\nThen update the files:\n\n* `index.html`\n* `index.js`\n* `index.css`\n\nAccording to the jQuery example(s) in the \n[WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-JQuery)\nwhich are also included in the 3 other comment nodes in this example.",
+        "x": 310,
+        "y": 2040,
+        "wires": []
+    },
+    {
+        "id": "c30edc95.8f826",
+        "type": "comment",
+        "z": "63281c77.40a064",
+        "name": "index.html",
+        "info": "<!doctype html>\n<html lang=\"en\"><head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes\">\n\n    <title>uibuilder jQuery example</title>\n    <meta name=\"description\" content=\"Node-RED uibuilder - Example using jQuery\">\n\n    <link rel=\"icon\" href=\"./images/node-blue.ico\">\n\n    <!-- OPTIONAL: Normalize is used to make things the same across browsers. Index is for your styles -->\n    <link rel=\"stylesheet\" href=\"../uibuilder/vendor/normalize.css/normalize.css\">\n    <link rel=\"stylesheet\" href=\"./index.css\" media=\"all\">\n\n</head><body>\n    <!-- The \"app\" element is where the code for dynamic updates is attached -->\n    <div id=\"app\">\n        <h1>\n            Welcome to UIbuilder for Node-RED\n        </h1>\n        <p>\n            This is an example of using uibuilder with jQuery. If you open the developer console, you will see some debug output.\n            You can also see some dynamic data updating below, thanks to JQuery.\n            Additional information may be available in the\n            <a href=\"https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-JQuery\">WIKI</a>\n        </p>\n        <p>\n            Please see the README for the\n            <a href=\"https://github.com/TotallyInformation/node-red-contrib-uibuilder\">node-red-contrib-uibuilder</a>\n            node for details on how to use uibuilder.\n        </p>\n        <h2>Dynamic Data (via JQuery)</h2>\n        <p>UIBuilder Front-End Version: <span id=\"feVersion\"></span></p>\n        <p>Websocket State: <span id=\"socketConnectedState\"></span></p>\n        <p>Messages Received: <span id=\"msgsReceived\"></span></p>\n        <p>Control Messages Received: <span id=\"msgsControl\"></span></p>\n        <p>Messages Sent: <span id=\"msgsSent\"></span></p>\n        <p>Last Message Received:</p>\n        <code id=\"showMsg\"></code>\n        <p>Last Control Message Received:</p>\n        <code id=\"showCtrlMsg\"></code>\n        <p>Last Message Sent:</p>\n        <code id=\"showMsgSent\"></code>\n    </div>\n    <!-- These MUST be in the right order. Note no leading / -->\n    <!-- REQUIRED: Socket.IO is loaded only once for all instances\n                     Without this, you don't get a websocket connection -->\n    <script src=\"../uibuilder/vendor/socket.io/socket.io.js\"></script>\n\n    <!-- --- Vendor Libraries - Load in the right order --- -->\n    <script src=\"../uibuilder/vendor/jquery/dist/jquery.min.js\"></script>\n\n    <!-- REQUIRED: Sets up Socket listeners and the msg object -->\n    <!-- <script src=\"./uibuilderfe.js\"></script>   //dev version -->\n    <script src=\"./uibuilderfe.min.js\"></script> <!--    //prod version -->\n    <!-- OPTIONAL: Put your custom code in here -->\n    <script src=\"./index.js\"></script>\n\n</body></html>\n",
+        "x": 500,
+        "y": 2040,
+        "wires": [],
+        "icon": "node-red/parser-html.svg"
+    },
+    {
+        "id": "8bd07771.336748",
+        "type": "comment",
+        "z": "63281c77.40a064",
+        "name": "index.js",
+        "info": "/* jshint browser: true, esversion: 5, asi: true */\n/*globals $, uibuilder */\n// @ts-nocheck\n/*\n  Copyright (c) 2019 Julian Knight (Totally Information)\n\n  Licensed under the Apache License, Version 2.0 (the \"License\");\n  you may not use this file except in compliance with the License.\n  You may obtain a copy of the License at\n\n  http://www.apache.org/licenses/LICENSE-2.0\n\n  Unless required by applicable law or agreed to in writing, software\n  distributed under the License is distributed on an \"AS IS\" BASIS,\n  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n  See the License for the specific language governing permissions and\n  limitations under the License.\n*/\n'use strict'\n\n/** @see https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods */\n\n// When JQuery is ready, update\n$( document ).ready(function() {\n    /** **REQUIRED** Start uibuilder comms with Node-RED @since v2.0.0-dev3\n     * Pass the namespace and ioPath variables if hosting page is not in the instance root folder\n     * e.g. If you get continual `uibuilderfe:ioSetup: SOCKET CONNECT ERROR` error messages.\n     * e.g. uibuilder.start('/nr/uib', '/nr/uibuilder/vendor/socket.io') // change to use your paths/names\n     */\n    uibuilder.start()\n\n    // Initial set\n    $('#msgsReceived').text( uibuilder.get('msgsReceived') )\n    $('#msgsControl').text( uibuilder.get('msgsCtrl') )\n    $('#msgsSent').text( uibuilder.get('msgsSent') )\n    $('#socketConnectedState').text( uibuilder.get('ioConnected') )\n    $('#feVersion').text( uibuilder.get('version') )\n\n    // Turn on debugging (default is off)\n    //uibuilder.debug(true)\n\n    // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO\n    // Note that you can also listen for 'msgsReceived' as they are updated at the same time\n    // but newVal relates to the attribute being listened to.\n    uibuilder.onChange('msg', function(newVal){\n        console.info('property msg changed!')\n        console.dir(newVal)\n        $('#showMsg').text(JSON.stringify(newVal))\n        //uibuilder.set('msgCopy', newVal)\n    })\n\n    // You can get attributes manually. Non-existent attributes return 'undefined'\n    //console.dir(uibuilder.get('msg'))\n\n    // You can also set things manually. See the list of attributes top of page.\n    // You can add arbitrary attributes to the object, you cannot overwrite internal attributes\n\n    // Try setting a restricted, internal attribute - see the warning in the browser console\n    uibuilder.set('msg', 'You tried but failed!')\n\n    // Remember that onChange functions don't trigger if you haven't set them\n    // up BEFORE an attribute change.\n    uibuilder.onChange('msgCopy', function(newVal){\n        console.info('msgCopy changed. New value: ', newVal)\n    })\n\n    // Now try setting a new attribute - this will be an empty object because\n    // msg won't yet have been received\n    uibuilder.set('msgCopy', uibuilder.msg)\n    // Hint: Try putting this set into the onChange for 'msg'\n\n    // As noted, we could get the msg here too\n    uibuilder.onChange('msgsReceived', function(newVal){\n        console.info('New msg sent to us from Node-RED over Socket.IO. Total Count: ', newVal)\n        $('#msgsReceived').text(newVal)\n        // uibuilder.msg is a shortcut for uibuilder.get('msg')\n        //$('#showMsg').text(JSON.stringify(uibuilder.msg))\n    })\n\n    // If Socket.IO connects/disconnects\n    uibuilder.onChange('ioConnected', function(newVal){\n        console.info('Socket.IO Connection Status Changed: ', newVal)\n        $('#socketConnectedState').text(newVal)\n    })\n\n    // If a message is sent back to Node-RED\n    uibuilder.onChange('msgsSent', function(newVal){\n        console.info('New msg sent to Node-RED over Socket.IO. Total Count: ', newVal)\n        $('#msgsSent').text(newVal)\n        $('#showMsgSent').text(JSON.stringify(uibuilder.get('sentMsg')))\n    })\n\n    // If we receive a control message from Node-RED\n    uibuilder.onChange('msgsCtrl', function(newVal){\n        console.info('New control msg sent to us from Node-RED over Socket.IO. Total Count: ', newVal)\n        $('#msgsControl').text(newVal)\n        $('#showCtrlMsg').text(JSON.stringify(uibuilder.get('ctrlMsg')))\n    })\n\n    //Manually send a message back to Node-RED after 2 seconds\n    window.setTimeout(function(){\n        console.info('Sending a message back to Node-RED - after 2s delay')\n        uibuilder.send( { 'topic':'uibuilderfe', 'payload':'I am a message sent from the uibuilder front end' } )\n    }, 2000)\n\n}) // --- End of JQuery Ready --- //\n\n// EOF\n",
+        "x": 630,
+        "y": 2040,
+        "wires": [],
+        "icon": "font-awesome/fa-code"
+    },
+    {
+        "id": "9b587d6d.a6fb",
+        "type": "comment",
+        "z": "63281c77.40a064",
+        "name": "index.css",
+        "info": "body {font-family: sans-serif;}\ndiv, p, code { margin:0.3em; padding: 0.3em;}",
+        "x": 760,
+        "y": 2040,
+        "wires": [],
+        "icon": "node-red/hash.svg"
+    }
+]
 ```
 
 ## Example front-end files
-These go in `~/.node-red/uibuilder/uibuilder/src`
+
 ### index.html
 ```html
 <!doctype html>
-<html lang="en">
-  <!--
-    This is the default, template html for uibuilder.
-    It is only meant to demonstrate the use of JQuery to dynamically
-    update the ui based on incoming/outgoing messages from/to the
-    Node-RED server.
-
-    You will want to alter this to suite your own needs. To do so,
-    copy this file to <userDir>/uibuilder/<url>/src.
-  -->
-<head>
+<html lang="en"><head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
 
-    <!-- See https://goo.gl/OOhYW5 -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#3f51b5">
+    <title>uibuilder jQuery example</title>
+    <meta name="description" content="Node-RED uibuilder - Example using jQuery">
 
-    <!-- Used if adding to homescreen for Chrome on Android. Fallback for manifest.json -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Node-RED UI Builder">
-
-    <!-- Used if adding to homescreen for Safari on iOS -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Node-RED UI Builder">
-
-    <!-- Homescreen icons for Apple mobile use if required
-        <link rel="apple-touch-icon" href="/images/manifest/icon-48x48.png">
-        <link rel="apple-touch-icon" sizes="72x72" href="/images/manifest/icon-72x72.png">
-        <link rel="apple-touch-icon" sizes="96x96" href="/images/manifest/icon-96x96.png">
-        <link rel="apple-touch-icon" sizes="144x144" href="/images/manifest/icon-144x144.png">
-        <link rel="apple-touch-icon" sizes="192x192" href="/images/manifest/icon-192x192.png">
-    -->
-
-    <title>Node-RED UI Builder</title>
-    <meta name="description" content="Node-RED UI Builder">
-
-    <link rel="icon" href="images/node-blue.ico">
+    <link rel="icon" href="./images/node-blue.ico">
 
     <!-- OPTIONAL: Normalize is used to make things the same across browsers. Index is for your styles -->
-    <link rel="stylesheet" href="vendor/normalize.css/normalize.css">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="../uibuilder/vendor/normalize.css/normalize.css">
+    <link rel="stylesheet" href="./index.css" media="all">
 
-</head>
-<body>
+</head><body>
     <!-- The "app" element is where the code for dynamic updates is attached -->
     <div id="app">
         <h1>
             Welcome to UIbuilder for Node-RED
         </h1>
         <p>
-            This is the default web page. If you open the developer console, you will see some debug output.
+            This is an example of using uibuilder with jQuery. If you open the developer console, you will see some debug output.
             You can also see some dynamic data updating below, thanks to JQuery.
+            Additional information may be available in the
+            <a href="https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-JQuery">WIKI</a>
         </p>
         <p>
             Please see the README for the
             <a href="https://github.com/TotallyInformation/node-red-contrib-uibuilder">node-red-contrib-uibuilder</a>
-            node for details on how to use UIbuilder.
+            node for details on how to use uibuilder.
         </p>
         <h2>Dynamic Data (via JQuery)</h2>
         <p>UIBuilder Front-End Version: <span id="feVersion"></span></p>
@@ -119,21 +205,21 @@ These go in `~/.node-red/uibuilder/uibuilder/src`
         <p>Last Message Sent:</p>
         <code id="showMsgSent"></code>
     </div>
-
     <!-- These MUST be in the right order. Note no leading / -->
     <!-- REQUIRED: Socket.IO is loaded only once for all instances
-                   Without this, you don't get a websocket connection -->
-    <script src="/uibuilder/socket.io/socket.io.js"></script>
-    <!-- Note no leading / -->
-    <!-- OPTIONAL: JQuery can be removed if not required -->
-    <script src="vendor/jquery/dist/jquery.min.js"></script>
-    <!-- REQUIRED: Sets up Socket listeners and the msg object -->
-    <script src="uibuilderfe.min.js"></script>
-    <!-- OPTIONAL: You probably want this. Put your custom code here -->
-    <script src="index.js"></script>
+                     Without this, you don't get a websocket connection -->
+    <script src="../uibuilder/vendor/socket.io/socket.io.js"></script>
 
-</body>
-</html>
+    <!-- --- Vendor Libraries - Load in the right order --- -->
+    <script src="../uibuilder/vendor/jquery/dist/jquery.min.js"></script>
+
+    <!-- REQUIRED: Sets up Socket listeners and the msg object -->
+    <!-- <script src="./uibuilderfe.js"></script>   //dev version -->
+    <script src="./uibuilderfe.min.js"></script> <!--    //prod version -->
+    <!-- OPTIONAL: Put your custom code in here -->
+    <script src="./index.js"></script>
+
+</body></html>
 ```
 
 Note that you can use uibuilderfe.js if you want to be able to debug my front-end library more easily.
@@ -145,9 +231,11 @@ div, p, code { margin:0.3em; padding: 0.3em;}
 ```
 ### index.js
 ```JavaScript
-/*global document,$,window,uibuilder */
+/* jshint browser: true, esversion: 5, asi: true */
+/*globals $, uibuilder */
+// @ts-nocheck
 /*
-  Copyright (c) 2017 Julian Knight (Totally Information)
+  Copyright (c) 2019 Julian Knight (Totally Information)
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -161,43 +249,19 @@ div, p, code { margin:0.3em; padding: 0.3em;}
   See the License for the specific language governing permissions and
   limitations under the License.
 */
-/**
- * This is the default, template Front-End JavaScript for uibuilder
- * It is usable as is though you will want to add your own code to
- * process incoming and outgoing messages.
- * 
- *   uibuilder: The main global object containing the following...
- *     Methods:
- *       .onChange(attribute, callbackFn) - listen for changes to attribute and execute callback when it changes
- *       .get(attribute)        - Get any available attribute
- *       .set(attribute, value) - Set any available attribute (can't overwrite internal attributes)
- *       .msg                   - Shortcut to get the latest value of msg. Equivalent to uibuilder.get('msg')
- *       .send(msg)             - Shortcut to send a msg back to Node-RED manually
- *       .debug(true/false)     - Turn on/off debugging
- *       .uiDebug(type,msg)     - Utility function: Send debug msg to console (type=[log,info,warn,error,dir])
- *     Attributes with change events (only accessible via .get method except for msg)
- *       .msg          - Copy of the last msg sent from Node-RED over Socket.IO
- *       .send         - Copy of the last msg sent by us to Node-RED
- *       .ctrlMsg      - Copy of the last control msg received by us from Node-RED (Types: ['shutdown','server connected'])
- *       .msgsReceived - How many standard messages have we received
- *       .msgsSent     - How many messages have we sent
- *       .msgsCtrl     - How many control messages have we received
- *       .ioConnected  - Is Socket.IO connected right now? (true/false)
- *     Attributes without change events
- *           (only accessible via .get method, reload page to get changes, don't change unless you know what you are doing)
- *       .debug       - true/false, controls debug console logging output
- *       ---- You are not likely to need any of these ----
- *       .version     - check the current version of the uibuilder code
- *       .ioChannels  - List of the channel names in use [uiBuilderControl, uiBuilderClient, uiBuilder]
- *       .retryMs     - starting retry ms period for manual socket reconnections workaround
- *       .retryFactor - starting delay factor for subsequent reconnect attempts
- *       .ioNamespace - Get the namespace from the current URL
- *       .ioPath      - make sure client uses Socket.IO version from the uibuilder module (using path)
- *       .ioTransport - ['polling', 'websocket']
- */
+'use strict'
+
+/** @see https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods */
 
 // When JQuery is ready, update
 $( document ).ready(function() {
+    /** **REQUIRED** Start uibuilder comms with Node-RED @since v2.0.0-dev3
+     * Pass the namespace and ioPath variables if hosting page is not in the instance root folder
+     * e.g. If you get continual `uibuilderfe:ioSetup: SOCKET CONNECT ERROR` error messages.
+     * e.g. uibuilder.start('/nr/uib', '/nr/uibuilder/vendor/socket.io') // change to use your paths/names
+     */
+    uibuilder.start()
+
     // Initial set
     $('#msgsReceived').text( uibuilder.get('msgsReceived') )
     $('#msgsControl').text( uibuilder.get('msgsCtrl') )
@@ -207,7 +271,7 @@ $( document ).ready(function() {
 
     // Turn on debugging (default is off)
     //uibuilder.debug(true)
-    
+
     // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
     // Note that you can also listen for 'msgsReceived' as they are updated at the same time
     // but newVal relates to the attribute being listened to.
@@ -226,7 +290,7 @@ $( document ).ready(function() {
 
     // Try setting a restricted, internal attribute - see the warning in the browser console
     uibuilder.set('msg', 'You tried but failed!')
-    
+
     // Remember that onChange functions don't trigger if you haven't set them
     // up BEFORE an attribute change.
     uibuilder.onChange('msgCopy', function(newVal){
@@ -237,7 +301,7 @@ $( document ).ready(function() {
     // msg won't yet have been received
     uibuilder.set('msgCopy', uibuilder.msg)
     // Hint: Try putting this set into the onChange for 'msg'
-    
+
     // As noted, we could get the msg here too
     uibuilder.onChange('msgsReceived', function(newVal){
         console.info('New msg sent to us from Node-RED over Socket.IO. Total Count: ', newVal)
