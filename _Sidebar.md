@@ -9,6 +9,7 @@
 - [Security Design](Security-Design)
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
+  - [Really Simple Example (Quote of the Day)](./Simple-example)
   - [Dynamically load .vue files without a build step](./Dynamically-load-.vue-files-without-a-build-step)
   - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
