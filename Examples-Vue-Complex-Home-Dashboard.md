@@ -39,8 +39,8 @@ This code is valid with uibuilder v1.2.2. It uses VueJS, and bootstrap-vue. Note
 
         <link rel="icon" href="./images/node-blue.ico">
 
-        <link type="text/css" rel="stylesheet" href="./vendor/bootstrap/dist/css/bootstrap.min.css" />
-        <link type="text/css" rel="stylesheet" href="./vendor/bootstrap-vue/dist/bootstrap-vue.css" />
+        <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap/dist/css/bootstrap.min.css" />
+        <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.css" />
         <link rel="stylesheet" href="./index.css">
 
     </head>
@@ -343,15 +343,15 @@ This code is valid with uibuilder v1.2.2. It uses VueJS, and bootstrap-vue. Note
         </div>
 
         <!-- These MUST be in the right order. -->
-        <script src="/uibuilder/socket.io/socket.io.js"></script>
+        <script src="../uibuilder/vendor/socket.io/socket.io.js"></script>
         <script src="./uibuilderfe.min.js"></script>
-        <!-- --- Vendor Libraries - Load in the right order --- -->
+        <!-- === Vendor Libraries - Load in the right order === -->
         <script src="https://cdn.jsdelivr.net/npm/lodash@4/lodash.min.js"></script>
-        <script src="./vendor/vue/dist/vue.js"></script>
+        <script src="../uibuilder/vendor/vue/dist/vue.js"></script>
         <script src="https://unpkg.com/babel-polyfill@latest/dist/polyfill.min.js"></script>
-        <script src="./vendor/bootstrap-vue/dist/bootstrap-vue.js"></script>
-        <!-- <script src="./vendor/bootstrap-vue/dist/bootstrap-vue.min.js"></script> -->
-        <!-- --- Custom code goes in here --- -->
+        <script src="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.js"></script>
+        <!-- <script src="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.min.js"></script> -->
+        <!-- === Custom code goes in here === -->
         <script src="./index.js"></script>
 
     </body>
@@ -673,20 +673,20 @@ new Vue({
             let a = null
             switch (true) {
                 case ( typeof this.percentageDemand === 'string' ):
-                    a = 'dark'
-                    break
+                    a = 'dark';
+                    break;
 
                 case this.percentageDemand <= 30:
-                    a = 'success'
-                    break
+                    a = 'success';
+                    break;
 
                 case this.percentageDemand <= 60:
-                    a = 'warning'
-                    break
+                    a = 'warning';
+                    break;
 
                 default:
-                    a = 'danger'
-                    break
+                    a = 'danger';
+                    break;
             }
             return a
         },
@@ -830,31 +830,31 @@ new Vue({
                     //vueApp.homeData.map(item => {item._showDetails = false; return item;})
 
                     // TODO: Should we null/delete the newVal var? Or would that kill vueApp.homeData as well?
-                    break
+                    break;
 
                 // Individual switch update
                 case 'COMMAND':
                     //console.debug('UIBUILDER:onChange:msg: COMMAND/SWITCHnn msg received ', newVal)
                     let sw = newVal.topic.replace('COMMAND/','')
                     vueApp.switches[sw].status = newVal.payload
-                    break
+                    break;
 
                 // Full switch update
                 case 'SWITCHES':
                     vueApp.switches = newVal.payload
-                    break
+                    break;
 
                 // Individual device update
                 case 'DEVICES':
                     //console.debug('UIBUILDER:onChange:msg: DEVICES/+ msg received ', newVal)
                     let dev = newVal.topic.replace('DEVICES/','')
                     vueApp.devices[dev].status = newVal.payload
-                    break
+                    break;
 
                 // Full devices update
                 case 'DEVICESFULL':
                     vueApp.devices = newVal.payload
-                    break
+                    break;
 
                 // Don't process default
                 default:
@@ -875,7 +875,7 @@ new Vue({
 pre { background-color: #212121 !important; color: wheat;}
 .tcentre { text-align: center; }
 .uk-table th {
-    position: sticky; top: 0; z-index: 1;
+    position: fixed; top: 0; z-index: 1;
     background-color:black; color:#EEEEEE;
 }
 pre .string { color: orange; }
@@ -884,6 +884,6 @@ pre .string { color: orange; }
 .null { color: magenta; }
 .key { color: #069fb3;}
 
-card-l-primary, l-primary, btn-l-primary {background-color: #73b7ff!important;}
+card-l-primary, l-primary, btn-l-primary {background-color: #73b7ff !important;}
 .nodisplay { display: none; }
 ```
