@@ -15,6 +15,7 @@
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
+  - [Example: debug messages using uibuilder & Vue](./Debug-messages-using-uibuilder)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
 - Examples
   - [Simple Caching Example](./Simple-Caching-Example)
