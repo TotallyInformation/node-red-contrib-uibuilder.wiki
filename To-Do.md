@@ -11,7 +11,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [Minor] Admin ui: Improve admin user notifications for install/remove packages
 * [Minor] Use [Glob](https://www.npmjs.com/package/glob) to enhance the source files list.
-* [Major] Enable tilib.findPackage to deal with meta-packages. e.g. @syncfusion/ej2-vue-schedule - This does not install a package called "ej2-vue-schedule" but in fact installs 17 other packages!
+* [Major] Enable tilib.findPackage to deal with meta-packages. e.g. @syncfusion/ej2-vue-schedule - This does not install a package called "ej2-vue-schedule" but in fact installs 17 other packages! [Issue #69](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/69)
 
 
 # Next steps
