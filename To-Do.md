@@ -5,7 +5,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 # To Fix
 
 * [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log.
-* [Major] Admin ui: copy index flag not set to true by default?
 * [Minor] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders.
 * [Minor] Admin ui: In file editor, cannot currently rename files.
 * [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
