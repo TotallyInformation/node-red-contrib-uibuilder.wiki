@@ -23,6 +23,7 @@
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
+  - [Basic ReactJS app](./Example:-ReactJS)
 - How To
   - [How to send data when a client connects or reloads the page](How-to-send-data-when-a-client-connects-or-reloads-the-page)
   - [Send messages to a specific client](Sending-Messages-to-Specific-Client-Instances)
@@ -37,4 +38,3 @@
   - [Basic Riot app](./Example:-RiotJS)
   - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
   - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
-  - [Basic ReactJS](./Example:-ReactJS)
