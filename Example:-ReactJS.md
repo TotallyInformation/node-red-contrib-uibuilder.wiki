@@ -3,6 +3,53 @@
 # Example: ReactJS
 This is a quick introduction on how you can use Node-red, uibuilder and react all together.
 
+## Installation & Configuration
+
+NB: I will assume that you are using Linux and have installed Node-RED in the default way (globally). I also assume that your `<userDir>` folder is in the default location (`~/.node-red`) and that you are **not** using projects. Adjust the example paths if some of that isn't true.
+
+* Install uibuilder from the Node-RED palette menu
+* Add the "vue" example from the import menu
+* Change the name and url in the resulting node to something helpful to you - this example will use the URL `react_ui`
+* Under "Advanced Settings", turn **off** "Copy index ...." because we won't be using those files
+* Deploy
+* Use uibuilder's library manager to install `reactjs`.
+
+Unfortunately, REACT is too complex to allow everything to be done from within the Node-RED Editor. So from here, you need a terminal session on your server so that you can run command lines.
+
+* `npm install -g create-react-app` This lets you create a complete REACT app and includes a suitable build step.
+* `cd ~/.node-red/uibuilder/react`
+* `create-react-app myapp` This creates a new sub-folder called `myapp`, we will be building the app in there.
+
+* Your app now needs access to the `uibuilderfe.js` file from the uibuilder package. You can copy it over manually but you would need to remember to do that whenever it is updated. Much better is to create a soft-link
+
+   From: `~/.node-red/node_modules/node-red-contrib-uibuilder/nodes/src`
+
+   To: `~/.node-red/uibuilder/react/myapp/src/libs/uibuilder/`
+
+* Edit the files listed below copy the code given here into the appropriate file.
+* `npm build` Assuming all goes well, your ready-to-use app will now exist in `~/.node-red/uibuilder/react/myapp/build`
+* You now have several options. The quickest is to _copy_ the contents of `build` to `~/.node-red/uibuilder/react/src`
+
+   **NOTE**: With this method, you have to alter the URL's in `myapp/build/index.html` _after_ it has been built. That is to correct the resource urls. There are links to a stylesheet and two javascript resources, each must begin with `./`. Let me know if you can work out a way to make this happen automatically.
+
+* You can now open the `react_ui` url (most easily done by opening the configuration editor of the uibuilder node and clicking on the link) - try sending a msg to it and you should see the information at the bottom of the page update.
+
+The rest is up to you! See the VueJS examples to see how to use the different features of the uibuilder library.
+
+### `myapp/public/index.html`
+
+```html
+```
+
+### `myapp/src/App.js`
+
+```javascript
+```
+
+----
+
+**NB**: Below here is the original uibuilder v1 instructions - please remember that I don't use REACT, this comes from another user.
+
 You can find a node-red-contrib-react template [here](https://github.com/fakstory/node-red-contrib-react/)
 
 ## 1. Install ReactJS & uibuilder using npm
