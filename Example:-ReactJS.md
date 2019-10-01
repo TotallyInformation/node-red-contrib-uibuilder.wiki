@@ -7,31 +7,31 @@ This is a quick introduction on how you can use Node-red, uibuilder and react al
 
 NB: I will assume that you are using Linux and have installed Node-RED in the default way (globally). I also assume that your `<userDir>` folder is in the default location (`~/.node-red`) and that you are **not** using projects. Adjust the example paths if some of that isn't true.
 
-* Install uibuilder from the Node-RED palette menu
-* Add the "vue" example from the import menu
-* Change the name and url in the resulting node to something helpful to you - this example will use the URL `react_ui`
-* Under "Advanced Settings", turn **off** "Copy index ...." because we won't be using those files
-* Deploy
+* Install uibuilder from the Node-RED palette menu.
+* Add the "vue" example from the import menu.
+* Change the name and url in the resulting node to something helpful to you - this example will use the URL `react_ui`.
+* Under "Advanced Settings", turn **off** "Copy index ...." because we won't be using those files.
+* Deploy.
 * Use uibuilder's library manager to install `reactjs`.
 
 Unfortunately, REACT is too complex to allow everything to be done from within the Node-RED Editor. So from here, you need a terminal session on your server so that you can run command lines.
 
 * `npm install -g create-react-app` This lets you create a complete REACT app and includes a suitable build step. [See GitHub for more details on this app](https://github.com/facebook/create-react-app).
-* `cd ~/.node-red/uibuilder/react`
+* `cd ~/.node-red/uibuilder/react`.
 * `create-react-app myapp` This creates a new sub-folder called `myapp`, we will be building the app in there.
 
 * Your app now needs access to the `uibuilderfe.js` file from the uibuilder package. You can copy it over manually but you would need to remember to do that whenever it is updated. Much better is to create a soft-link
 
    From: `~/.node-red/node_modules/node-red-contrib-uibuilder/nodes/src`
 
-   To: `~/.node-red/uibuilder/react/myapp/src/libs/uibuilder/`
+   To: `~/.node-red/uibuilder/react/myapp/src/libs/uibuilder/`.
 
 * Edit the files listed below copy the code given here into the appropriate file.
 * Create an environment variable called `PUBLIC_URL` and set it to the value `.`. If you don't do this, your resulting web app will not be able to load its resources, you will see the errors in your browser console.
-* `npm build` Assuming all goes well, your ready-to-use app will now exist in `~/.node-red/uibuilder/react/myapp/build`
-* You now have several options. The quickest is to _copy_ the contents of `build` to `~/.node-red/uibuilder/react/src`
+* `npm run build` Assuming all goes well, your ready-to-use app will now exist in `~/.node-red/uibuilder/react/myapp/build`.
+* You now have several options. The quickest is to _copy_ the contents of `build` to `~/.node-red/uibuilder/react/src`.
 
-   **NOTE**: With this method, you have to alter the URL's in `myapp/build/index.html` _after_ it has been built. That is to correct the resource urls. There are links to a stylesheet and two javascript resources, each must begin with `./`. Let me know if you can work out a way to make this happen automatically.
+   **NOTE**: It would be better if you create a soft-link from the `~/.node-red/uibuilder/react/myapp/build` folder to the `~/.node-red/uibuilder/react/src` folder since that will let you rebuild without having to remember to copy the resulting build files manually.
 
 * You can now open the `react_ui` url (most easily done by opening the configuration editor of the uibuilder node and clicking on the link) - try sending a msg to it and you should see the information at the bottom of the page update.
 
