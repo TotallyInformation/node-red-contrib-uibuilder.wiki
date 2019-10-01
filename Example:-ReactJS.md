@@ -16,7 +16,7 @@ NB: I will assume that you are using Linux and have installed Node-RED in the de
 
 Unfortunately, REACT is too complex to allow everything to be done from within the Node-RED Editor. So from here, you need a terminal session on your server so that you can run command lines.
 
-* `npm install -g create-react-app` This lets you create a complete REACT app and includes a suitable build step.
+* `npm install -g create-react-app` This lets you create a complete REACT app and includes a suitable build step. [See GitHub for more details on this app](https://github.com/facebook/create-react-app).
 * `cd ~/.node-red/uibuilder/react`
 * `create-react-app myapp` This creates a new sub-folder called `myapp`, we will be building the app in there.
 
@@ -27,6 +27,7 @@ Unfortunately, REACT is too complex to allow everything to be done from within t
    To: `~/.node-red/uibuilder/react/myapp/src/libs/uibuilder/`
 
 * Edit the files listed below copy the code given here into the appropriate file.
+* Create an environment variable called `PUBLIC_URL` and set it to the value `.`. If you don't do this, your resulting web app will not be able to load its resources, you will see the errors in your browser console.
 * `npm build` Assuming all goes well, your ready-to-use app will now exist in `~/.node-red/uibuilder/react/myapp/build`
 * You now have several options. The quickest is to _copy_ the contents of `build` to `~/.node-red/uibuilder/react/src`
 
@@ -36,6 +37,15 @@ Unfortunately, REACT is too complex to allow everything to be done from within t
 
 The rest is up to you! See the VueJS examples to see how to use the different features of the uibuilder library.
 
+### `myapp/package.json`
+
+Add the following line:
+
+```
+"hostpage":"/react_ui"
+```
+
+
 ### `myapp/public/index.html`
 
 ```html
@@ -44,6 +54,33 @@ The rest is up to you! See the VueJS examples to see how to use the different fe
 ### `myapp/src/App.js`
 
 ```javascript
+import React from 'react';
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+
+        <!-- THIS IS ADDED TO MAKE UIBUILDER WORK IN THIS EXAMPLE -->
+        <UserData title="User Data"></UserData>
+
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+    </div>
+  );
+}
+
+export default App;
 ```
 
 ----
