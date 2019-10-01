@@ -81,13 +81,16 @@ import React from 'react';
 import logo from './logo.svg';
 import './App.css';
 
+// Import uibuilder enabled component
+import UserData from './scenes/UserData';
+
 function App() {
   return (
     <div className="App">
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
 
-        <!-- THIS IS ADDED TO MAKE UIBUILDER WORK IN THIS EXAMPLE -->
+        {/* THIS IS THE UIBUILDER COMPONENT */}
         <UserData title="User Data"></UserData>
 
         <a
