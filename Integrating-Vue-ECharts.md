@@ -1,4 +1,4 @@
-Here is a very simple example of producing a bar chart using [Vue-ECharts]() along with uibuilder v2, VueJS and bootstrap-vue.
+Here is a very simple example of producing a bar chart using [Vue-ECharts](https://github.com/ecomfe/vue-echarts) along with uibuilder v2, VueJS and bootstrap-vue.
 
 Add an instance of uibuilder to your flows and replace the index.html and index.js files with the code below.
 
