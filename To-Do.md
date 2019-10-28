@@ -4,6 +4,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # To Fix
 
+* [Minor] *Documentation*: Add clarity to what happens with the template files when creating a new instance. Also what happens to them when you change the url for an existing instance.
 * [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log.
 * [Minor] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders.
 * [Minor] Admin ui: In file editor, cannot currently rename files.
@@ -15,9 +16,20 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # Next steps
 
+* [ ] Create end-to-end comprehensive security example. Including:
+
+    - Login page
+    - Logout button
+    - Session timeout
+    - Websocket security
+    - Link to ExpressJS authentication schemes
+    - Page authorisation (group & user level)
+
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed.
 * [ ] Add "middleware" similar to the `webSocketNodeVerifyClient` in `settings.js` to allow checks on incoming messages.
 * [ ] Add index web page for the `common` folder.
+* [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
+* [ ] Add ability to select from different template files. Admin UI will need a selector.
 
 ### Admin UI
 
