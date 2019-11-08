@@ -2,6 +2,8 @@ A simple example of how to do caching by topic with a function node is included 
 
 Alternatively, you can use the following flow which contains all the code necessary:
 
+## cacheByTopic
+
 ```json
 [
     {
