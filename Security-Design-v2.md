@@ -1,5 +1,15 @@
 # A proposal for uibuilder security (v2)
 
+## Requirements
+
+* Should be as simple as possible to use - uibuilder itself should hide much of the complexity.
+* Must be optional (not everyone requires UI security).
+* Must be independent of Node-RED core security.
+* Must allow for custom user validation. User data must be outside of uibuilder and outside of Node-RED for security.
+* Must allow for custom session creation/validation/destruction.
+* Must allow for timed session validity.
+* Must warn if not using TLS. (If in production, should error out if not using TLS).
+
 ## Assumptions
 
 * **YOU** are responsible for the security of your data, users and systems. Not me. Sorry. No guarantees or warranties are given or implied. Get your systems audited, tested and certified by professionals.
@@ -11,7 +21,7 @@
 * I will use JavaScript Web Tokens (JWT) to make life easier. However, JWT is **NOT** a security mechanism (amazing how many people get that wrong), it is a convenience mechanism. JWT is liable to session hijack and man-in-the-middle attacks. So token lifespan should be short and ongoing session validation is important.
 * Tokens should be cryptographically secure. To make this easy, uibuilder will take care of it for you.
 * uibuilder relies heavily on websocket communication. Unfortunately, ws does not support custom headers except on initial handshake so standard methods for session validation don't work. Therefore, uibuilder will provide a custom method.
-* User & session validation will use a custom Node.js module, changes to the module will require reloading Node-RED. See bullet 2 above.
+* User & session validation will use a custom Node.js module (written by you though I will provide something basic as a starter), changes to the module will require reloading Node-RED. See bullet 2 above.
 * Session management requires a session per client. A single user might have many clients open (multiple desktop browser tabs, mobile browser tabs, etc). So this can mount up. Be aware of resource utilisation.
 * Session management requires a check for each client for each message sent/received. That's a LOT of checks, session checks need to be efficient and short.
 * Session management will be memory based by default. Restarting Node-RED will invalidate all sessions. This may change.
@@ -32,14 +42,16 @@ Upon validation of the user, uibuilder will create a session entry for that conn
 
 I've not quite worked out the best approaches for these as yet.
 
+* It is yet possible that I'll hand over session management to a standard library. However, I suspect that none are flexible enough & not many properly handle websocket sessions.
 * There may be a need for 2 levels of session validation? One that will refresh the token on a short time period (typically 30 seconds as this is how often your client will send a `ping` message to the server). The second will typically be on a longer time period that you will choose, typically a few days.
 * Invalid tokens received by the server might cause a user to be logged out of all their sessions?
 
 ## Settings
 
-* Security will be optional via a setting for each uibuilder node instance.
-* Session expiry will be controllable for each instance of the uibuilder node.
-* User & session validation will use a custom Node.js module, changes to the module will require reloading Node-RED.
+* Security (Boolean} will be optional via a setting for each uibuilder node instance.
+* Session quick refresh {Boolean} will enable a refresh/quick validation function to be called for every 'packet' (e.g. any kind of message including `pings` which happen every 30 seconds). This helps reduce the risk of using JWT and ensures that sessions continue to get extended even if the user isn't interacting.
+* Session expiry {Number} will be controllable for each instance of the uibuilder node. This is the maximum session length. After this period, the session quick refresh will stop and the user must log in again (unless you do something clever on the front-end to resend details automatically - that has some risk of course in retaining sensitive data in the browser).
+* User & session validation {Module} will use a custom Node.js module, changes to the module will require reloading Node-RED. This will support the use of a central module that will be found in `<uibRoot>/.config/security.js` or alternatively, in the instances root `<uibRoot>/<url>/security.js`. This allows for different instances of uibuilder to have different authentication and session validation functions. A template example file will be provided in `<uibRoot>/.config/security.js` that can be adjusted or replaced as needed.
 
 
 ## Other Info
