@@ -13,6 +13,7 @@ There is a separate code branch for the security build - boringly called [the Se
 * Must allow for custom session creation/validation/destruction.
 * Must allow for timed session validity.
 * Must warn if not using TLS. (If in production, should error out if not using TLS).
+* Must provide security for websocket communications.
 
 ## Assumptions
 
