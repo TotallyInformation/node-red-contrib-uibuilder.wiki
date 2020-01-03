@@ -1,6 +1,6 @@
 # A proposal for uibuilder security (v2)
 
-This is a write-up of my latest proposal for securing user interfaces built with uibuilder and Node-RED. It is still subject to change and I'm happy to take feedback. Please use [this forum post]() to discuss.
+This is a write-up of my latest proposal for securing user interfaces built with uibuilder and Node-RED. It is still subject to change and I'm happy to take feedback. Please use [this forum post](https://discourse.nodered.org/t/uibuilder-security-proposal/19882) to discuss.
 
 There is a separate code branch for the security build - boringly called [the Security branch](https://github.com/TotallyInformation/node-red-contrib-uibuilder/tree/security). You are welcome to try it out but please note that it may not always work as expected and will contain all sorts of weird debugging. I will update the forum when the code reaches beta quality.
 
