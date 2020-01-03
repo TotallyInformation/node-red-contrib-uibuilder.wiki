@@ -6,7 +6,7 @@
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [Structure and types of control messages](Control-Message-Structure)
 - [[Front-End Library - available properties and methods]]
-- [Security Design](Security-Design)
+- [Security Design v2 proposal](Security-Design-v2) & the original [Security Design proposal](Security-Design)
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Really Simple Example (Quote of the Day)](./Simple-example)
