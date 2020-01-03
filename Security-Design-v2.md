@@ -1,0 +1,1 @@
+Also see the [original security design page](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Security-Design).
