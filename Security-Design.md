@@ -1,3 +1,5 @@
+**Note 2**: See the [Security Design v2](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Security-Design-v2) page for the latest ideas.
+
 **Note**: This page is now out of date. uibuilder v2 has made some fundamental changes, some of which will support better approaches to security but I've yet to fully explore them and come up with examples. I will update this page when I have.
 
 This page aims to set out the requirements and outline design for security for uibuilder. 
