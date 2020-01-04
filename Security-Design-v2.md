@@ -14,6 +14,8 @@ There is a separate code branch for the security build - boringly called [the Se
 * Must allow for timed session validity.
 * Must warn if not using TLS. (If in production, should error out if not using TLS).
 * Must provide security for websocket communications.
+* Should avoid storing a token in browser storage (to reduce XSS and other hijack attacks).
+* Should allow browser reload to stay logged in. If the token isn't stored in browser storage, that means that the server must be able to reauthorise the client. But it should only do that to the same IP address. It should probably also only do it within the short timeout (e.g. 30sec since the last ping from the client).
 
 ## Assumptions
 
@@ -24,7 +26,7 @@ There is a separate code branch for the security build - boringly called [the Se
 * uibuilder will use websocket-based login, not HTTP(s) or an API. (I may create an API method at some point if enough people feel strongly enough about this).
 * Websocket broadcasts and uibuilder control messages will be permitted (from server to clients) without authentication. uibuilder control messages will be permitted from the clients to the server without authentication.
 * I will use JavaScript Web Tokens (JWT) to make life easier. However, JWT is **NOT** a security mechanism (amazing how many people get that wrong), it is a convenience mechanism. JWT is liable to session hijack and man-in-the-middle attacks. So token lifespan should be short and ongoing session validation is important.
-* Tokens should be cryptographically secure. To make this easy, uibuilder will take care of it for you.
+* ~~Tokens should be cryptographically secure.~~ JWT is not secure, the token is signed not encrypted. Anyone with the "secret" can read the token, that's how JWT is meant to work. To make this easy, uibuilder will take care of JWT for you.
 * uibuilder relies heavily on websocket communication. Unfortunately, ws does not support custom headers except on initial handshake so standard methods for session validation don't work. Therefore, uibuilder will provide a custom method.
 * User & session validation will use a custom Node.js module (written by you though I will provide something basic as a starter), changes to the module will require reloading Node-RED. See bullet 2 above.
 * Session management requires a session per client. A single user might have many clients open (multiple desktop browser tabs, mobile browser tabs, etc). So this can mount up. Be aware of resource utilisation.
