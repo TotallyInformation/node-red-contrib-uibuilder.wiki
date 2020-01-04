@@ -16,6 +16,7 @@ There is a separate code branch for the security build - boringly called [the Se
 * Must provide security for websocket communications.
 * Should avoid storing a token in browser storage (to reduce XSS and other hijack attacks).
 * Should allow browser reload to stay logged in. If the token isn't stored in browser storage, that means that the server must be able to reauthorise the client. But it should only do that to the same IP address. It should probably also only do it within the short timeout (e.g. 30sec since the last ping from the client).
+* Any "secrets" should be stored in the uibuilder node as a [credential](https://nodered.org/docs/creating-nodes/credentials).
 
 ## Assumptions
 
