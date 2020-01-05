@@ -6,17 +6,18 @@ There is a separate code branch for the security build - boringly called [the Se
 
 ## Requirements
 
-* Should be as simple as possible to use - uibuilder itself should hide much of the complexity.
-* Must be optional (not everyone requires UI security).
-* Must be independent of Node-RED core security.
-* Must allow for custom user validation. User data must be outside of uibuilder and outside of Node-RED for security.
-* Must allow for custom session creation/validation/destruction.
-* Must allow for timed session validity.
-* Must warn if not using TLS. (If in production, should error out if not using TLS).
-* Must provide security for websocket communications.
-* Should avoid storing a token in browser storage (to reduce XSS and other hijack attacks).
-* Should allow browser reload to stay logged in. If the token isn't stored in browser storage, that means that the server must be able to reauthorise the client. But it should only do that to the same IP address. It should probably also only do it within the short timeout (e.g. 30sec since the last ping from the client).
-* Any "secrets" should be stored in the uibuilder node as a [credential](https://nodered.org/docs/creating-nodes/credentials).
+* [ ] Should be as simple as possible to use - uibuilder itself should hide much of the complexity.
+* [ ] Must be optional (not everyone requires UI security).
+* [x] Must be independent of Node-RED core security.
+* [x] Must allow for custom user validation. User data must be outside of uibuilder and outside of Node-RED for security.
+* [ ] Must allow for custom session creation/validation/destruction.
+* [ ] Must allow for timed session validity.
+* [x] Must warn if not using TLS. (If in production, should error out if not using TLS).
+* [x] Must provide security for websocket communications.
+* [ ] Should avoid storing a token in browser storage (to reduce XSS and other hijack attacks).
+* [ ] Should allow browser reload to stay logged in. If the token isn't stored in browser storage, that means that the server must be able to reauthorise the client. But it should only do that to the same IP address. It should probably also only do it within the short timeout (e.g. 30sec since the last ping from the client).
+* [ ] Any "secrets" should be stored in the uibuilder node as a [credential](https://nodered.org/docs/creating-nodes/credentials).
+* [ ] Must allow for anonymous access.
 
 ## Assumptions
 
