@@ -53,6 +53,8 @@ I've not quite worked out the best approaches for these as yet.
 * It is yet possible that I'll hand over session management to a standard library. However, I suspect that none are flexible enough & not many properly handle websocket sessions.
 * There may be a need for 2 levels of session validation? One that will refresh the token on a short time period (typically 30 seconds as this is how often your client will send a `ping` message to the server). The second will typically be on a longer time period that you will choose, typically a few days.
 * Invalid tokens received by the server might cause a user to be logged out of all their sessions?
+* Perhaps I should use a timeout on the tokenExpiry information so that the data is cleared automatically rather than having to wait for the next message exchange.
+* I should CERTAINLY add event's for logon/logout so that FE code can be more dynamic.
 
 ## Settings
 
