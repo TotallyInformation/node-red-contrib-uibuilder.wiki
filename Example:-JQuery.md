@@ -1,7 +1,7 @@
 **UPDATE 2019-09-02**: Updated for uibuilder v2.
 **UPDATE 2019-11-25**: Updated css link tags to prevent `Refused to apply style` errors.
 
-This is an example of using uibuilder with just JQuery. JQuery is included in the node installation by default. 
+This is an example of using uibuilder with just JQuery.
 
 This example is included in the uibuilder installation. Import it from the examples.
 
