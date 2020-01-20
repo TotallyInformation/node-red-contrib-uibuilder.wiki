@@ -1,5 +1,7 @@
 Here is an example of how to use [Chartkick](https://chartkick.com/) with the default uibuilder v2 installation to add a multiple charts using both Chart.js and Google Charts.
 
+ChartKick is a library that simplifies the creation of charts using one or more chart libraries: [Chart.js](https://www.chartjs.org/), ]Google Charts](https://developers.google.com/chart/), and [Highcharts](https://www.highcharts.com/).
+
 Add an instance of uibuilder to your flows and replace the index.html and index.js files with the code below.
 
 I'm loading the chart libraries using a CDN here, the next step would be to install the two packages using uibuilder's npm interface.
