@@ -1,4 +1,4 @@
-Here is an example of how to use [Chartkick]() with the default uibuilder v2 installation to add a multiple charts using both Chart.js and Google Charts.
+Here is an example of how to use [Chartkick](https://chartkick.com/) with the default uibuilder v2 installation to add a multiple charts using both Chart.js and Google Charts.
 
 Add an instance of uibuilder to your flows and replace the index.html and index.js files with the code below.
 
