@@ -138,7 +138,7 @@ But if you want to have a web page in a sub-folder, you will need to call it lik
 uibuilder.start(namespace. ioPath)
 ```
 
-The namespace will be something like `<httpNodeRoot>/<uibUrl>`.
+The namespace will be `<uibUrl>`.
 
 The ioPath will be something like `/<httpNodeRoot>/uibuilder/vendor/socket.io`
 
