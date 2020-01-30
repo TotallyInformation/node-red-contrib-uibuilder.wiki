@@ -18,6 +18,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # Next steps
 
+* [ ] **In progress** Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+
 * [ ] Create end-to-end comprehensive security example. Including:
 
     - Login page
@@ -45,9 +47,13 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 - Add npm package delete confirmation - probably via std NR notifications
 - When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
 
-- Add subfolder support for dist and src, possible for root
+- Add subfolder support for dist and src, possibly for the instance root as well.
 
 - Add all instances endpoint folders
+
+- Add file rename.
+
+- Add file upload and more flexible delete and rename - to allow non-text files (e.g. images) to be managed.
 
 - ?? Can we add the current nodes URL to the info panel? ?? 
       [See 'Read node data from node-info panel'](https://discourse.nodered.org/t/read-node-data-from-node-info-pane/10210/5)
