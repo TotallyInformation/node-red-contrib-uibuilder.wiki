@@ -4,7 +4,7 @@ Please do add new lines to this index and also add new example pages to explain 
 
 ## uibuilder Flows
 
-* How to build a cache
+* [How to build a cache](Simple-Caching-Example). Also 
 
 ## uibuilder front-end code
 
