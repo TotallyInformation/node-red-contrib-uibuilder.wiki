@@ -4,7 +4,8 @@ Please do add new lines to this index and also add new example pages to explain 
 
 ## uibuilder Flows
 
-* [How to build a cache](Simple-Caching-Example). Also [here](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/How-to-send-data-when-a-client-connects-or-reloads-the-page).
+* [How to build a cache](Simple-Caching-Example). Also [here](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/How-to-send-data-when-a-client-connects-or-reloads-the-page), [Cache & Replay Messages](Message-Caching) and [Cache without a helper node](Cache-and-Replay-Messages-without-using-node-red-contrib-infocache)
+
 
 ## uibuilder front-end code
 
