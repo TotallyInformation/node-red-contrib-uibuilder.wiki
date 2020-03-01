@@ -1,4 +1,5 @@
 - [Getting Started](Getting-Started)
+- [Cookbook Index](Cookbook-Index)
 - v2 Changes
   - [v2 URI Paths](V2-URI-Paths)
   - [v2 Breaking Changes](v2-Breaking-Changes)
