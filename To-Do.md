@@ -14,6 +14,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [Minor] Admin ui: Improve admin user notifications for install/remove packages
 * [Minor] Use [Glob](https://www.npmjs.com/package/glob) to enhance the source files list.
 * [Major] Enable tilib.findPackage to deal with meta-packages. e.g. @syncfusion/ej2-vue-schedule - This does not install a package called "ej2-vue-schedule" but in fact installs 17 other packages! [Issue #69](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/69)
+* [Minor] Move VueJS & bootstrap-vue libraries from dependencies to peer dependencies in package.json and install them to `<userDir>` using an npm postinstall script instead. This will allow people to remove them using the package manager in uibuilder.
 
 
 # Next steps
@@ -29,6 +30,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
     - Link to ExpressJS authentication schemes
     - Page authorisation (group & user level)
 
+* [ ] Add `react` function to uibuilderfe. To make it easier to for beginners to return a value to Node-RED on change or on click without needing any extra code. Really want to be able to return the source element ID if possible.
+* [ ] Maybe retain last incoming msg.topic and automatically use when sending unless overwritten.
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed.
 * [ ] Add "middleware" similar to the `webSocketNodeVerifyClient` in `settings.js` to allow checks on incoming messages.
 * [ ] Add index web page for the `common` folder.
