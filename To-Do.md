@@ -97,6 +97,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * New node: cache - see WIKI cache page for details.
 * Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
 
+* Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
 
 ## Maybe
 
