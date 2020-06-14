@@ -12,7 +12,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [Minor] Admin ui: In file editor, cannot currently rename files.
 * [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [Minor] Admin ui: Improve admin user notifications for install/remove packages
-* [Minor] Use [Glob](https://www.npmjs.com/package/glob) to enhance the source files list.
 
 # Next steps
 
