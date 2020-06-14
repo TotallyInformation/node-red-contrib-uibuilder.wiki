@@ -26,6 +26,12 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
     - Link to ExpressJS authentication schemes
     - Page authorisation (group & user level)
 
+* Refactoring
+
+  * [ ] Move `nodes/templates` to root folder
+  * [ ] Move `nodes/src` and `nodes/dist` to `root/front_end`
+  * [ ] Move `nodes/icons`?
+
 * [ ] Add `react` function to uibuilderfe. To make it easier to for beginners to return a value to Node-RED on change or on click without needing any extra code. Really want to be able to return the source element ID if possible.
 * [ ] Maybe retain last incoming msg.topic and automatically use when sending unless overwritten.
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed. (Partly completed)
