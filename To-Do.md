@@ -7,13 +7,12 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 # To Fix
 
 * [Minor] *Documentation*: Add clarity to what happens with the template files when creating a new instance. Also what happens to them when you change the url for an existing instance.
-* [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log.
+* [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log. Partially complete - info is shown in browser dev console.
 * [Minor] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders.
 * [Minor] Admin ui: In file editor, cannot currently rename files.
 * [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [Minor] Admin ui: Improve admin user notifications for install/remove packages
 * [Minor] Use [Glob](https://www.npmjs.com/package/glob) to enhance the source files list.
-* [Major] Enable tilib.findPackage to deal with meta-packages. e.g. @syncfusion/ej2-vue-schedule - This does not install a package called "ej2-vue-schedule" but in fact installs 17 other packages! [Issue #69](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/69)
 * [Minor] Move VueJS & bootstrap-vue libraries from dependencies to peer dependencies in package.json and install them to `<userDir>` using an npm postinstall script instead. This will allow people to remove them using the package manager in uibuilder.
 
 
@@ -241,3 +240,5 @@ These are random thoughts that might make it into the To Do list but really need
 - Layout creator
 
   Have something that allows layouts to be easily created direct from Node Red. Almost certainly would require tying to a specific library like VueJS. Something like [vue-grid-layout](https://jbaysolutions.github.io/vue-grid-layout/) might be a good starting point. More examples can be seen at [this list](https://vuejsexamples.com/tag/drag/).
+
+- Enable tilib.findPackage to deal with meta-packages. e.g. @syncfusion/ej2-vue-schedule - This does not install a package called "ej2-vue-schedule" but in fact installs 17 other packages! [Issue #69](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/69). The workaround for this is to use a build step so this is the bottom of the pile unless someone wants to do a PR. Any "fix" would likely require a lot of code for very little, if any, reward.
