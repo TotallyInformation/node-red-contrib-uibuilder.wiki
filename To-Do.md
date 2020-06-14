@@ -13,8 +13,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [Minor] Admin ui: Improve admin user notifications for install/remove packages
 * [Minor] Use [Glob](https://www.npmjs.com/package/glob) to enhance the source files list.
-* [Minor] Move VueJS & bootstrap-vue libraries from dependencies to peer dependencies in package.json and install them to `<userDir>` using an npm postinstall script instead. This will allow people to remove them using the package manager in uibuilder.
-
 
 # Next steps
 
@@ -31,20 +29,19 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 * [ ] Add `react` function to uibuilderfe. To make it easier to for beginners to return a value to Node-RED on change or on click without needing any extra code. Really want to be able to return the source element ID if possible.
 * [ ] Maybe retain last incoming msg.topic and automatically use when sending unless overwritten.
-* [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed.
-* [ ] Add "middleware" similar to the `webSocketNodeVerifyClient` in `settings.js` to allow checks on incoming messages.
+* [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed. (Partly completed)
 * [ ] Add index web page for the `common` folder.
 * [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
 * [ ] Add ability to select from different template files. Admin UI will need a selector.
 
 ### Admin UI
 
-- New _Advanced settings_ option (hidden by default)
-   - Add flag to make use of project folder optional.
-   - Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
-     giving the ability to have extra control, use a different port and separate security.
-      - Need to make use of Node-RED middleware optional.
-      - Add option to keep backups for edited files + button to reset to backup + hide backup files
+- Add (advanced) flag to make use of project folder optional.
+
+- Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
+  giving the ability to have extra control, use a different port and separate security.
+
+- Add option to keep backups for edited files + button to reset to backup + hide backup files
 
 - Add npm package delete confirmation - probably via std NR notifications
 - When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
@@ -86,17 +83,23 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 ## New Ideas
 
+* Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
+
 * Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED
+
 * Define msg.uib property as reserved. To allow for comms to specific component types and html ID's.
+
    * uibuilderfe: If msg.uib present on incoming normal msg, don't include in normal msg event. Will be used in
          dedicated uib components to allow a Dashboard-like experience.
    * ? May need new nodes to make comms easier ?
-* New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
-   * Change FE to allow for rooms.
-* New node: cache - see WIKI cache page for details.
-* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
 
-* Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
+* New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
+
+   * Change FE to allow for rooms.
+
+* New node: cache - see WIKI cache page for details.
+
+* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
 
 ## Maybe
 
