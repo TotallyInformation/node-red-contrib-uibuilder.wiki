@@ -105,13 +105,13 @@ The function node is a simple caching mechanism that stores the last msg by topi
     <!-- These MUST be in the right order. Note no leading / -->
     <!-- REQUIRED: Socket.IO is loaded only once for all instances
                    Without this, you don't get a websocket connection -->
-    <script src="/uibuilder/socket.io/socket.io.js"></script>
+    <script src="../uibuilder/vendor/socket.io/socket.io.js"></script>
     <!-- Note no leading / -->
     <!-- OPTIONAL: JQuery can be removed if not required -->
-    <!-- <script src="vendor/jquery/dist/jquery.min.js"></script> -->
+    <!-- <script src="../uibuilder/vendor/jquery/dist/jquery.min.js"></script> -->
     <!-- REQUIRED: Sets up Socket listeners and the msg object -->
-    <!-- <script src="vendor/moonjs/dist/moon.min.js"></script>    //prod version -->
-    <script src="vendor/moonjs/dist/moon.js"></script>  <!--  //dev version -->
+    <!-- <script src="../uibuilder/vendor/moonjs/dist/moon.min.js"></script>    //prod version -->
+    <script src="../uibuilder/vendor/moonjs/dist/moon.js"></script>  <!--  //dev version -->
     <script src="uibuilderfe.js"></script>   <!-- //dev version -->
     <!-- <script src="uibuilderfe.min.js"></script> <!--    //prod version -->
     <!-- OPTIONAL: You probably want this. Put your custom code here -->
@@ -196,6 +196,9 @@ The function node is a simple caching mechanism that stores the last msg by topi
      *   .timerid       - internal use only
      *   .events        - list of registered events
  */
+
+uibuilder.start();
+
 "use strict";
 
 // Attach a Moon instance to html element with id "app"
