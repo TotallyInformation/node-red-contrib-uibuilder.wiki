@@ -41,6 +41,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 ### Admin UI
 
+- Make the project, src and dist folders selectable so that they can be anywhere (advanced only).
+
 - Add (advanced) flag to make use of project folder optional.
 
 - Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
