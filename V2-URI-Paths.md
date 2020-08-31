@@ -6,9 +6,9 @@ The examples shown below are references that you would put into your `index.html
 
 * `<httpNodeRoot>/<instanceName>/` is mapped to several folders (shown in priority order):
 
-  * `<uibRoot>/<instanceName>/dest/` (only if `index.html` exists there)
+  * `<uibRoot>/<instanceName>/dist/` (only if `index.html` exists there)
   * `<uibRoot>/<instanceName>/src/`
-  * `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/dest/` (only if `index.html` exists there)
+  * `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/dist/` (only if `index.html` exists there)
   * `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/src/`
 
   Examples:
@@ -17,7 +17,7 @@ The examples shown below are references that you would put into your `index.html
   * `<link rel="manifest" href="./manifest.json">`
   * `<link rel="stylesheet" href="./index.css" media="all">`
   * `<script src="./uibuilderfe.min.js"></script>` _(exists in `<userDir>/node_modules/node-red-contrib-uibuilder/nodes/src/`)_
-  * `<script src="./index.js"></script>` _(exists in `<uibRoot>/<instanceName>/src/` or `<uibRoot>/<instanceName>/dest/`)_
+  * `<script src="./index.js"></script>` _(exists in `<uibRoot>/<instanceName>/src/` or `<uibRoot>/<instanceName>/dist/`)_
 
 * `<httpNodeRoot>/common` is mapped to the `<uibRoot>/common/` folder. This will be created if it doesn't exist. Use this to serve up resources that might be common to multiple instances of uibuilder.
 
