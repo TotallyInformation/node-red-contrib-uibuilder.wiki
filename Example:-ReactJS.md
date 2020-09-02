@@ -252,7 +252,7 @@ class UserData extends Component{
                 <hr></hr>
                 <div className="d1">
                     <div>Last msg Received:</div>
-                    <pre><code>{JSON.stringify(this.state.msg, null, 2)}</code></pre>
+                    <pre><code>{JSON.stringify(this.state.msgRecvd, null, 2)}</code></pre>
                     <div># Msgs Received: {this.state.msgsReceived}</div>
                 </div>
 
