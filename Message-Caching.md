@@ -4,7 +4,7 @@ In addition the front-end page is not always ready (or even loaded) when message
 
 To combat these issues, we need to somehow cache incoming messages and play them forwards to any new client (or one that is reloaded).
 
-You can either handle this manually or better still, use the companion node [node-red-contrib-infocache](https://github.com/TotallyInformation/node-red-contrib-infocache). Simply send the control messages from the uibuilder instance to the input of an infocache node and it will resend all cached messages back to the individual client when the client is ready to deal with them.
+~~You can either handle this manually or better still, use the companion node [node-red-contrib-infocache](https://github.com/TotallyInformation/node-red-contrib-infocache). Simply send the control messages from the uibuilder instance to the input of an infocache node and it will resend all cached messages back to the individual client when the client is ready to deal with them.~~ Please note that development of the infocache node is on hold as there are many edge cases that need handling and I just don't have time to do it justice. Also, using a function node isn't that hard and you can customise it to work exactly as you need it to. Examples for basic caching are available on this WIKI and are included in the Node-RED library for you to import and use.
 
 By default, this will happen when the window.load event fires. But if you are using a front-end library like Riot, Vue, etc. you can override this by setting `uibuilder.autoSendReady(false)` and then use `uibuilder.sendCtrl({'type':'ready for content', 'cache-control':'REPLAY'})` when your app is ready for content (e.g. perhaps at the end of the `app.mounted` event).
 
