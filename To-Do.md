@@ -38,6 +38,21 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [ ] Add index web page for the `common` folder.
 * [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
 * [ ] Add ability to select from different template files. Admin UI will need a selector.
+* [ ] Create a [Progressive Web App](https://web.dev/what-are-pwas/) (PWA) capable version with [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers) [Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers).
+  
+  Enabling semi-offline use so speeding up the whole interface after the first load.
+  Also makes more native app-like features available such as mobile content sharing & badges, background downloading, etc.
+
+  Note that service workers don't have access to the DOM but they do act as a network proxy. Global state is not maintained but
+  IndexedDB is available for persistence. They don't work on older browsers. See the [Mozilla Service Worker Cookbook](https://serviceworke.rs/)
+
+  Websockets can't be used in a service worker but [Web Push](https://developers.google.com/web/fundamentals/push-notifications) 
+  is available for notifications & might be an interesting additional node for uibuilder. 
+  See the [push demo from Mozilla](https://serviceworke.rs/push-payload_demo.html). Push payloads can include JSON and binary.
+
+  [Workbox](https://developers.google.com/web/tools/workbox) - library for adding offline support.
+
+  [fxos-components/serviceworkerware](https://github.com/fxos-components/serviceworkerware#serviceworkerware): An Express-like layer on top of Service Workers to provide a way to easily plug functionality.
 
 ### Admin UI
 
