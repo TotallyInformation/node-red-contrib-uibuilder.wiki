@@ -13,14 +13,14 @@ Once you have created your flow in node-red with uibuilder and imported your "ol
 a. Data in the index.js needs to be a function, like this:
 `
 data: {
-    }, // --- End of data --- //
+
+    }
 `
 
 
 b. Mounted is not a function, remove the function component. It should look like this:
 
-`
-mounted: function(){
+`mounted: function(){
 
    } 
 `
