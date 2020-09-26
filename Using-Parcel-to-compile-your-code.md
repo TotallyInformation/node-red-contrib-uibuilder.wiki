@@ -50,15 +50,15 @@ Where you have 3x separate files for uibuidler index.css, index.html and index.j
       - bootstrap-vue
       - fontawesome icons (optional)
 
-    Grab the app.js file from the code section in the folder called "Using Parcel"
+    Grab the app.js file from here: https://github.com/amilanov75/floorplan-uncompiled/blob/master/parcel/app.js
 
    5) You will need a new index.html file. In this example I have created a free account to access all the font-awesome icons, this is optional ie. delete the code if you don't want to us FA icons.
 
-    Grab the index.html file from the code section in the folder called "Using Parcel"
+    Grab the index.html file from here: https://github.com/amilanov75/floorplan-uncompiled/blob/master/parcel/index.html
 
    6) You will also need to create your own router.js file which you can expand on later with more projects:
 
-    Grab the router.js file from the code section in the folder called "Using Parcel"
+    Grab the router.js file from here: https://github.com/amilanov75/floorplan-uncompiled/blob/master/parcel/router.js
 
 
 # 3. Compiling for the first time
