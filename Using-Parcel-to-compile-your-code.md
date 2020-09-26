@@ -67,9 +67,13 @@ Where you have 3x separate files for uibuidler index.css, index.html and index.j
 
 
 So in your project you will need the following files:
+
 a) [x].vue file - this is your single file component (this contains your original 3x uibuilder files, merged into 1x)
+
 b) app.js - this is your new JS file
+
 c) index.html - this is your new html file
+
 d) router.js - this is the router file so you can point / create paths to multiple web pages / components
 
 File a will need to sit in a new folder call "components", this will need to sit in the "src" fodler
