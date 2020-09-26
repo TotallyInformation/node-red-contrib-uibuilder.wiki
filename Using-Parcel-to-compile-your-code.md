@@ -62,6 +62,13 @@ Where you have 3x separate files for uibuidler index.css, index.html and index.j
     Grab the router.js file from here: https://github.com/amilanov75/floorplan-uncompiled/blob/master/parcel/router.js
 
 
+So in your project you will need the following files:
+- [x].vue file - this is your single file component (this contains your original 3x uibuilder files, merged into 1x)
+- app.js - this is your new JS file
+- index.html - this is your new html file
+- router.js - this is the router file so you can point / create paths to multiple web pages / components
+
+
 # 3. Compiling for the first time
 
 Once you have your code modified, as above, you will need to open up cmd and make your way to your "src" folder. From the src folder, you will need to run this:
