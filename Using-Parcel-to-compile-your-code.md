@@ -25,9 +25,9 @@ this.[variable_name] does work
 `
 
 d. If you want your design to use single file components, the structure of your files has to change
-Where you have 3x separate files index.css, index.html and index.js you now have to create a single .vue file and paste all there files into this file:
+Where you have 3x separate files for uibuidler index.css, index.html and index.js, you now have to create a single .vue file and paste the data from all three files into this file:
 
-Your index.html data needs to wrapped in a template:
+Your index.html data needs to be wrapped in a template:
 `<template> </template>`
 
 Your index.js data needs to be wrapped in a script:
@@ -36,7 +36,7 @@ Your index.js data needs to be wrapped in a script:
 Your index.css data needs to be wrapped in a style:
 `<style> </style>`
 
-There are some other minor changes, as well. You will need to ... this will be filled in later
+There are some other minor changes, as well. You will need to ...#  this will be filled in later
 
 
 # 3. Compiling for the first time
