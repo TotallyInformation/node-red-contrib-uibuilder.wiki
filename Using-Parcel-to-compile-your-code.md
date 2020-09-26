@@ -52,8 +52,6 @@ you will need a new index.html file. In this example I have created a free accou
 You will also need to create your own router.js file which you can expand on later with more projects:
 --- grab the router.js file from the code section in the folder called "Using Parcel"
 
-There are some other minor changes you will need to do to your single file component which I will document later, but if you have some prior experience you should be able to figure it out yourself anwyay.
-
 
 # 3. Compiling for the first time
 Once you have your code modified, as above, you will need to open up cmd and make your way to your "src" folder. From the src folder, you will need to run this:
