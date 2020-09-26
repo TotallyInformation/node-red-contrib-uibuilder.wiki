@@ -45,13 +45,13 @@ You will need a new .js file which is called "app.js" in this example. You can s
 - uibuilder
 - bootstrap-vue
 - fontawesome icons (optional)
---- grab the app.js file from the code section in the folder called "Using Parcel"
+# Grab the app.js file from the code section in the folder called "Using Parcel"
 
 you will need a new index.html file. In this example I have created a free account to access all the font-awesome icons
---- grab the index.html file from the code section in the folder called "Using Parcel"
+# Grab the index.html file from the code section in the folder called "Using Parcel"
 
 You will also need to create your own router.js file which you can expand on later with more projects:
---- grab the router.js file from the code section in the folder called "Using Parcel"
+# Grab the router.js file from the code section in the folder called "Using Parcel"
 
 
 # 3. Compiling for the first time
