@@ -77,7 +77,7 @@ c) index.html - this is your new html file
 
 d) router.js - this is the router file so you can point / create paths to multiple web pages / components
 
-File (a) will need to sit in a new folder call "components", this will need to sit in the "src" fodler
+File (a) will need to sit in a new folder call "components", this will need to sit in the "src" fodler -- thankyou to @unborn (from the node-red discourse forum) for pointing this out!
 
 Files (b-d) will all sit in the "src" fodler.
 
