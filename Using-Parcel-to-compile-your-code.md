@@ -11,11 +11,7 @@ I'm going to put it out there that I have written this from memory, so there may
 Once you have created your flow in node-red with uibuilder and imported your "old" uncompiled code in, you will need to do some things to make the code work.
 
 a. Data in the index.js needs to be a function, like this:
-`
-data: {
-
-    }
-`
+`data: {     }`
 
 
 b. Mounted is not a function, remove the function component. It should look like this:
