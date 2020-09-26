@@ -51,7 +51,7 @@ You will need a new .js file which is called "app.js" in this example. You can s
 Grab the app.js file from the code section in the folder called "Using Parcel"
 
 d5)
-you will need a new index.html file. In this example I have created a free account to access all the font-awesome icons
+you will need a new index.html file. In this example I have created a free account to access all the font-awesome icons, this is optional ie. delete the code if you don't want to us FA icons.
 Grab the index.html file from the code section in the folder called "Using Parcel"
 
 d6)
