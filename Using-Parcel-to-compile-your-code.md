@@ -16,10 +16,7 @@ a. Data in the index.js needs to be a function, like this:
 
 b. Mounted is not a function, remove the function component. It should look like this:
 
-`mounted: function(){
-
-   } 
-`
+`mounted: function(){   }`
 
 c. You can not refer to your variables using the "app" prefixe.g.
 
