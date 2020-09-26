@@ -3,6 +3,7 @@ This guide will show you how to move to using Parcel to compile your code as wel
 If you don't want to use single file components the migration path would be slightly different, and isn't documented here.
 
 I'm going to put it out there that I have written this from memory, so there may be an error or three. Please get back to me if you find any anomalies.
+Also, thank you to @unborn (Andy) from the Node-RED discourse forum for spending the time to help me through the migration process!
 
 # 1. Install parcel from cmd
 `npm install -g parcel-bundler`
