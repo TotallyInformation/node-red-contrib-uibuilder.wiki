@@ -19,10 +19,10 @@ data: {
 
 b. Mounted is not a function, remove the function component. It should look like this:
 
-`  // Start-up
-    mounted: function(){
+`
+mounted: function(){
 
-   } // --- End of mounted hook --- //
+   } 
 `
 
 c. You can not refer to your variables using the "app" prefixe.g.
