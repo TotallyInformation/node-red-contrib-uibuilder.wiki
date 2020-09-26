@@ -28,16 +28,19 @@ this.[variable_name] does work
 d. If you want your design to use single file components, the structure of your files has to change
 Where you have 3x separate files for uibuidler index.css, index.html and index.js, you now have to create a single .vue file and paste the data from all three files into this file:
 
+d1)
 Your index.html data needs to be wrapped in a template:
 `<template> </template>`
 
+d2)
 Your index.js data needs to be wrapped in a script:
 `<script> </script>`
 
+d3)
 Your index.css data needs to be wrapped in a style:
 `<style> </style>`
 
-
+d4)
 You will need a new .js file which is called "app.js" in this example. You can see from the example that a few things are being loaded:
 - Vue itself
 - the floorplan.vue file which is the single file component in this example
@@ -45,16 +48,15 @@ You will need a new .js file which is called "app.js" in this example. You can s
 - uibuilder
 - bootstrap-vue
 - fontawesome icons (optional)
+Grab the app.js file from the code section in the folder called "Using Parcel"
 
-*Grab the app.js file from the code section in the folder called "Using Parcel"
-
+d5)
 you will need a new index.html file. In this example I have created a free account to access all the font-awesome icons
+Grab the index.html file from the code section in the folder called "Using Parcel"
 
-*Grab the index.html file from the code section in the folder called "Using Parcel"
-
+d6)
 You will also need to create your own router.js file which you can expand on later with more projects:
-
-*Grab the router.js file from the code section in the folder called "Using Parcel"
+Grab the router.js file from the code section in the folder called "Using Parcel"
 
 
 # 3. Compiling for the first time
