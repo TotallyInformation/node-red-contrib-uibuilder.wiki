@@ -1,5 +1,6 @@
-Using Parcel is a relatively simple way to compile the code you are using in uibuilder, however you need to make some changes to your code. 
-Following is a step-by-step guide. This guide will show you how to move to using Parcel to compile as well as designing your web apps as single file components. If you don't want to use single file components the migration path would be slightly different and isn't documented here.
+Using Parcel is a relatively simple way to compile the code you are using in uibuilder. 
+This guide will show you how to move to using Parcel to compile your code as well as designing your web apps as single file components. 
+If you don't want to use single file components the migration path would be slightly different, and isn't documented here.
 
 I'm going to put it out there that I have written this from memory, so there may be an error or three. Please get back to me if you find any anomalies.
 
