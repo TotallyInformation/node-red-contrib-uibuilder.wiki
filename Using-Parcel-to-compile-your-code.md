@@ -5,9 +5,13 @@ If you don't want to use single file components the migration path would be slig
 I'm going to put it out there that I have written this from memory, so there may be an error or three. Please get back to me if you find any anomalies.
 Also, thank you to @unborn (Andy) from the Node-RED discourse forum for spending the time to help me through the migration process!
 
+-----------------------------------------------------------------------------------------------------------------------
+
 # 1. Install parcel from cmd
 `npm install -g parcel-bundler`
 
+
+-----------------------------------------------------------------------------------------------------------------------
 
 # 2. Modifying your existing code
 Once you have created your flow in node-red with uibuilder and imported your "old" uncompiled code in, you will need to do some things to make the code work.
@@ -63,11 +67,15 @@ Where you have 3x separate files for uibuidler index.css, index.html and index.j
 
 
 So in your project you will need the following files:
-- [x].vue file - this is your single file component (this contains your original 3x uibuilder files, merged into 1x)
-- app.js - this is your new JS file
-- index.html - this is your new html file
-- router.js - this is the router file so you can point / create paths to multiple web pages / components
+a) [x].vue file - this is your single file component (this contains your original 3x uibuilder files, merged into 1x)
+b) app.js - this is your new JS file
+c) index.html - this is your new html file
+d) router.js - this is the router file so you can point / create paths to multiple web pages / components
 
+File a will need to sit in a new folder call "components", this will need to sit in the "src" fodler
+Files b-d will all sit in the "src" fodler.
+
+-----------------------------------------------------------------------------------------------------------------------
 
 # 3. Compiling for the first time
 
