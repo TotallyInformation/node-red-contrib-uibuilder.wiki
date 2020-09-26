@@ -44,93 +44,15 @@ You will need a new .js file which is called "app.js" in this example. You can s
 - uibuilder
 - bootstrap-vue
 - fontawesome icons (optional)
-
-`import Vue from 'vue'
-import App from './components/Floorplan.vue'
-import router from './router'
-
-import uibuilder from './../../../node_modules/node-red-contrib-uibuilder/nodes/src/uibuilderfe.js'
-//import { BootstrapVue, IconsPlugin } from 'bootstrap-vue'
-import { BootstrapVue } from 'bootstrap-vue'
-// Install BootstrapVue
-Vue.use(BootstrapVue)
-// Optionally install the BootstrapVue icon components plugin
-//Vue.use(IconsPlugin)
-
-import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap-vue/dist/bootstrap-vue.css'
-
-
-import "@fortawesome/fontawesome-free/css/fontawesome.css";
-import "@fortawesome/fontawesome-free/css/regular.css";
-import "@fortawesome/fontawesome-free/css/solid.css";
-
-// Vue.use(uibuilder)
-window.uibuilder = uibuilder;
- 
-var app = new Vue({
-    el: '#app',
-  // runtimerCompiler: true, 
-    router,
-  //  store,
-    render: h => h(App)
-})
-`
+--- grab the app.js file from the code section in the folder called "Using Parcel"
 
 you will need a new index.html file. In this example I have created a free account to access all the font-awesome icons
-
-`<html>
-  <head>
-    <title>Uibuilder BMS</title>
-  </head>
-  <body>
-    <!-- <script src="./js/socket.io.js"></script> -->
-    <div id="app"></div>
-
-    <script src="./app.js"></script>
-
-    <!-- load ALL fa.x icons using developer account with unique code at end of src below "/c..." -->
-    <script src="https://kit.fontawesome.com/[paste your own unique code here - or just delete this line].js"></script>
-
-    <!--<script src="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.js"></script>-->
-
-  </body>
-</html>
-`
+--- grab the index.html file from the code section in the folder called "Using Parcel"
 
 You will also need to create your own router.js file which you can expand on later with more projects:
-`import Vue from "vue";
-import VueRouter from "vue-router";
-import Home from "./components/Home";
-import Floorplan from "./components/Floorplan";
+--- grab the router.js file from the code section in the folder called "Using Parcel"
 
-Vue.use(VueRouter);
-
-const router = new VueRouter({
-  mode: "history",
-  base: "test",
-  linkActiveClass: "active",
-  routes: [
-    {
-      path: "/",
-      component: Home,
-    },
-     {
-       path: "/floorplan",
-       component: Floorplan,
-     },
-    {
-      path: "*",
-      redirect: "/",
-    },
-  ],
-});
-
-export default router;
-`
-
-
-There are some other minor changes, as well. You will need to ...#  this will be filled in later
+There are some other minor changes you will need to do to your single file component which I will document later, but if you have some prior experience you should be able to figure it out yourself anwyay.
 
 
 # 3. Compiling for the first time
