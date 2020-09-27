@@ -102,6 +102,6 @@ Now in the terminal window in Visual Studio Code run this command:
 parcel watch index.html --public-url ./ --no-cache --out-dir ../dist/`
 ```
 
-By using "watch" rather than "index" only the file you are working on will be re-compiled (i think), either way it works way faster than running the "index" command which seems to do a complete rebuild each time.
+By using "watch" rather than "index" only the file you are working on will be re-compiled (from the looks of it), it works way faster than running the "index" command which seems to do a complete rebuild each time.
 
 If all has gone well, you will have no errors in the terminal window and no errors in the web page debug console. If you do have errors, time to debug. Give me a shout if the guide needs updating. Thanks! 
