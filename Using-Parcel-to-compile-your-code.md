@@ -69,9 +69,7 @@ Where you have 3x separate files for uibuidler index.css, index.html and index.j
 
 So in your project you will need the following files - thanks to @unborn for adding updates to clarify this:
 
-a1) [x].vue file - this is your single file component (this contains your original 3x uibuilder files, merged into 1x) 
-a2) App.vue file - (parent component) always loads NavBar.vue and
-a3) Navbar.vue file - this is the navbar
+a) [x].vue file - this is your single file component (this contains your original 3x uibuilder files, merged into 1x) 
 
 b) app.js - this renders App.vue
 
@@ -79,9 +77,9 @@ c) index.html - this loads app.js
 
 d) router.js - this is the router file so you can point / create paths to multiple web pages / components
 
-File (a) will need to sit in a new folder call "components", this will need to sit in the "src" fodler -- thankyou to @unborn (from the node-red discourse forum) for pointing this out!
+File (a) will need to sit in a new folder call "components", this will need to sit in the "src" folder -- thankyou to @unborn (from the node-red discourse forum) for pointing this out!
 
-Files (b-d) will all sit in the "src" fodler.
+Files (b-d) will all sit in the "src" folder.
 
 
 
