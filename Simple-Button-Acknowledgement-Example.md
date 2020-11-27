@@ -52,9 +52,9 @@ Add an instance of uibuilder to your flows and replace the index.html, index.css
 <body>
     <div id="app" v-cloak>  <!--v-cloak hides the webpage until all vue content has been loaded -->
         <b-container id="app_container">
-            <p class="textWhiteBoldLeft20px">Alarm acknowledge example</p>   
+            <p class="textWhiteBoldLeft20px">Alarm Acknowledgement Example</p>   
             <table>     
-                <tr><td class="textWhiteCentered16px">Alarm State. Click to cancel Alarm</td></tr>  
+                <tr><td class="textWhiteCentered16px">Alarm State. Click to Cancel Alarm</td></tr>  
                 <tr><td><b-button v-bind:variant="alarm1Style" v-on:click="acknowledgeAlarm1()">
                             <b-icon v-bind:icon="alarm1Icon"></b-icon>&nbsp; Alarm 1    <!-- note that &nbsp;is just forcing a space between icon and text -->
                         </b-button></td></tr>  
@@ -219,7 +219,7 @@ var app1 = new Vue({
         },
                 	
         acknowledgeAlarm2: function(event) {
-            console.log("Alarm 1 cancelled")               
+            console.log("Alarm 2 cancelled")               
             if (this.alarm2Data == 1) {             
                 this.alarm2Data = 0;
                 uibuilder.send( {
