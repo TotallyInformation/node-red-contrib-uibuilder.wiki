@@ -19,7 +19,7 @@
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
   - [Example: debug messages using uibuilder & Vue](./Debug-messages-using-uibuilder)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
-  - [Simple Button Acknowledgement Example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Simple-Button-Acknowledgement-Example)
+  - [Simple Button Acknowledgement Example](./Simple-Button-Acknowledgement-Example)
 - Examples for other frameworks
   - [Simple Caching Example](./Simple-Caching-Example)
   - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
