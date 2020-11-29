@@ -14,60 +14,20 @@ Single node uibuilder on `/demo`:
 
 With `index.html`:
 ```
-<!doctype html>
-<!-- Note that adding an appcache really speeds things up after the first load
-    You need to amend the appcache file to meet your needs.
-    Don't forget to change the appcache file if you update ANY
-    of the files in it otherwise the old versions will ALWAYS be used.
-<html lang="en" manifest="./uibuilder.appcache">
--->
-<html lang="en">
-<!--
-    This is the default, template html for uibuilder.
-    It is meant to demonstrate the use of VueJS & bootstrap-vue to dynamically
-    update the ui based on incoming/outgoing messages from/to the
-    Node-RED server.
-
-    You will want to alter this to suite your own needs. To do so,
-    copy this file to <userDir>/uibuilder/<url>/src.
--->
-<head>
+<!doctype html><html lang="en"><head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
 
-    <title>Node-RED UI Builder</title>
+    <title>Node-RED UI Builder - VueJS + bootstrap-vue version</title>
     <meta name="description" content="Node-RED UI Builder - VueJS + bootstrap-vue version">
 
     <link rel="icon" href="./images/node-blue.ico">
 
-    <!-- See https://goo.gl/OOhYW5 -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#3f51b5">
-
-    <!-- Used if adding to homescreen for Chrome on Android. Fallback for manifest.json -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Node-RED UI Builder">
-
-    <!-- Used if adding to homescreen for Safari on iOS -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Node-RED UI Builder">
-
-    <!-- Homescreen icons for Apple mobile use if required
-        <link rel="apple-touch-icon" href="./images/manifest/icon-48x48.png">
-        <link rel="apple-touch-icon" sizes="72x72" href="./images/manifest/icon-72x72.png">
-        <link rel="apple-touch-icon" sizes="96x96" href="./images/manifest/icon-96x96.png">
-        <link rel="apple-touch-icon" sizes="144x144" href="./images/manifest/icon-144x144.png">
-        <link rel="apple-touch-icon" sizes="192x192" href="./images/manifest/icon-192x192.png">
-    -->
-
     <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap/dist/css/bootstrap.min.css" />
-    <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.css" />
-    
+    <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.css" />    
     <link rel="stylesheet" href="./index.css" media="all">
-</head>
-<body>
+</head><body>
     <div id="app">
         <!-- Self closing tags in general WON'T work with http-vue-loader!!! -->
         <router-view name="menu"></router-view>
@@ -76,15 +36,8 @@ With `index.html`:
         </b-container>
     </div>
 
-    <!-- These MUST be in the right order. Note no leading / -->
-    <!-- REQUIRED: Socket.IO is loaded only once for all instances
-                     Without this, you don't get a websocket connection -->
     <script src="../uibuilder/vendor/socket.io/socket.io.js"></script>
-
-    <!-- --- Vendor Libraries - Load in the right order --- -->
     <script src="../uibuilder/vendor/vue/dist/vue.js"></script> <!-- dev version with component compiler -->
-    <!-- <script src="../uibuilder/vendor/vue/dist/vue.min.js"></script>   prod version with component compiler -->
-    <!-- <script src="../uibuilder/vendor/vue/dist/vue.runtime.min.js"></script>   prod version without component compiler -->
     <script src="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.js"></script>
 
     <!-- HTTP Vue Loader -->
@@ -96,10 +49,7 @@ With `index.html`:
     <script src="../uibuilder/vendor/vue-router/dist/vue-router.js"></script>
 
 
-    <!-- REQUIRED: Sets up Socket listeners and the msg object -->
-    <!-- <script src="./uibuilderfe.js"></script>   //dev version -->
     <script src="./uibuilderfe.min.js"></script> <!--    //prod version -->
-    <!-- OPTIONAL: You probably want this. Put your custom code here -->
     <script src="./index.js" type="module"></script>
 
 </body>
@@ -109,30 +59,11 @@ With `index.html`:
 
 With `index.js`:
 ```
-// @ts-nocheck
-/*
-  Copyright (c) 2019 Julian Knight (Totally Information)
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-  http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
-*/
 'use strict'
 
 import store from './store.js';
 import router from './router.js';
 
-/** @see https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Front-End-Library---available-properties-and-methods */
-
-// eslint-disable-next-line no-unused-vars
 const app1 = new Vue({
     el: '#app',
     data: {
