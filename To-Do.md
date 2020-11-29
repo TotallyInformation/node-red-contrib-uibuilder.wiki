@@ -58,6 +58,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 - Make the project, src and dist folders selectable so that they can be anywhere (advanced only).
 
+- Add (advanced) Option to select from default templates.
+
 - Add (advanced) flag to make use of project folder optional.
 
 - Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
