@@ -15,7 +15,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # Next steps
 
-* [ ] **In progress** Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+* [ ] **In progress, security branch, v3.** Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
 
 * [ ] Create end-to-end comprehensive security example. Including:
 
@@ -26,11 +26,11 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
     - Link to ExpressJS authentication schemes
     - Page authorisation (group & user level)
 
-* Refactoring
+* [x] Refactoring - completed in v3 (security branch)
 
-  * [ ] Move `nodes/templates` to root folder
-  * [ ] Move `nodes/src` and `nodes/dist` to `root/front_end`
-  * [ ] Move `nodes/icons`?
+  * [x] Move `nodes/templates` to root folder
+  * [x] Move `nodes/src` and `nodes/dist` to `root/front_end`
+  * [x] Move `nodes/icons`?
 
 * [ ] Add `react` function to uibuilderfe. To make it easier to for beginners to return a value to Node-RED on change or on click without needing any extra code. Really want to be able to return the source element ID if possible.
 * [ ] Maybe retain last incoming msg.topic and automatically use when sending unless overwritten.
@@ -56,27 +56,32 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 ### Admin UI
 
-- Make the project, src and dist folders selectable so that they can be anywhere (advanced only).
+- [ ] Add option to allow new front-end code files to be input via inbound msg.
 
-- Add (advanced) Option to select from default templates.
+   Allows a flow to read a file and save to the server. Optional because it could be a security issue.
+   Allow folder name as well as file name.
 
-- Add (advanced) flag to make use of project folder optional.
+- [ ] Make the project, src and dist folders selectable so that they can be anywhere (advanced only).
 
-- Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
+- [ ] Add (advanced) Option to select from default templates.
+
+- [ ] Add (advanced) flag to make use of project folder optional.
+
+- [ ] Allow (advanced option) use of a NEW ExpressJS app (rather than reusing RED.httpNode) - 
   giving the ability to have extra control, use a different port and separate security.
 
-- Add option to keep backups for edited files + button to reset to backup + hide backup files
+- [ ] Add option to keep backups for edited files + button to reset to backup + hide backup files
 
-- Add npm package delete confirmation - probably via std NR notifications
-- When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
+- [ ] Add npm package delete confirmation - probably via std NR notifications
+- [ ] When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
 
-- Add subfolder support for dist and src, possibly for the instance root as well.
+- [ ] Add subfolder support for dist and src, possibly for the instance root as well.
 
-- Add all instances endpoint folders
+- [ ] Add all instances endpoint folders
 
-- Add file rename.
+- [ ] Add file rename.
 
-- Add file upload and more flexible delete and rename - to allow non-text files (e.g. images) to be managed.
+- [ ] Add file upload and more flexible delete and rename - to allow non-text files (e.g. images) to be managed.
 
 - ?? Can we add the current nodes URL to the info panel? ?? 
       [See 'Read node data from node-info panel'](https://discourse.nodered.org/t/read-node-data-from-node-info-pane/10210/5)
