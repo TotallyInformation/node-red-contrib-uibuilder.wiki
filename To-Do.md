@@ -15,7 +15,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # Next steps
 
-* [ ] **In progress, security branch, v3.** Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+* [ ] **In progress** Partially completed in v3. Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
 
 * [ ] Create end-to-end comprehensive security example. Including:
 
@@ -55,6 +55,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
   [fxos-components/serviceworkerware](https://github.com/fxos-components/serviceworkerware#serviceworkerware): An Express-like layer on top of Service Workers to provide a way to easily plug functionality.
 
 ### Admin UI
+
+- [ ] Relax restrictions on ACE editor file-types so that more can be edited. I can't currently find a way to list the available modes. So I may have to provide an "other" selection to let ACE guess the mode.
 
 - [ ] Add option to allow new front-end code files to be input via inbound msg.
 
