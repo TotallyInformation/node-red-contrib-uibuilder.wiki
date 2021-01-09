@@ -4,6 +4,13 @@ Is there something in this list you would like to see prioritised? Is there some
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
+* [x] Refactoring - completed in v3 (security branch)
+
+  * [x] Move `nodes/templates` to root folder
+  * [x] Move `nodes/src` and `nodes/dist` to `root/front_end`
+  * [x] Move `nodes/icons`?
+
+
 # To Fix
 
 * [Minor] *Documentation*: Add clarity to what happens with the template files when creating a new instance. Also what happens to them when you change the url for an existing instance.
@@ -25,12 +32,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
     - Websocket security
     - Link to ExpressJS authentication schemes
     - Page authorisation (group & user level)
-
-* [x] Refactoring - completed in v3 (security branch)
-
-  * [x] Move `nodes/templates` to root folder
-  * [x] Move `nodes/src` and `nodes/dist` to `root/front_end`
-  * [x] Move `nodes/icons`?
 
 * [ ] Add `react` function to uibuilderfe. To make it easier to for beginners to return a value to Node-RED on change or on click without needing any extra code. Really want to be able to return the source element ID if possible.
 * [ ] Maybe retain last incoming msg.topic and automatically use when sending unless overwritten.
