@@ -1,6 +1,6 @@
 Is there something in this list you would like to see prioritised? Is there something you could help with? Please get in touch via the [Node-RED forum](https://discourse.nodered.org/), raise an issue here on GitHub or contact me via the #uibuilder channel in the Node-RED slack.
 
-# Completed
+## Completed
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
@@ -10,8 +10,15 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
   * [x] Move `nodes/src` and `nodes/dist` to `root/front_end`
   * [x] Move `nodes/icons`?
 
+## In Progress
 
-# To Fix
+* [ ] **In progress** Partially completed in v3. Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+
+## Next
+
+
+
+## To Fix
 
 * [Minor] *Documentation*: Add clarity to what happens with the template files when creating a new instance. Also what happens to them when you change the url for an existing instance.
 * [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log. Partially complete - info is shown in browser dev console.
@@ -20,9 +27,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [Minor] Admin ui: Improve admin user notifications for install/remove packages
 
-# Next steps
-
-* [ ] **In progress** Partially completed in v3. Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+## Ideas
 
 * [ ] Create end-to-end comprehensive security example. Including:
 
@@ -54,6 +59,24 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
   [Workbox](https://developers.google.com/web/tools/workbox) - library for adding offline support.
 
   [fxos-components/serviceworkerware](https://github.com/fxos-components/serviceworkerware#serviceworkerware): An Express-like layer on top of Service Workers to provide a way to easily plug functionality.
+
+* Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
+
+* Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED
+
+* Define msg.uib property as reserved. To allow for comms to specific component types and html ID's.
+
+   * uibuilderfe: If msg.uib present on incoming normal msg, don't include in normal msg event. Will be used in
+         dedicated uib components to allow a Dashboard-like experience.
+   * ? May need new nodes to make comms easier ?
+
+* New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
+
+   * Change FE to allow for rooms.
+
+* New node: cache - see WIKI cache page for details.
+
+* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
 
 ### Admin UI
 
@@ -113,26 +136,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * Deal with instance folders build script if found.
 * Build script processing needs the ability to do npm handling for the instance folder not just for userDir.
 
-## New Ideas
-
-* Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
-
-* Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED
-
-* Define msg.uib property as reserved. To allow for comms to specific component types and html ID's.
-
-   * uibuilderfe: If msg.uib present on incoming normal msg, don't include in normal msg event. Will be used in
-         dedicated uib components to allow a Dashboard-like experience.
-   * ? May need new nodes to make comms easier ?
-
-* New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
-
-   * Change FE to allow for rooms.
-
-* New node: cache - see WIKI cache page for details.
-
-* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
-
 ## Maybe
 
 - FE - special control msg to create a new channel or room - to be used for components. Could be a separate node.
@@ -154,6 +157,12 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 # Thoughts for vNext
 
+* [ ] Allow passing of code & css from the backend. This is live but only in a very simplistic way. Suggested enhancements:
+
+  - Passed code should _replace_ the previous.
+
+    Currently, it is always added. Needs an ID adding.
+
 * [ ] Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
 * [ ] Apply Babel to uibuilderfe.js to allow it to use ES6 with backward compatibility.
 
@@ -172,29 +181,9 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
   Not sure about this now. I think that it may be better to stick to a single node per endpoint.
 
 
-# In progress
 
-These are things that have been started but I'm not quite happy to fully sign off as yet. They probably need further enhancing.
 
-* [x] Edit front-end files (index.js|html|css, etc) from the Node-RED admin ui properties window.
-
-  Started in alt. branch. Documented in [Issue #43](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/43). Note that all (text-based) files in the appropriate src folder will be exposed.
-
-* [ ] Allow passing of code & css from the backend.
-
-  This is live but only in a very simplistic way. Suggested enhancements:
-
-  - Passed code should _replace_ the previous.
-
-    Currently, it is always added. Needs an ID adding.
-
-* [x] Add example flows to the Node-RED library. Started, 2 already added.
-
-* Security:
-
-  Specifically, security for Socket.IO. See the Security Design WIKI page for details.
-
-# Enhancements
+## Enhancements
 
 These would be nice to do at some point and would make the node more robust and a easier to use in places.
 
@@ -228,7 +217,7 @@ Please feel free to contribute a pull request if you would like to.
 
 - If using `dist` code, Add a check for new file changes in local `src` folder
 
-# Possibilities for further thought
+## Possibilities for further thought
 
 These are random thoughts that might make it into the To Do list but really need more thought before committing to them.
 
