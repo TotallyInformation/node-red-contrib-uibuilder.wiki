@@ -4,30 +4,45 @@ Is there something in this list you would like to see prioritised? Is there some
 
 See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
 
+* [x] Deleting one of the template files will reset it to the default if the copy flag is enabled in the main properties. v2
 * [x] Refactoring - completed in v3 (security branch)
 
   * [x] Move `nodes/templates` to root folder
   * [x] Move `nodes/src` and `nodes/dist` to `root/front_end`
   * [x] Move `nodes/icons`?
 
+* [x] Issue #102 - Relax the `fileType` function to permit Monaco (and ACE) to work with more file types.
+   Change default type from `text` to `fext`. uibuilder.html `fileType` function. v3.1.0
+* [x] Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED. v3.1.0
+* [x] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders. Fixed in v3.1.0
+- [x] Add subfolder support for dist and src, possibly for the instance root as well. v3.1.0
+
 ## In Progress
 
-* [ ] **In progress** Partially completed in v3. Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
+
+* [ ] Partially completed in v3. Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
+
+* [ ] Define msg.uib property as reserved. To allow for comms to specific component types and html ID's.
+
+   * uibuilderfe: If msg.uib present on incoming normal msg, don't include in normal msg event. Will be used in
+         dedicated uib components to allow a Dashboard-like experience.
+   * ? May need new nodes to make comms easier ?
 
 ## Next
 
+See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
 
-
-## To Fix
-
-* [Minor] *Documentation*: Add clarity to what happens with the template files when creating a new instance. Also what happens to them when you change the url for an existing instance.
-* [Minor] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log. Partially complete - info is shown in browser dev console.
-* [Minor] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders.
-* [Minor] Admin ui: In file editor, cannot currently rename files.
-* [Minor] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
-* [Minor] Admin ui: Improve admin user notifications for install/remove packages
+* [ ] File editor needs to handle common folder not just the instance folder.
+- [ ] Add link to docs as button in editor config and link in help sidebar.
+- [ ] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`).
+- ?? Can we add the current nodes URL to the info panel? ?? 
+      [See 'Read node data from node-info panel'](https://discourse.nodered.org/t/read-node-data-from-node-info-pane/10210/5)
+ 
 
 ## Ideas
+
+### Documentation
 
 * [ ] Create end-to-end comprehensive security example. Including:
 
@@ -38,12 +53,17 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
     - Link to ExpressJS authentication schemes
     - Page authorisation (group & user level)
 
+### Front End (`uibuilderfe.js`)
+
+* [ ] Add ability to send msg that auto-updates a VueJS app data variable so no code is required.
 * [ ] Add `react` function to uibuilderfe. To make it easier to for beginners to return a value to Node-RED on change or on click without needing any extra code. Really want to be able to return the source element ID if possible.
 * [ ] Maybe retain last incoming msg.topic and automatically use when sending unless overwritten.
+
+## Back End (`uibuilder.js`)
+
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed. (Partly completed)
 * [ ] Add index web page for the `common` folder.
 * [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
-* [ ] Add ability to select from different template files. Admin UI will need a selector.
 * [ ] Create a [Progressive Web App](https://web.dev/what-are-pwas/) (PWA) capable version with [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers) [Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers).
   
   Enabling semi-offline use so speeding up the whole interface after the first load.
@@ -60,27 +80,21 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
   [fxos-components/serviceworkerware](https://github.com/fxos-components/serviceworkerware#serviceworkerware): An Express-like layer on top of Service Workers to provide a way to easily plug functionality.
 
-* Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
+* [ ] Method to import/export front-end files. Needs ZIP/Unzip functions at the back-end.
 
-* Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED
-
-* Define msg.uib property as reserved. To allow for comms to specific component types and html ID's.
-
-   * uibuilderfe: If msg.uib present on incoming normal msg, don't include in normal msg event. Will be used in
-         dedicated uib components to allow a Dashboard-like experience.
-   * ? May need new nodes to make comms easier ?
-
-* New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
+* [ ] New node: allowing a socket.io "room" to be defined. Will need to pick a current main instance from a dropdown (using API)
 
    * Change FE to allow for rooms.
 
-* New node: cache - see WIKI cache page for details.
+* [ ] New node: cache - see WIKI cache page for details.
 
-* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
+### Admin UI (`uibuilder.html`)
 
-### Admin UI
+* [ ] Admin ui: In file editor, cannot currently rename files.
+* [ ] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
+* [ ] Admin ui: Improve admin user notifications for install/remove packages
 
-- [ ] Relax restrictions on ACE editor file-types so that more can be edited. I can't currently find a way to list the available modes. So I may have to provide an "other" selection to let ACE guess the mode.
+- [ ] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log. Partially complete - info is shown in browser dev console.
 
 - [ ] Add option to allow new front-end code files to be input via inbound msg.
 
@@ -88,8 +102,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
    Allow folder name as well as file name.
 
 - [ ] Make the project, src and dist folders selectable so that they can be anywhere (advanced only).
-
-- [ ] Add (advanced) Option to select from default templates.
 
 - [ ] Add (advanced) flag to make use of project folder optional.
 
@@ -99,9 +111,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 - [ ] Add option to keep backups for edited files + button to reset to backup + hide backup files
 
 - [ ] Add npm package delete confirmation - probably via std NR notifications
-- [ ] When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
 
-- [ ] Add subfolder support for dist and src, possibly for the instance root as well.
+- [ ] When adding a package, make sure that the input field gets focus & add <keyb>Enter</keyb> & <keyb>Esc</keyb> key processing.
 
 - [ ] Add all instances endpoint folders
 
@@ -109,32 +120,25 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
 - [ ] Add file upload and more flexible delete and rename - to allow non-text files (e.g. images) to be managed.
 
-- ?? Can we add the current nodes URL to the info panel? ?? 
-      [See 'Read node data from node-info panel'](https://discourse.nodered.org/t/read-node-data-from-node-info-pane/10210/5)
- 
-- Deleting one of the template files will reset it to the default if the copy flag is enabled in the main properties.
- 
-- Add validation hints for users
+- [ ] Add validation hints for users
 
-- Use `https://api.npms.io/v2/package/<packageName>` to highlight installed modules that have updates
+- [ ] Use `https://api.npms.io/v2/package/<packageName>` to highlight installed modules that have updates
 
-- Add a "Build" button, disabled by default. uibuilder will check whether there is a `package.json` file in the `<uibRoot>/<uibUrl>` folder 
+- [ ] Add a "Build" button, disabled by default. uibuilder will check whether there is a `package.json` file in the `<uibRoot>/<uibUrl>` folder 
   and whether it contains a script called "build". If that exists, the build button will be enabled.
 
      This will need you to have followed the [build instructions in the WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-VueJS-with-Webpack). Or to have come up with some other build process.
 
     - Add example webpack build file.
 
-- Allow change of uibuilder.url to:
+- [ ] Allow change of uibuilder.url to:
    - Copy (or rename?) current folder to new folder
 
-- Provide template package.json file to go into `<uibRoot>/<uibUrl>` - provided automatically if user creates a file called package.json.
+- [ ] Provide template package.json file to go into `<uibRoot>/<uibUrl>` - provided automatically if user creates a file called package.json.
 
-* File editor needs to handle file uploads.
-* File editor needs to handle sub-folders for src & dist only.
-* File editor needs to handle common folder not just the instance folder.
-* Deal with instance folders build script if found.
-* Build script processing needs the ability to do npm handling for the instance folder not just for userDir.
+* [ ] File editor needs to handle file uploads.
+* [ ] Deal with instance folders build script if found.
+* [ ] Build script processing needs the ability to do npm handling for the instance folder not just for userDir.
 
 ## Maybe
 
@@ -154,8 +158,6 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
    - is front-end src folder a git repository?
    - git commit
    - git push
-
-# Thoughts for vNext
 
 * [ ] Allow passing of code & css from the backend. This is live but only in a very simplistic way. Suggested enhancements:
 
@@ -180,16 +182,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 
   Not sure about this now. I think that it may be better to stick to a single node per endpoint.
 
-
-
-
-## Enhancements
-
-These would be nice to do at some point and would make the node more robust and a easier to use in places.
-
-Please feel free to contribute a pull request if you would like to.
-
-- 
+* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
 
 - Add instance source folder location edit field to admin interface to allow it to go somewhere different. Thanks to @Thomseeen for raising this in [Issue 44](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/44).
 
@@ -266,3 +259,5 @@ These are random thoughts that might make it into the To Do list but really need
   Have something that allows layouts to be easily created direct from Node Red. Almost certainly would require tying to a specific library like VueJS. Something like [vue-grid-layout](https://jbaysolutions.github.io/vue-grid-layout/) might be a good starting point. More examples can be seen at [this list](https://vuejsexamples.com/tag/drag/).
 
 - Enable tilib.findPackage to deal with meta-packages. e.g. @syncfusion/ej2-vue-schedule - This does not install a package called "ej2-vue-schedule" but in fact installs 17 other packages! [Issue #69](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/69). The workaround for this is to use a build step so this is the bottom of the pile unless someone wants to do a PR. Any "fix" would likely require a lot of code for very little, if any, reward.
+
+* Node(s) for specific web components. Possibly allowing the component to be pushed over ws. [Ref.1](https://markus.oberlehner.net/blog/distributed-vue-applications-pushing-content-and-component-updates-to-the-client/)
