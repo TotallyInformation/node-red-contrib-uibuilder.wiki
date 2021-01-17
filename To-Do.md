@@ -34,8 +34,13 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
 
+* [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
+* [ ] Further improve notifications in the Editor
 * [ ] File editor needs to handle common folder not just the instance folder.
 - [ ] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`).
+- [ ] Add a file upload button to the file editor.
+- [ ] Improve handling for when Node-RED changes projects.
+- [ ] Add a package.json to the templates. On application of a template, have a script that adjusts the content of the file if needed (e.g. name). Include a "build" script example.
 
 ## Ideas
 
@@ -60,7 +65,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 * [ ] Replace dummy middleware functions and instead test for whether the variable is a function - this saves adding ExpressJS paths where none are actually needed. (Partly completed)
 * [ ] Add index web page for the `common` folder.
-* [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
 * [ ] Create a [Progressive Web App](https://web.dev/what-are-pwas/) (PWA) capable version with [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers) [Mozilla](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers).
   
   Enabling semi-offline use so speeding up the whole interface after the first load.
