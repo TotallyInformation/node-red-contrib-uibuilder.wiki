@@ -16,6 +16,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [x] Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED. v3.1.0
 * [x] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders. Fixed in v3.1.0
 - [x] Add subfolder support for dist and src, possibly for the instance root as well. v3.1.0
+- [x] Add link to docs as button in editor config and link in help sidebar.
 
 ## In Progress
 
@@ -34,11 +35,7 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
 
 * [ ] File editor needs to handle common folder not just the instance folder.
-- [ ] Add link to docs as button in editor config and link in help sidebar.
 - [ ] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`).
-- ?? Can we add the current nodes URL to the info panel? ?? 
-      [See 'Read node data from node-info panel'](https://discourse.nodered.org/t/read-node-data-from-node-info-pane/10210/5)
- 
 
 ## Ideas
 
