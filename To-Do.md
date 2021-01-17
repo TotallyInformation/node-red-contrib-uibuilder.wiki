@@ -17,6 +17,8 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [x] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders. Fixed in v3.1.0
 - [x] Add subfolder support for dist and src, possibly for the instance root as well. v3.1.0
 - [x] Add link to docs as button in editor config and link in help sidebar.
+* [x] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
+* [x] Admin ui: Improve admin user notifications for install/remove packages
 
 ## In Progress
 
@@ -34,7 +36,9 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
 
-* [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
+- [ ] Provide url rename
+   * [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
+* [ ] Admin ui: In file editor, add rename button for both folders and files.
 * [ ] Further improve notifications in the Editor
 * [ ] File editor needs to handle common folder not just the instance folder.
 - [ ] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`).
@@ -91,10 +95,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 ### Admin UI (`uibuilder.html`)
 
-* [ ] Admin ui: In file editor, cannot currently rename files.
-* [ ] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
-* [ ] Admin ui: Improve admin user notifications for install/remove packages
-
 - [ ] Admin ui/uiblib.checkInstalledPackages: Pass package file read errors back to admin ui. Currently only shows in Node-RED log. Partially complete - info is shown in browser dev console.
 
 - [ ] Add option to allow new front-end code files to be input via inbound msg.
@@ -117,14 +117,12 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 - [ ] Add all instances endpoint folders
 
-- [ ] Add file rename.
-
-- [ ] Add file upload and more flexible delete and rename - to allow non-text files (e.g. images) to be managed.
-
 - [ ] Add validation hints for users
 
 - [ ] Use `https://api.npms.io/v2/package/<packageName>` to highlight installed modules that have updates
 
+* [ ] Deal with instance folders build script if found.
+* [ ] Build script processing needs the ability to do npm handling for the instance folder not just for userDir.
 - [ ] Add a "Build" button, disabled by default. uibuilder will check whether there is a `package.json` file in the `<uibRoot>/<uibUrl>` folder 
   and whether it contains a script called "build". If that exists, the build button will be enabled.
 
@@ -132,14 +130,8 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
     - Add example webpack build file.
 
-- [ ] Allow change of uibuilder.url to:
-   - Copy (or rename?) current folder to new folder
-
 - [ ] Provide template package.json file to go into `<uibRoot>/<uibUrl>` - provided automatically if user creates a file called package.json.
 
-* [ ] File editor needs to handle file uploads.
-* [ ] Deal with instance folders build script if found.
-* [ ] Build script processing needs the ability to do npm handling for the instance folder not just for userDir.
 
 ## Maybe
 
