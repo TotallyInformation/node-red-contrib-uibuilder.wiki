@@ -27,6 +27,7 @@
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
+  - [Example: add a vue-component (a knob/gauge control) to uibuilder
   - [Basic ReactJS app](./Example:-ReactJS)
 - How To
   - [How to send data when a client connects or reloads the page](How-to-send-data-when-a-client-connects-or-reloads-the-page)
