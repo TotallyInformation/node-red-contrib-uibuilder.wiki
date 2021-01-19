@@ -15,7 +15,7 @@
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
   - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
-  - [Example: create&integrate a vue-component] (a knob/gauge control) to uibuilder
+  - [Example: create and integrate a vue-component] - a knob/gauge control) to uibuilder
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
   - [Example: debug messages using uibuilder & Vue](./Debug-messages-using-uibuilder)
