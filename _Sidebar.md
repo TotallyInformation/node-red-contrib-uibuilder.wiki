@@ -15,6 +15,7 @@
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
   - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
+  - [Example: create&integrate a vue-component (a knob/gauge control) to uibuilder
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
   - [Example: debug messages using uibuilder & Vue](./Debug-messages-using-uibuilder)
@@ -27,7 +28,6 @@
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
-  - [Example: add a vue-component (a knob/gauge control) to uibuilder
   - [Basic ReactJS app](./Example:-ReactJS)
 - How To
   - [How to send data when a client connects or reloads the page](How-to-send-data-when-a-client-connects-or-reloads-the-page)
