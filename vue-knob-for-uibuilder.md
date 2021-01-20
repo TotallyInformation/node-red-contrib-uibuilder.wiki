@@ -70,8 +70,7 @@ For uibuilder please use a current release since some older releases may have in
 All properties have defaults (shown right after the explanation above).
 
 ## Events
--  colorChanged will be called for a committed value change and passes that value to a handler as sole parameter. For passing additional values assign a function that gets the value as parameter $event (like in example above).
-- directionChanged can be used for the multiswitch (compass) variant.
+-  value-changed will be called for a committed value change and passes that value to a handler as sole parameter. For passing additional values assign a function that gets the value as parameter $event (like in example above).
 
 ## Node Red
 The included file *nodered-uibuilder-vue.json* is the color-mixer example for using *vue-knob* widgets in node-red frontends with the uibuilder node. 
