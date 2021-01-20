@@ -72,7 +72,7 @@ All properties have defaults (shown right after the explanation above).
 ## Events
 -  value-changed will be called for a committed value change and passes that value to a handler as sole parameter. For passing additional values assign a function that gets the value as parameter $event (like in example above).
 
-## Node Red
+## Node Red (with uibuilder 3.1.3 or newer)
 The included file *nodered-uibuilder-vue.json* is the color-mixer example for using *vue-knob* widgets in node-red frontends with the uibuilder node. 
 
 For more information about uibuilder see [node-red UI Builder](https://flows.nodered.org/node/node-red-contrib-uibuilder)
