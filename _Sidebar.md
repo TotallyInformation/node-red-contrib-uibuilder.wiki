@@ -22,6 +22,7 @@
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
   - [Simple Button Acknowledgement Example](./Simple-Button-Acknowledgement-Example) Thanks to [ringmybell](https://github.com/ringmybell)
   - [Using Vue-Router without a build step](./Using-Vue-Router) Thanks to AFelix
+  - [Vue Canvas Knob Component](./vue-knob-for-uibuilder) Thanks to Klaus Zerbe
 - Examples for other frameworks
   - [Simple Caching Example](./Simple-Caching-Example)
   - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
