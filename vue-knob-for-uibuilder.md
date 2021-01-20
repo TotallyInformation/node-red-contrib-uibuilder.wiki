@@ -24,7 +24,7 @@ You'll find the source code for the widget and that demo in the widget's [Github
 - use mouse wheel to turn knob
 
 ## Installation and usage
-Download the whole demo app from [GitHub](https://github.com/ambotaku/vue-knob) or just use *npm* or *yarn* to install *vue-canvas-knob* in your own NodeJS project:
+Download the whole demo app from [GitHub](https://github.com/ambotaku/vue-knob) or just use *npm* or *yarn* to install *vue-canvas-knob* in your own VueCli project (For other JS and node-red/uibuilder projects look below):
 ```
 $ npm install vue-canvas-knob
 ```
