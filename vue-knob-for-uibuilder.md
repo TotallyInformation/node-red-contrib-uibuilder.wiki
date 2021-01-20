@@ -32,7 +32,7 @@ To import *vue-canvas-knob* widgets you may use ...
 ```
 import VueKnob from "@/components/vue-knob";
 ```
-... like in my example above. That import will allow using the <vue-knob> tag in your templates:
+That import will allow using the <vue-knob> tag in your HTML-code:
 ```html
     <vue-knob :width=knobSize :height=knobSize colorBg="#444444" :value-min="0" :value-max="255"
               color-fg="#ff0000" label="red" :value="127" @value-changed="colorChanged('r', $event)"/>
