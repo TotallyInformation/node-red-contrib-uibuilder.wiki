@@ -4,17 +4,15 @@ Looking for a minimalistic styled, lean, but versatile gauge and knob control, I
 
 Using such a pure widget in a comfortable web-framework environment leads to much redundant code, bad convenience and abstraction. So I've rewritten this for the Vue framework and adapted it to uibuilder for the node-red web-application. I ported just the knob/gauge widget and not the bar graph of the original. As the original *vue-canvas-knob* supports mouse, wheel, touch and  keyboard control. Besides Vue, HTML5 and ES6 JS no dependencies are needed.
 
-## Example (Vue Cli project)
+## Example
+
+The souce code of this example is published as VueCli- application, legacy JS application and Node-Red node.
 
 ![Color Mixer](https://github.com/ambotaku/vue-knob/raw/main/color-mixer.png)
 
 The package's root folder contains a small *color mixer* webapp containing three *vue-canvas-knob* widgets that are used to mix the color of a box beneath. Right of it is a multiswitch knob with eight compass directions in *needle*-style.
 
-You'll find the source code for the widget and that demo for Vue single file component architecture (VueCli projects), legacy JS-projects and the node-red uibuilder in the widget's [Github repository](https://github.com/ambotaku/vue-knob/blob/main/README.md).
-The content of that repository is also available for NPM:
-
-`$ npm install vue-canvas-knob
-`
+You'll find the source code for the widget and that demo in the widget's [Github repository](https://github.com/ambotaku/vue-knob/blob/main/README.md). The content of that repository is also available for NPM in package *vue-canvas-knob*-
 
 ## Knob Operation
 
@@ -41,6 +39,12 @@ import VueKnob from "@/components/vue-knob";
 ```
 As attributes all properties explained below can be passed and support Vue's data binding, e.g. the variable *knobSize* that is bound to the height and width attributes (The colon before the attribute is needed for passing numbers in Vue). Currently *vue-canvas-knob* only supports a *value-changed* event that is passing a value when the knob gets turned (All event names are prefixed with @ for Vue, $event contains that value, extra parameters can be used e.g. to identify an instance).
 
+For legacy JS and uibuilder you can use a HTML tag like ...
+`<script src="vue-knob.js"></script>`
+... in your main HTML-file (e.g. index.js)
+
+For uibuilder please use a current release since some older releases may have install problems.
+
 ## Properties
 
 - `width`: widget width `300px`
@@ -63,10 +67,11 @@ As attributes all properties explained below can be passed and support Vue's dat
 - `vallueMax`: Maximum selectable value. `100`
 - `value`: iniitial value `0`
 
-All properties have defaults (shown in red after the explanation above).
+All properties have defaults (shown right after the explanation above).
 
 ## Events
 -  colorChanged will be called for a committed value change and passes that value to a handler as sole parameter. For passing additional values assign a function that gets the value as parameter $event (like in example above).
+- directionChanged can be used for the multiswitch (compass) variant.
 
 ## Node Red
 The included file *nodered-uibuilder-vue.json* is a demo for using *vue-knob* widgets in node-red frontends using the uibuilder node. For more information see [node-red UI Builder](https://flows.nodered.org/node/node-red-contrib-uibuilder)
