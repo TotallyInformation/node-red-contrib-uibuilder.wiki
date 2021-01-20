@@ -74,4 +74,6 @@ All properties have defaults (shown right after the explanation above).
 - directionChanged can be used for the multiswitch (compass) variant.
 
 ## Node Red
-The included file *nodered-uibuilder-vue.json* is a demo for using *vue-knob* widgets in node-red frontends using the uibuilder node. For more information see [node-red UI Builder](https://flows.nodered.org/node/node-red-contrib-uibuilder)
+The included file *nodered-uibuilder-vue.json* is the color-mixer example for using *vue-knob* widgets in node-red frontends with the uibuilder node. 
+
+For more information about uibuilder see [node-red UI Builder](https://flows.nodered.org/node/node-red-contrib-uibuilder)
