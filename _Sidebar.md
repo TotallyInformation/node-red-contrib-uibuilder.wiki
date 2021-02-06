@@ -3,7 +3,6 @@
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [Structure and types of control messages](./Control-Message-Structure)
-- [Technical Details](/TotallyInformation/node-red-contrib-uibuilder/blob/master/docs/index.html)
 - [[Front-End Library - available properties and methods]]
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
