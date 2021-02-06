@@ -19,6 +19,7 @@
   - [Example chart using Vue-ECharts](./Integrating-Vue-ECharts)
   - [Example: debug messages using uibuilder & Vue](./Debug-messages-using-uibuilder)
   - [Example: knob/gauge widget for uibuilder & Vue](./vue-knob-for-uibuilder)
+  - [Example: Embedded video player using VideoJS](./Using-Video.js-with-uibuilder-and-VueJS)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
   - [Simple Button Acknowledgement Example](./Simple-Button-Acknowledgement-Example) Thanks to [ringmybell](https://github.com/ringmybell)
   - [Using Vue-Router without a build step](./Using-Vue-Router) Thanks to AFelix
