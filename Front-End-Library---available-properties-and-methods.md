@@ -1,3 +1,5 @@
+**NOTE that more and up-to-date details are available in the docs folder of the repository.**
+
 uibuilderfe.js (or uibuilderfe.min.js) exposes the following global object.
 
 Note that you can use webpack or similar to bundle uibuilder with your own code.
