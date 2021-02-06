@@ -1,8 +1,5 @@
 - [Getting Started](Getting-Started)
 - [Cookbook Index](Cookbook-Index)
-- v2 Changes
-  - [v2 URI Paths](V2-URI-Paths)
-  - [v2 Breaking Changes](v2-Breaking-Changes)
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [Structure and types of control messages](Control-Message-Structure)
@@ -41,7 +38,10 @@
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
-- v1 Examples (these need updating to uibuilder v2)
+- v1 Examples (these need updating to uibuilder v2/v3)
   - [Basic Riot app](./Example:-RiotJS)
   - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
   - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
+- v2 Changes
+  - [v2 URI Paths](V2-URI-Paths)
+  - [v2 Breaking Changes](v2-Breaking-Changes)
