@@ -2,9 +2,9 @@
 - [Cookbook Index](Cookbook-Index)
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
-- [Structure and types of control messages](Control-Message-Structure)
+- [Structure and types of control messages](./Control-Message-Structure)
+- [Technical Details](/TotallyInformation/node-red-contrib-uibuilder/blob/master/docs/index.html)
 - [[Front-End Library - available properties and methods]]
-- [Security Design v2 proposal](Security-Design-v2) & the original [Security Design proposal](Security-Design)
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Really Simple Example (Quote of the Day)](./Simple-example)
@@ -45,3 +45,4 @@
 - v2 Changes
   - [v2 URI Paths](V2-URI-Paths)
   - [v2 Breaking Changes](v2-Breaking-Changes)
+- [Security Design v2 proposal](Security-Design-v2) & the original [Security Design proposal](Security-Design)
