@@ -18,7 +18,7 @@ For the component method, all I've done is adjusted the vue component example fr
 
 Load the flow into Node-RED, you need uibuilder installed of course. Deploy then edit the source code to use the files given below.
 
-Note that I've only use the CDN versions of the player in this example. It is recommended to use the uibuilder library manager to install VideoJS via npm then change the references to use the installed version.
+Note that I've only use the CDN versions of the player in this example. It is recommended to use the uibuilder library manager to install VideoJS via npm then change the references to use the installed version. The alternative code is included below (commented out).
 
 ## Example Node-RED flow
 
@@ -41,7 +41,12 @@ Note that I've only use the CDN versions of the player in this example. It is re
 
     <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap/dist/css/bootstrap.min.css" />
     <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.css" />
-    <link href="https://vjs.zencdn.net/7.10.2/video-js.css" rel="stylesheet" />
+
+    <!-- You can use a version of video.js from an external CDN -->
+    <link type="text/css" rel="stylesheet" href="https://vjs.zencdn.net/7.10.2/video-js.css" />
+    <!-- OR use the locally installed version after installing using the uibuilder library manager -->
+    <!-- <link type="text/css" rel="stylesheet" href="../uibuilder/vendor/video.js/dist/video-js.min.css" /> -->
+
     <link type="text/css" rel="stylesheet" href="./index.css" media="all">
 
 </head><body>
@@ -108,8 +113,15 @@ Note that I've only use the CDN versions of the player in this example. It is re
     <script src="../uibuilder/vendor/socket.io/socket.io.js"></script>
     <script src="../uibuilder/vendor/vue/dist/vue.js"></script>
     <script src="../uibuilder/vendor/bootstrap-vue/dist/bootstrap-vue.js"></script>
+
+    <!-- Only needed if using the .vue module -->
     <script src="https://unpkg.com/http-vue-loader"></script>
+
+    <!-- You can use a version of video.js from an external CDN -->
     <script src="https://vjs.zencdn.net/7.10.2/video.js"></script>
+    <!-- OR use the locally installed version after installing using the uibuilder library manager -->
+    <!-- <script src="../uibuilder/vendor/video.js/dist/video.min.js"></script> -->
+
     <script src="./uibuilderfe.js"></script>
     <script src="./index.js"></script>
 
