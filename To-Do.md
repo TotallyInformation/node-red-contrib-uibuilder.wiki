@@ -19,6 +19,7 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 - [x] Add link to docs as button in editor config and link in help sidebar.
 * [x] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [x] Admin ui: Improve admin user notifications for install/remove packages
+- [x] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`). v3.2
 
 ## In Progress
 
@@ -41,7 +42,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 * [ ] Admin ui: In file editor, add rename button for both folders and files.
 * [ ] Further improve notifications in the Editor
 * [ ] File editor needs to handle common folder not just the instance folder.
-- [ ] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`).
 - [ ] Add a file upload button to the file editor.
 - [ ] Improve handling for when Node-RED changes projects.
 - [ ] Add a package.json to the templates. On application of a template, have a script that adjusts the content of the file if needed (e.g. name). Include a "build" script example.
