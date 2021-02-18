@@ -1,6 +1,6 @@
 Confused? Don't worry, that is my poor writing style not you!
 
-# Why uibuilder?
+## Why uibuilder?
 
 This library makes it very easy to create any number of different web applications from Node-RED. 
 
@@ -10,7 +10,7 @@ UIBuilder doesn't have the nice friendly components that Dashboard has but it is
 
 uibuilder endeavours to minimise the amount of boilerplate coding you have to do. But it still lets you work with your familiar web design tools while giving you access to the power and simplicity of Node-RED as your back-end server.
 
-# How?
+## How?
 
 Each application is coded by you (or a friendly coder) using standard tools. The HTML, CSS and JavaScript for the application resides in the home folder of the device running Node-RED (typically `~/.node-red`).
 
@@ -18,6 +18,10 @@ Each of those applications can use any front-end (e.g. client/browser) design an
 
 Each application is given a communications "socket" that lets you very easily send and receive information between the Node-RED server and the application client (in the browser). It uses the same message format that you use in Node-RED itself. In the front-end, the uibuilder library gives you the ability to track when a new `msg` is received so you (or your chosen front-end library) can do something with it.
 
-# Getting Started
+## Getting Started
 
 See the [Getting Started](Getting-Started) page in this WIKI.
+
+## More Help?
+
+There are a set of [technical documents](https://totallyinformation.github.io/node-red-contrib-uibuilder/) included in the code. You can also access these from the uibuilder help panel or a uibuilder node instance in the Editor.
