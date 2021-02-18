@@ -20,10 +20,14 @@ See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/
 * [x] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
 * [x] Admin ui: Improve admin user notifications for install/remove packages
 - [x] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`). v3.2
+- [x] Provide url rename
+   * [x] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
 
 ## In Progress
 
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
+
+- [ ] Add validation hints for users - started, url rename hints added
 
 * [ ] Partially completed in v3. Create a security capable version - with built-in websocket security - logon/logoff/session management/user verification/token creation & refresh.
 
@@ -37,8 +41,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
 
-- [ ] Provide url rename
-   * [ ] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
 * [ ] Admin ui: In file editor, add rename button for both folders and files.
 * [ ] Further improve notifications in the Editor
 * [ ] File editor needs to handle common folder not just the instance folder.
@@ -117,8 +119,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 - [ ] Add all instances endpoint folders
 
-- [ ] Add validation hints for users
-
 - [ ] Use `https://api.npms.io/v2/package/<packageName>` to highlight installed modules that have updates
 
 * [ ] Deal with instance folders build script if found.
@@ -159,9 +159,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
     Currently, it is always added. Needs an ID adding.
 
 * [ ] Split loading of libraries (moon, etc) to limit the number of paths added to ExpressJS - allowing for lower overheads when using different libraries for different endpoints.
-* [ ] Apply Babel to uibuilderfe.js to allow it to use ES6 with backward compatibility.
-
-  Note the current need for an `endsWith()` polyfill for IE11.
 
 * Add build steps and devDependencies to allow for build steps when adding components.
 
@@ -182,12 +179,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 - Extend middleware hook feature to allow for different middleware for each node instance
   instead of one for all instances.
 
-- Add validation to `url` setting
-
-  Allow A-Z, a-z, 0-9, _, - and / only. Limit to 50 characters (maybe less).
-
-  Maybe try to use ExpressJS path list. ~~Otherwise will probably need a breaking change to move the setting to a configuration node.~~ Module instance list being maintained (see edit branch for code) - not as comprehensive as the Express path list however.
-
 - Add safety validation checks to `msg` before allowing it to be sent/received to/from front-end
 
   Started: script/style is removed if disallowed in settings, uibuilder control msgs dropped (since v1.0.0)
@@ -196,7 +187,7 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 
 - See [Security Design in the WIKI](Security-Design). ~~Process `httpNodeAuth`~~
 
-- Add ability to auto-install missing modules.
+- ~~Add ability to auto-install missing modules.~~ Added notifications instead.
 
 - Use webpack to "compile" resources into distribution folders upon (re)deployment -
   allowing for the use of more resource types such as: less/scss; UI frameworks such as Bootstrap, Foundation, Material UI; jsx or other dynamic templating; front-end frameworks such as VueJS, Angular or REACT.
@@ -206,16 +197,6 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 ## Possibilities for further thought
 
 These are random thoughts that might make it into the To Do list but really need more thought before committing to them.
-
-- Think about replacing default jQuery with VueJS & bootstrap-vue?
-
-- Investigate replacement of JQuery with something lighter
-
-  JQuery is included as a dependency but its use is entirely optional. So not really making a big impact.
-
-  Possible options:
-
-  - [UmbrellaJS](https://www.npmjs.com/package/umbrellajs)
 
 - Rethink security - ensure both pages and sockets are secured. Allow for external authentication and authorisation. Allow for secure JWT-based approaches.
 
@@ -232,20 +213,6 @@ These are random thoughts that might make it into the To Do list but really need
 - _(Maybe compile template resources to dist folder?)_
 
 - _We might need to add some checks for updated master templates? Maybe issue a warning? Not sure._
-
-- Auto-create an index page with links to each uibuilder instance.
-
-  - [ ] Add a `RED.httpNode.get` function to the module.exports - started - see editor branch.
-  - Allow use as API, returning JSON instead of a web page.
-  - Could add a description field to the node.
-  - NOTE: uibuilder started tracking installed instances with their url's in the editor branch.
-
-- Maybe create a webworker version of `uibuilderfe` -
-  That would enable reading of response headers for a more reliable pickup of the ioNamespace.
-
-  Would keep it as a separate version as it only works with newer browsers.
-
-  Is there a way to discover whether webworkers are available? Or to have a fallback?
 
 - Layout creator
 
