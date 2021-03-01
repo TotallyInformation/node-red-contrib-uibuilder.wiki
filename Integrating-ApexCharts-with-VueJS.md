@@ -1,3 +1,7 @@
+UPDATE 2021-03-01 - I've had reports that ApexCharts doesn't work with Android Chrome or Android Firefox.
+
+---
+
 Here is an example of how to use [ApexCharts](https://apexcharts.com/docs/vue-charts/) with the default uibuilder v2 installation to add a simple chart.
 
 Add an instance of uibuilder to your flows and replace the index.html and index.js files with the code below.
