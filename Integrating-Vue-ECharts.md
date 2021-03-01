@@ -1,5 +1,7 @@
 UPDATE: 2021-03-01 - There appear to be some issues with this charting library. Firstly, they have moved their current version to only work with VueJS v3. Since VueJS v3 is not yet feature complete and there are many Vue components that don't yet work with it, this would seem to be severely premature.
 
+The last version of eCharts that works with Vue v2 is v5.0.2. More information available in [this forum post](https://discourse.nodered.org/t/uibuilder-v2-charting-examples/14429/26).
+
 In addition, it appears that ECharts doesn't work with Android Chrome at this time.
 
 ---
