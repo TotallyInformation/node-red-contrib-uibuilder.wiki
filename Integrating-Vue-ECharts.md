@@ -1,3 +1,9 @@
+UPDATE: 2021-03-01 - There appear to be some issues with this charting library. Firstly, they have moved their current version to only work with VueJS v3. Since VueJS v3 is not yet feature complete and there are many Vue components that don't yet work with it, this would seem to be severely premature.
+
+In addition, it appears that ECharts doesn't work with Android Chrome at this time.
+
+---
+
 Here is a very simple example of producing a bar chart using [Vue-ECharts](https://github.com/ecomfe/vue-echarts) which integrates [ECHARTS](https://echarts.apache.org/en/index.html) with VueJS along with uibuilder v2, VueJS and bootstrap-vue.
 
 Add an instance of uibuilder to your flows and replace the index.html and index.js files with the code below.
