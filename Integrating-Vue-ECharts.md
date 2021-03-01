@@ -2,6 +2,8 @@ UPDATE: 2021-03-01 - There appear to be some issues with this charting library. 
 
 The last version of eCharts that works with Vue v2 is v5.0.2. More information available in [this forum post](https://discourse.nodered.org/t/uibuilder-v2-charting-examples/14429/26).
 
+[The website](https://github.com/ecomfe/vue-echarts) gives an alternative for making later versions work which is to use the VueJS [composition-api library](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api) `@vue/composition-api`.
+
 In addition, it appears that ECharts doesn't work with Android Chrome at this time.
 
 ---
