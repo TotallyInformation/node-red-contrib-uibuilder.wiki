@@ -89,10 +89,19 @@ This file should be owned by root:root (use `sudo` to edit it).
 
 ```
 #proxy for node-red @ port :1880
+# Redirect all http to https
 server {
-        # Ports to listen on. Remove insecure ports if not needed.
-        listen 80;
+        listen 80 default_server;
         listen [::]:80;
+
+        server_name _;
+
+        return 301 https://$host$request_uri;
+}
+
+# Proxy Node-RED
+server {
+        # Ports to listen on.
         listen 443 ssl http2;
         listen [::]:443 ssl http2 ipv6only=on;
 
