@@ -95,11 +95,12 @@ server {
         listen [::]:80;
         listen [::]:443 ssl http2 ipv6only=on;
 
-        server_name knightnet.co.uk home.knightnet.co.uk nr.knightnet.co.uk;
+        # If you want to limit this config to specific (sub)domain names:
+        server_name example.com nr.example.com;
 
         # Specify the public cert and private key
-        ssl_certificate     /home/home/.acme.sh/knightnet.co.uk/fullchain.cer;
-        ssl_certificate_key /home/home/.acme.sh/knightnet.co.uk/knightnet.co.uk.key;
+        ssl_certificate     /path/to/fullchain.cer;
+        ssl_certificate_key /path/to/privatekey.key;
         # Require safe TLS protocols only
         ssl_protocols TLSv1.1 TLSv1.2;
         # Only use secure encryption ciphers
@@ -114,6 +115,8 @@ server {
 
         location / {
                 # Change the IP address and port to match your instance of Node-RED
+                # Note that you don't need to make Node-RED serve https if it is on the same
+                #      server as NGINX
                 proxy_pass https://127.0.0.1:1880;
 
                 #Defines the HTTP protocol version for proxying by default it it set to 1.0.
