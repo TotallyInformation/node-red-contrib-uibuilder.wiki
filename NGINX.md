@@ -90,9 +90,10 @@ This file should be owned by root:root (use `sudo` to edit it).
 ```
 #proxy for node-red @ port :1880
 server {
+        # Ports to listen on. Remove insecure ports if not needed.
         listen 80;
-        listen 443 ssl http2;
         listen [::]:80;
+        listen 443 ssl http2;
         listen [::]:443 ssl http2 ipv6only=on;
 
         # If you want to limit this config to specific (sub)domain names:
