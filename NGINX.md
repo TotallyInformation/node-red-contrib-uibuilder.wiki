@@ -1,5 +1,7 @@
 This article assumes the use of Debian Buster (10). It should probably also work on Rasbian Buster. It also assumes that you already have Node-RED installed and working (and therefore Node.js) and a working uibuilder node.
 
+> **WARNING** This configuration guide does **NOT** cover **SECURITY** of your server. Do not expose a server to the Internet without having a properly configured firewall and until you have hardened the OS configuration of your server.
+
 ## Step 1: Install NGINX
 
 ```bash
@@ -15,7 +17,7 @@ Choose the `mainline` version for the latest features (might occasionally be sli
 
 As at the time of writing this:
 
-```
+```bash
 # Install the prerequisites:
 sudo apt install curl gnupg2 ca-certificates lsb-release
 
@@ -34,16 +36,16 @@ curl -o /tmp/nginx_signing.key https://nginx.org/keys/nginx_signing.key
 # Verify that the downloaded file contains the proper key:
 gpg --dry-run --quiet --import --import-options import-show /tmp/nginx_signing.key
 
-#The output should contain the full fingerprint 573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 as follows:
+# The output should contain the full fingerprint 573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 as follows:
 #
 #  pub   rsa2048 2011-08-19 [SC] [expires: 2024-06-14]
 #        573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62
 #  uid                      nginx signing key <signing-key@nginx.com>
 
-#Finally, move the key to apt trusted key storage (note the "asc" file extension change):
+# Finally, move the key to apt trusted key storage (note the "asc" file extension change):
 sudo mv /tmp/nginx_signing.key /etc/apt/trusted.gpg.d/nginx_signing.asc
 
-#To install nginx, run the following commands:
+# To install nginx, run the following commands:
 sudo apt update
 sudo apt install nginx
 ```
@@ -51,9 +53,109 @@ sudo apt install nginx
 You should now be able to see that NGINX is running:
 
 ```bash
+# Show the status
+sudo systemctl status nginx
+
 # Show the log
 sudo journalctl -u nginx
 
 # Restart/Start/Stop
 sudo systemctl restart nginx
 ```
+
+At this point, you can open the default web page at `http://<server-ip-or-domain-name>/`.
+
+The configuration for NGINX lives at `/etc/nginx/`. There is a default `nginx.conf` file there that tells you where logs are stored should you need them though using `journalctl` is generally preferable for viewing. It is recommended to leave this file alone.
+
+There is also a `/etc/nginx/conf.d/default.conf` file that defines a default simple root website. You can either repurpose this if you don't want to create any other sites, or you can create your own .conf file.
+
+**NOTE** that, by default, NGINX runs as user and group `nginx`. You should create files owned by this user/group when you want .....
+
+## Step 2: Create a Virtual Server Configuration for Node-RED
+
+In this example, we will create a config file `/etc/nginx/conf.d/nodered.conf`. This will leave the default root site as it is, if you aren't using a default root site, you should remove that configuration.
+
+I will assume the following Node-RED settings that illustrate a number of features:
+* Node-RED is running under the user id that you log into the server with.
+  _Note_ that this is a bad idea for production use, particularly if exposing to the Internet, move Node-RED to use its own user/group and make sure that all files are owned by that user/group. Don't allow that user id to log in to the server.
+* The Node-RED Editor page is moved to `http://<server-ip-or-domain-name>:1880/red`
+* The Node-RED Dashboard page is: `http://<server-ip-or-domain-name>:1880/ui`
+* Node-RED is installed _locally_ not globally to `~/nrmain`, the userDir folder is set to `~/nrmain/data`.
+* The Node-RED static resource folder is in `~/nrmain/data/public/`
+
+### `/etc/nginx/conf.d/nodered.conf`
+
+This file should be owned by root:root (use `sudo` to edit it).
+
+```
+#proxy for node-red @ port :1880
+server {
+        listen 80;
+        listen 443 ssl http2;
+        listen [::]:80;
+        listen [::]:443 ssl http2 ipv6only=on;
+
+        server_name knightnet.co.uk home.knightnet.co.uk nr.knightnet.co.uk;
+
+        # Specify the public cert and private key
+        ssl_certificate     /home/home/.acme.sh/knightnet.co.uk/fullchain.cer;
+        ssl_certificate_key /home/home/.acme.sh/knightnet.co.uk/knightnet.co.uk.key;
+        # Require safe TLS protocols only
+        ssl_protocols TLSv1.1 TLSv1.2;
+        # Only use secure encryption ciphers
+        ssl_ciphers EECDH+CHACHA20:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
+        # Configure for Strict Transport Security (HSTS)
+        add_header Strict-Transport-Security "max-age=15768000; includeSubDomains" always;
+
+        #location = /robots.txt {
+        #       add_header  Content-Type  text/plain;
+        #       return 200 "User-agent: *\nDisallow: /\n";
+        #}
+
+        location / {
+                # Change the IP address and port to match your instance of Node-RED
+                proxy_pass https://127.0.0.1:1880;
+
+                #Defines the HTTP protocol version for proxying by default it it set to 1.0.
+                #For Websockets and keepalive connections you need to use the version 1.1
+                proxy_http_version  1.1;
+
+                #Sets conditions under which the response will not be taken from a cache.
+                proxy_cache_bypass  $http_upgrade;
+
+                #These header fields are required if your application is using Websockets
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+
+                #The $host variable in the following order of precedence contains:
+                #hostname from the request line, or hostname from the Host request header field
+                #or the server name matching a request.
+                proxy_set_header Host $host;
+
+                #Forwards the real visitor remote IP address to the proxied server
+                proxy_set_header X-Real-IP $remote_addr;
+
+                #A list containing the IP addresses of every server the client has been proxied through
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+                #When used inside an HTTPS server block, each HTTP response from the proxied server is rewritten to HTTPS.
+                proxy_set_header X-Forwarded-Proto $scheme;
+
+                #Defines the original host requested by the client.
+                proxy_set_header X-Forwarded-Host $host;
+
+                #Defines the original port requested by the client.
+                proxy_set_header X-Forwarded-Port $server_port;
+
+        }
+}
+```
+```
+
+After editing the file, check for configuration errors: `sudo nginx -t`, restart NGINX: `sudo systemctl restart nginx` and check that that it started OK: `sudo journalctl -u nginx`.
+
+## References
+
+* https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/
+* https://nginx.org/en/linux_packages.html#Debian
+* https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-debian-10
