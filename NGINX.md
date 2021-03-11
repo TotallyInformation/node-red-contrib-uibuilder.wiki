@@ -123,6 +123,11 @@ server {
         #       return 200 "User-agent: *\nDisallow: /\n";
         #}
 
+        # Specify the actual URL path to proxy
+        # NOTE: To change this, you will also have to change `httpRoot` in the Node-RED settings.js file to the same value.
+        #       OR, set to /ui or one of your uibuilder paths if you ONLY want to proxy that path.
+        #           That is useful if you want to expose your UI to the Internet but not the Node-RED Editor 
+        #           be sure to change the editor root path though, eg: `httpAdminRoot: process.env.httpAdminRoot || '/red',`
         location / {
                 # Change the IP address and port to match your instance of Node-RED
                 # Note that you don't need to make Node-RED serve https if it is on the same
@@ -171,4 +176,5 @@ After editing the file, check for configuration errors: `sudo nginx -t`, restart
 
 * https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/
 * https://nginx.org/en/linux_packages.html#Debian
-* https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-debian-10
+* http://nginx.org/en/docs/http/configuring_https_servers.html
+* https://serversforhackers.com/c/redirect-http-to-https-nginx
