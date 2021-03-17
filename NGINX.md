@@ -124,15 +124,22 @@ server {
         #}
 
         # Specify the actual URL path to proxy
-        # NOTE: To change this, you will also have to change `httpRoot` in the Node-RED settings.js file to the same value.
-        #       OR, set to /ui or one of your uibuilder paths if you ONLY want to proxy that path.
-        #           That is useful if you want to expose your UI to the Internet but not the Node-RED Editor 
-        #           be sure to change the editor root path though, eg: `httpAdminRoot: process.env.httpAdminRoot || '/red',`
+        # NOTE: To change this to something other than `/`, you have to add a rewrite rule:
+        #           # Assuming you want to use `location /red/`
+        #           rewrite ^/red/(.*)$ /$1 break;
         location / {
                 # Change the IP address and port to match your instance of Node-RED
                 # Note that you don't need to make Node-RED serve https if it is on the same
                 #      server as NGINX
                 proxy_pass https://127.0.0.1:1880;
+
+                # If using a location other than just `/`, we need to rewrite all of the /red/ URLS to remove the `red` part
+		# If we don't, the node.js server won't understand the requests
+                #rewrite ^/red/(.*)$ /$1 break;
+
+		# If you only want to expose the Node-RED Dashboard instead of the whole of Node-RED ...
+		# of course, you can do this for any Node-RED path, such as a specific uibuiler URL.
+		#rewrite ^/(.*)$ /ui/$1 break;
 
                 #Defines the HTTP protocol version for proxying by default it it set to 1.0.
                 #For Websockets and keepalive connections you need to use the version 1.1
@@ -166,11 +173,20 @@ server {
                 proxy_set_header X-Forwarded-Port $server_port;
 
         }
+
+        # You can create multiple locations with different paths.
+        # You will need to do this if you are running uibuilder on its own webserver (and so with a different port).
 }
 ```
 ```
 
 After editing the file, check for configuration errors: `sudo nginx -t`, restart NGINX: `sudo systemctl restart nginx` and check that that it started OK: `sudo journalctl -u nginx`.
+
+## Final Notes
+
+1) Remember that, if you are proxying URL's, not all of the links in the Node-RED editor will work. You will have to mentally translate them to their new locations.
+
+2) If you are using proxying to help give additional security, remember to block access to **ALL** TCP PORTS except the specific ones you have proxied. Do this at the router/firewall level if you still need to give people on your internal network access to the other ports.
 
 ## References
 
