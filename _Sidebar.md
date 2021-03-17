@@ -37,6 +37,7 @@
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
+  - [How to use NGINX as a proxy for Node-RED](./NGINX-&-Proxying-Node-RED)
 - v1 Examples (these need updating to uibuilder v2/v3)
   - [Basic Riot app](./Example:-RiotJS)
   - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
