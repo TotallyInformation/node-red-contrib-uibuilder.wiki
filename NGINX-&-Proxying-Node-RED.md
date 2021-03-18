@@ -69,7 +69,7 @@ The configuration for NGINX lives at `/etc/nginx/`. There is a default `nginx.co
 
 There is also a `/etc/nginx/conf.d/default.conf` file that defines a default simple root website. You can either repurpose this if you don't want to create any other sites, or you can create your own .conf file.
 
-**NOTE** that, by default, NGINX runs as user and group `nginx`. You should create files owned by this user/group when you want .....
+**NOTE** that, by default, NGINX runs as user and group `nginx`. You should create files owned by this user/group when you want the server to serve them. Configuration files must be owned by `root:root`.
 
 ## Step 2: Create a Virtual Server Configuration for Node-RED
 
@@ -177,7 +177,6 @@ server {
         # You can create multiple locations with different paths.
         # You will need to do this if you are running uibuilder on its own webserver (and so with a different port).
 }
-```
 ```
 
 After editing the file, check for configuration errors: `sudo nginx -t`, restart NGINX: `sudo systemctl restart nginx` and check that that it started OK: `sudo journalctl -u nginx`.
