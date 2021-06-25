@@ -1,5 +1,3 @@
-**NOTE**: Please note that I don't fully understand ReactJS, especially the component model. This example was originally provided by someone else and I've tweaked it for uibuilder v2. However, I note that it doesn't exactly work as expected. _If you know how to improve this example, please let me know or simply edit this WIKI article._
-
 # Example: ReactJS
 This is a quick introduction on how you can use Node-red, uibuilder and react all together.
 
@@ -8,49 +6,37 @@ This is a quick introduction on how you can use Node-red, uibuilder and react al
 NB: I will assume that you are using Linux and have installed Node-RED in the default way (globally). I also assume that your `<userDir>` folder is in the default location (`~/.node-red`) and that you are **not** using projects. Adjust the example paths if some of that isn't true.
 
 * Install uibuilder from the Node-RED palette menu.
-* Add the "vue" example from the import menu.
-* Change the name and url in the resulting node to something helpful to you - this example will use the URL `react_ui`.
+* Change the name and URL in the resulting node to something helpful to you - this example will use the URL `react_ui`.
 * Under "Advanced Settings", turn **off** "Copy index ...." because we won't be using those files.
 * Deploy.
 * Use uibuilder's library manager to install `reactjs`.
 
 Unfortunately, REACT is too complex to allow everything to be done from within the Node-RED Editor. So from here, you need a terminal session on your server so that you can run command lines.
 
-* `npm install -g create-react-app` This lets you create a complete REACT app and includes a suitable build step. [See GitHub for more details on this app](https://github.com/facebook/create-react-app).
-* `cd ~/.node-red/uibuilder/react_ui`.
-* `create-react-app myapp` This creates a new sub-folder called `myapp`, we will be building the app in there.
-
-* Your app now needs access to the `uibuilderfe.js` file from the uibuilder package. You can copy it over manually but you would need to remember to do that whenever it is updated. Much better is to create a soft-link
-
-   From: `~/.node-red/node_modules/node-red-contrib-uibuilder/nodes/src`
-
-   To: `~/.node-red/uibuilder/react_ui/myapp/src/libs/uibuilder/`.
-
-* Edit the files listed below copy the code given here into the appropriate file.
-* Create an environment variable called `PUBLIC_URL` and set it to the value `.`. If you don't do this, your resulting web app will not be able to load its resources, you will see the errors in your browser console.
-* `npm run build` Assuming all goes well, your ready-to-use app will now exist in `~/.node-red/uibuilder/react_ui/myapp/build`.
-* You now have several options. The quickest is to _copy_ the contents of `build` to `~/.node-red/uibuilder/react_ui/src`.
-
-   **NOTE**: It would be better if you create a soft-link from the `~/.node-red/uibuilder/react_ui/myapp/build` folder to the `~/.node-red/uibuilder/react_ui/src` folder since that will let you rebuild without having to remember to copy the resulting build files manually.
-
-* You can now open the `react_ui` url (most easily done by opening the configuration editor of the uibuilder node and clicking on the link) - try sending a msg to it and you should see the information at the bottom of the page update.
-
-The rest is up to you! See the VueJS examples to see how to use the different features of the uibuilder library.
-
-### `myapp/package.json`
-
-Add the following line:
-
-```
-"homepage":"/react_ui"
+```bash
+cd ~/.node-red/uibuilder
+# create a new react app, using the default template (see https://github.com/facebook/create-react-app for details)
+npx create-react-app react_ui
+cd react_ui
+# install node-red-contrib-uibuilder as a local/relative dependency
+npm install ../../node_modules/node-red-contrib-uibuilder --save
 ```
 
+### `~/.node-red/uibuilder/react_ui/.env`
 
-### `myapp/public/index.html`
+```
+# see https://create-react-app.dev/docs/advanced-configuration/ for details
+PUBLIC_URL=.
+BUILD_PATH=./dist
+BROWSER=none
+```
+
+### `~/.node-red/uibuilder/react_ui/public/index.html`
 
 ```html
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="theme-color" content="#000000">
@@ -59,23 +45,24 @@ Add the following line:
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
 
     <title>React UI - uibuilder and Node-RED</title>
-</head><body>
+</head>
+<body>
 
-    <div>
-        <h1>
-            Welcome to REACT-UIbuilder for Node-RED!
-        </h1>
+<div>
+    <h1>
+        Welcome to REACT-UIbuilder for Node-RED!
+    </h1>
+</div>
+<div id="root">
+    <div id="app">
     </div>
-    <div id="root">
-        <div id="app">
-        </div>
-    </div>
+</div>
 
-</body></html>
+</body>
+</html>
 ```
 
-### `myapp/src/App.js`
-
+### `~/.node-red/uibuilder/react_ui/src/App.js`
 ```javascript
 import React from 'react';
 import './App.css';
@@ -84,20 +71,20 @@ import './App.css';
 import UserData from './scenes/UserData';
 
 function App() {
-  return (
-    <div className="App">
+    return (
+        <div className="App">
 
-        {/* THIS IS THE UIBUILDER COMPONENT */}
-        <UserData title="User Data"></UserData>
+            {/* THIS IS THE UIBUILDER COMPONENT */}
+            <UserData title="User Data"></UserData>
 
-    </div>
-  );
+        </div>
+    );
 }
 
 export default App;
 ```
 
-### `myapp/src/App.css`
+### `~/.node-red/uibuilder/react_ui/src/App.css`
 
 ```css
 body {
@@ -111,19 +98,19 @@ body {
 }
 ```
 
-### `myapp/src/scenes/UserData.js`
+### `~/.node-red/uibuilder/react_ui/src/scenes/UserData.js`
 
 ```javascript
 /* This is where the uibuilder action happens */
-import React, { Component } from 'react';
+import React, {Component} from 'react';
 //import ReactDOM from 'react-dom';
 //import { findDOMNode } from 'react-dom';
 
-import uibuilder from '../libs/src/uibuilderfe.js'
+import uibuilder from 'node-red-contrib-uibuilder/front-end/src/uibuilderfe'
 
-class UserData extends Component{
-	constructor(props){
-		super(props)
+class UserData extends Component {
+    constructor(props) {
+        super(props)
 
         /** **REQUIRED** Start uibuilder comms with Node-RED @since v2.0.0-dev3
          * Pass the namespace and ioPath variables if hosting page is not in the instance root folder
@@ -132,24 +119,24 @@ class UserData extends Component{
          */
         uibuilder.start();
 
-		this.state = {
+        this.state = {
             // Example of retrieving data from uibuilder
-            feVersion   : uibuilder.get('version'),
+            feVersion: uibuilder.get('version'),
 
-            socketConnectedState : false,
-            serverTimeOffset     : '[unknown]',
-    
-            msgRecvd    : '[Nothing]',
+            socketConnectedState: false,
+            serverTimeOffset: '[unknown]',
+
+            msgRecvd: '[Nothing]',
             msgsReceived: 0,
-            msgCtrl     : '[Nothing]',
-            msgsControl : 0,
-    
-            msgSent     : '[Nothing]',
-            msgsSent    : 0,
-            msgCtrlSent : '[Nothing]',
-            msgsCtrlSent: 0,    
+            msgCtrl: '[Nothing]',
+            msgsControl: 0,
+
+            msgSent: '[Nothing]',
+            msgsSent: 0,
+            msgCtrlSent: '[Nothing]',
+            msgsCtrlSent: 0,
         }
-        
+
         /** You can use the following to help trace how messages flow back and forth.
          * You can then amend this processing to suite your requirements.
          */
@@ -157,35 +144,31 @@ class UserData extends Component{
         //#region ---- Trace Received Messages ---- //
         // If msg changes - msg is updated when a standard msg is received from Node-RED over Socket.IO
         // newVal relates to the attribute being listened to.
-		uibuilder.onChange('msg', (newVal) => {
+        uibuilder.onChange('msg', (newVal) => {
 
-			this.setState({ 'msgRecvd': newVal });
-            this.forceUpdate();
-            
-			console.info('[uibuilder.onChange] msg received from Node-RED server:', newVal);
-		})
+            this.setState({'msgRecvd': newVal});
+
+            console.info('[uibuilder.onChange] msg received from Node-RED server:', newVal);
+        })
 
         // As we receive new messages, we get an updated count as well
-		uibuilder.onChange('msgsReceived',(newVal) =>{
+        uibuilder.onChange('msgsReceived', (newVal) => {
             console.info('[uibuilder.onChange] Updated count of received msgs:', newVal);
-            
-			this.setState({ 'msgsReceived': newVal });
-            this.forceUpdate();
-		})
+
+            this.setState({'msgsReceived': newVal});
+        })
 
         // If we receive a control message from Node-RED, we can get the new data here - we pass it to a Vue variable
         uibuilder.onChange('ctrlMsg', (newVal) => {
             console.info('[uibuilder.onChange:ctrlMsg] CONTROL msg received from Node-RED server:', newVal);
 
-            this.setState({ 'msgCtrl': newVal });
-            this.forceUpdate();
+            this.setState({'msgCtrl': newVal});
         })
         // Updated count of control messages received
         uibuilder.onChange('msgsCtrl', (newVal) => {
             console.info('[uibuilder.onChange:msgsCtrl] Updated count of received CONTROL msgs:', newVal);
 
-            this.setState({ 'msgsControl': newVal });
-            this.forceUpdate();
+            this.setState({'msgsControl': newVal});
         })
         //#endregion ---- End of Trace Received Messages ---- //
 
@@ -195,30 +178,26 @@ class UserData extends Component{
         uibuilder.onChange('sentMsg', (newVal) => {
             console.info('[uibuilder.onChange:sentMsg] msg sent to Node-RED server:', newVal);
 
-            this.setState({ 'msgSent': newVal });
-            this.forceUpdate();
+            this.setState({'msgSent': newVal});
         })
         // Updated count of sent messages
         uibuilder.onChange('msgsSent', (newVal) => {
             console.info('[uibuilder.onChange:msgsSent] Updated count of msgs sent:', newVal);
 
-            this.setState({ 'msgsSent': newVal });
-            this.forceUpdate();
+            this.setState({'msgsSent': newVal});
         })
 
         // If we send a control message to Node-RED, we can get a copy of it here
         uibuilder.onChange('sentCtrlMsg', (newVal) => {
             console.info('[uibuilder.onChange:sentCtrlMsg] Control message sent to Node-RED server:', newVal);
 
-            this.setState({ 'msgCtrlSent': newVal });
-            this.forceUpdate();
+            this.setState({'msgCtrlSent': newVal});
         })
         // And we can get an updated count
         uibuilder.onChange('msgsSentCtrl', (newVal) => {
             console.info('[uibuilder.onChange:msgsSentCtrl] Updated count of CONTROL msgs sent:', newVal);
 
-            this.setState({ 'msgsCtrlSent': newVal });
-            this.forceUpdate();
+            this.setState({'msgsCtrlSent': newVal});
         })
         //#endregion ---- End of Trace Sent Messages ---- //
 
@@ -226,29 +205,27 @@ class UserData extends Component{
         uibuilder.onChange('ioConnected', (newVal) => {
             console.info('[uibuilder.onChange:ioConnected] Socket.IO Connection Status Changed to:', newVal)
 
-            this.setState({ 'socketConnectedState': newVal })
-            this.forceUpdate();
+            this.setState({'socketConnectedState': newVal})
         })
         // If Server Time Offset changes
-        uibuilder.onChange('serverTimeOffset', (newVal) =>{
+        uibuilder.onChange('serverTimeOffset', (newVal) => {
             console.info('[uibuilder.onChange:serverTimeOffset] Offset of time between the browser and the server has changed to:', newVal)
 
-            this.setState({ 'serverTimeOffset': newVal })
-            this.forceUpdate();
+            this.setState({'serverTimeOffset': newVal})
         })
 
-        // 	//Manually send a message back to Node-RED after 2 seconds
-        // 	window.setTimeout(function(){
-        // 	    console.info('Sending a message back to Node-RED-after2sdelay')
-        // 	    uibuilder.send({'topic':'uibuilderfe','payload':'I am a message sent from the uibuilder front end'})
-        // 	},2000)
-	}
+        //Manually send a message back to Node-RED after 2 seconds
+        window.setTimeout(function () {
+            console.info('Sending a message back to Node-RED-after2sdelay')
+            uibuilder.send({'topic': 'uibuilderfe', 'payload': 'I am a message sent from the uibuilder front end'})
+        }, 2000)
+    }
 
 
-	render(){
-		return(
+    render() {
+        return (
 
-			<div ref="root" style={{height:"50vh"}}>
+            <div ref="root" style={{height: "50vh"}}>
                 <hr></hr>
                 <div className="d1">
                     <div>Last msg Received:</div>
@@ -259,11 +236,12 @@ class UserData extends Component{
                 <div className="d1">
                     <div>last Ctl Msg Received:</div>
                     <pre><code>{JSON.stringify(this.state.msgCtrl, null, 2)}</code></pre>
-                    <div># Control Msgs Received: {this.state.controlMsgsReceived}</div>
+                    <div># Control Msgs Received: {this.state.msgsControl}</div>
                 </div>
 
                 <div className="d1">
-                    <div>last Msg Sent: {this.state.lastMsgSent}</div>
+                    <div>last Msg Sent</div>
+                    <pre><code>{JSON.stringify(this.state.msgSent, null, 2)}</code></pre>
                     <div># msgs Sent: {this.state.msgsSent}</div>
                 </div>
 
@@ -273,17 +251,38 @@ class UserData extends Component{
                     <div>Server Time Offset from browser: {this.state.serverTimeOffset}</div>
                 </div>
 
-			</div>
-		);
+            </div>
+        );
 
-	}
+    }
 
-
-	shouldComponentUpdate(){
-		//ascomponentisnotlinkedtotheexternaldata,thereisnoneedinupdates
-		return false;
-	}
 }
 
 export default UserData
 ```
+
+## build
+```bash
+npm run build
+```
+This will produce a production build under `./dist`.
+You can now browse http://localhost:1880/react_ui
+
+## dev server
+### `~/.node-red/uibuilder/react_ui/package.json`
+Add the following line
+```json
+{
+	...
+	"proxy": "http://localhost:1880"
+	...
+}
+```
+```bash
+npm run start
+```
+App is now available at http://localhost:3000/react_ui
+
+---
+
+**NOTE**: This example was built on top of the former version of this wiki page, and I assumed it should remain as close as possible from the original submission. I have also produced a FP (functional programming) version of it, as well as a TypeScript version. Please see branches of https://github.com/gaillarddamien/uibuilder-react-example if you're interested.
