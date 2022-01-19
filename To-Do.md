@@ -1,33 +1,61 @@
 **Update 2022-01-19**: This page requires updating. As of the `vNext` branch, the most current to-do and backlog entries are in the CHANGELOG file. There is also a GitHub project (also sadly out of date). I will try to consolidate back to this page before too long.
 
+---
+
 Is there something in this list you would like to see prioritised? Is there something you could help with? Please get in touch via the [Node-RED forum](https://discourse.nodered.org/), raise an issue here on GitHub or contact me via the #uibuilder channel in the Node-RED slack.
 
-## Completed
 
-See the [Change Log](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md) for details of what has been completed
+## Aims and the future
 
-* [x] Deleting one of the template files will reset it to the default if the copy flag is enabled in the main properties. v2
-* [x] Refactoring - completed in v3 (security branch)
+### uibuilder aims and overall direction
 
-  * [x] Move `nodes/templates` to root folder
-  * [x] Move `nodes/src` and `nodes/dist` to `root/front_end`
-  * [x] Move `nodes/icons`?
+The purpose of uibuilder is to be a conduit between Node-RED and a front-end (browser) UI (web-app).
 
-* [x] Issue #102 - Relax the `fileType` function to permit Monaco (and ACE) to work with more file types.
-   Change default type from `text` to `fext`. uibuilder.html `fileType` function. v3.1.0
-* [x] Expose the uibuilder's `docs` folder as a url so that the docs can be viewed in Node-RED. v3.1.0
-* [x] Admin ui: In file editor, cannot currently edit files in sub-folders of src/dist. Also cannot create/delete/rename sub-folders. Fixed in v3.1.0
-- [x] Add subfolder support for dist and src, possibly for the instance root as well. v3.1.0
-- [x] Add link to docs as button in editor config and link in help sidebar.
-* [x] Admin ui: In file editor, none-text files cannot be handled but we want them so we can upload/rename/delete them.
-* [x] Admin ui: Improve admin user notifications for install/remove packages
-- [x] Add ability to select from different templates. Admin UI will need a selector. Each template in a folder (`./templates`). v3.2
-- [x] Provide url rename
-   * [x] Add instance root folder rename when url is changed. Saves confusion about "losing" code.
+It is and must remain framework agnostic. While VueJS is often used with uibuilder, it isn't a necessary dependency.
+
+### Focus for the near future
+
+v5 is the next major release, currently shared as the `vNext` branch on GitHub. Check the changelog file in that branch to see what has already been achieved and what is likely to make it into the release.
+
+The following is the immediate direction. These are not likely to be incuded in v5.0.0 but are likely to be added to v5.1 or maybe a little later.
+
+Current focus (beyond what has already been developed) is on:
+
+* Ensuring code quality continues to improve - supported by the split of the code into multiple source components & ever improving code linting.
+* Filling in some gaps and issues identified in various discussions.
+* Continuing to improve the technical documentation. Updating details and changes, adding how-to's, moving some things from the WIKI. Improving language consistency.
+* Maturing the 2 new nodes.
+* Trying, yet again, to think about a sensible but robust approach to security.
+
+Next immediate focus will be on:
+
+* Possibility of turning on server-side rendering with the EJS template engine
+* Enabling instance npm scripts to be run from the Editor.
+* Enable templates to provide examples to the Node-RED example library.
+* Enabling security
+* Add *option* to auto-install npm dependencies on change of Template.
+
+
+### Longer term focus
+
+* Creating W3C web components to replace the VueJS ones - especially for the ones baked into the fe code, e.g. the Toast.
+* Creating usable components that have standardised data interfaces. So that other developers can produce similar outputs with different frameworks but the data that is exchanged with Node-RED remains the same. These components should make things easy that flow designers might typically want to do (notifications, forms, charts, tables, drag-and-drop, etc.)
+* Creating a visual layout generator to bridge the gap between uibuilder and Dashboard. Ideally this would be non-framework specific but this seems a very unlikely goal to hit. Would be happy for this to either use web components or VueJS. Svelte might also be acceptable.
+* Possibly the addition of a `uib-dashboard` node that uses data-driven composition. As a half-way house between code-driven and visual-layout approaches.
+
+---
 
 ## In Progress
 
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
+
+
+
+----
+
+# OLD
+
+## In Progress
 
 - [ ] Add validation hints for users - started, url rename hints added
 
