@@ -1,3 +1,7 @@
+**Update 2022-01-19**: This page is now deprecated and outdated, it is only kept for historic reference. Please check out the more detailed information available in the Tech docs either here on GitHub pages or via the link in any uibuilder node.
+
+---
+
 **NOTE that more and up-to-date details are available in the docs folder of the repository.**
 
 uibuilderfe.js (or uibuilderfe.min.js) exposes the following global object.
