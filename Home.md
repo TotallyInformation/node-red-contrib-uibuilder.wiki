@@ -1,5 +1,9 @@
 Confused? Don't worry, that is my poor writing style not you!
 
+**Update 2022-01-19**: Please note that some of the WIKI content is rather out-of-date. I will do my best to try and update - particularly the forward view parts. Some of the examples don't get updated unless someone shouts or provides an update (which anyone can do). Also don't forget that the tech docs have been greatly expanded in the last year or so. The live version of them is available here on GitHub pages - that may not reflect the version of uibuilder you have installed though. The version that matches your installation is available from within Node-RED. My intent is to move anything in the WIKI that relates specifically to the configuration of uibuilder and using it in flows into the tech docs. Examples of use with different frameworks will stay here on the WIKI. Though some examples may be turned into external templates now that you can use an accessible Git repository as a template.
+
+Rest assured that uibuilder is still very much in active development. Do check to see if there is a `vNext` branch in the code here on GitHub because that is the branch that is mostly used for the next major release if it is in a reasonably usable state. Sometimes I will also publish a `vNext` release to npm as well and that version can be treated as a pre-release version for beta testing.
+
 ## Why uibuilder?
 
 This library makes it very easy to create any number of different web applications from Node-RED. 
