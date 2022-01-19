@@ -2,8 +2,6 @@
 - [Cookbook Index](Cookbook-Index)
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
-- [Structure and types of control messages](./Control-Message-Structure)
-- [[Front-End Library - available properties and methods]]
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Really Simple Example (Quote of the Day)](./Simple-example)
@@ -39,11 +37,15 @@
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
   - [How to use NGINX as a proxy for Node-RED](./NGINX-&-Proxying-Node-RED)
   - [How to manage packages manually](How-to-manage-packages-manually)
-- v1 Examples (these need updating to uibuilder v2/v3)
-  - [Basic Riot app](./Example:-RiotJS)
-  - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
-  - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
-- v2 Changes
-  - [v2 URI Paths](V2-URI-Paths)
-  - [v2 Breaking Changes](v2-Breaking-Changes)
-- [Security Design v2 proposal](Security-Design-v2) & the original [Security Design proposal](Security-Design)
+- Outdated Pages (Historic only)
+  - [Structure and types of control messages](./Control-Message-Structure)
+  - [[Front-End Library - available properties and methods]]
+  - [Security Design v2 proposal](Security-Design-v2) & the original [Security Design proposal](Security-Design)
+  - v1 Examples (these need updating to uibuilder v2/v3)
+    - [Basic Riot app](./Example:-RiotJS)
+    - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
+    - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
+  - v2 Changes
+    - [v2 URI Paths](V2-URI-Paths)
+    - [v2 Breaking Changes](v2-Breaking-Changes)
+
