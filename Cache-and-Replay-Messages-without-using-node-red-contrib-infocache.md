@@ -1,3 +1,7 @@
+**Update 2022-01-19**: When v5 goes live, a new node `uib-cache` will be available which could be used instead of a function node.
+
+---
+
 If you want to cache and replay messages without another node, here is a very simple example flow.
 
 ## Function
