@@ -1,3 +1,7 @@
+**Update 2022-01-19**: This page is outdated and kept only for historic reference. Please check out the more detailed information available in the Tech docs either here on GitHub pages or via the link in any uibuilder node.
+
+---
+
 # A proposal for uibuilder security (v2)
 
 This is a write-up of my latest proposal for securing user interfaces built with uibuilder and Node-RED. It is still subject to change and I'm happy to take feedback. Please use [this forum post](https://discourse.nodered.org/t/uibuilder-security-proposal/19882) to discuss.
