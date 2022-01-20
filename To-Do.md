@@ -1,6 +1,3 @@
-**Update 2022-01-19**: This page requires updating. As of the `vNext` branch, the most current to-do and backlog entries are in the CHANGELOG file. There is also a GitHub project (also sadly out of date). I will try to consolidate back to this page before too long.
-
----
 
 Is there something in this list you would like to see prioritised? Is there something you could help with? Please get in touch via the [Node-RED forum](https://discourse.nodered.org/), raise an issue here on GitHub or contact me via the #uibuilder channel in the Node-RED slack.
 
@@ -9,9 +6,26 @@ Is there something in this list you would like to see prioritised? Is there some
 
 ### uibuilder aims and overall direction
 
-The purpose of uibuilder is to be a conduit between Node-RED and a front-end (browser) UI (web-app).
+The purpose of uibuilder is to be:
 
-It is and must remain framework agnostic. While VueJS is often used with uibuilder, it isn't a necessary dependency.
+* Support an easy method for creating and delivering data-driven web apps.
+* A conduit between Node-RED and a front-end (browser) UI web app.
+* UI framework agnostic. While VueJS is often used with uibuilder, it isn't a necessary dependency. Indeed no framework will be needed to use uibuilder.
+* Providing some interface/data standards for exchanging data and controls with the UI.
+
+The core features of uibuilder:
+
+* Provide a 2-way communications channel between the Node-RED server (back-end) and front-end UI code.
+* Provide a Node-RED node to act as the focus for communications.
+* Provide a front-end library to do the complex parts of the communications.
+* Allow management and serving of npm packages that provide front-end libraries consumable easily by front-end code.
+* Allow editing of front-end code (designed for small changes, use web development tools generally).
+
+The general direction of uibuilder (or associated modules) is likely to include:
+
+* An extensible security model.
+* A set of extension front-end components with well defined (reusable) data schemas for doing common UI tasks.
+* A UI designer allowing users without HTML/CSS/JS skills to create reasonable web apps without code.
 
 ### Focus for the near future
 
@@ -33,9 +47,8 @@ Next immediate focus will be on:
 * Enabling instance npm scripts to be run from the Editor.
 * Displaying and enabling updatable packages in the package manager.
 * Enable templates to provide examples to the Node-RED example library.
-* Enabling security
+* Enabling security.
 * Add *option* to auto-install npm dependencies on change of Template.
-
 
 ### Longer term focus
 
@@ -55,6 +68,8 @@ See also the [To Do Project](https://github.com/TotallyInformation/node-red-cont
 ----
 
 # OLD
+
+**Update 2022-01-19**: This requires updating. As of the `vNext` branch, the most current to-do and backlog entries are in the CHANGELOG file. There is also a GitHub project (also sadly out of date). I will try to consolidate back to this page before too long.
 
 ## In Progress
 
