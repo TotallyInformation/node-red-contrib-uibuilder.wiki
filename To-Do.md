@@ -25,6 +25,7 @@ The general direction of uibuilder (or associated modules) is likely to include:
 
 * An extensible security model.
 * A set of extension front-end components with well defined (reusable) data schemas for doing common UI tasks.
+* A capability to have configuration-driven (data-driven) UI's. Creating a framework for describing a UI and translating to actual code.
 * A UI designer allowing users without HTML/CSS/JS skills to create reasonable web apps without code.
 
 ### Focus for the near future
