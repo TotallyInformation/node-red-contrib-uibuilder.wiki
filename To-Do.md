@@ -31,6 +31,7 @@ Next immediate focus will be on:
 
 * Possibility of turning on server-side rendering with the EJS template engine
 * Enabling instance npm scripts to be run from the Editor.
+* Displaying and enabling updatable packages in the package manager.
 * Enable templates to provide examples to the Node-RED example library.
 * Enabling security
 * Add *option* to auto-install npm dependencies on change of Template.
