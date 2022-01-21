@@ -6,25 +6,26 @@ Is there something in this list you would like to see prioritised? Is there some
 
 ### uibuilder aims and overall direction
 
-The purpose of uibuilder is to be:
+The purpose of uibuilder is to:
 
 * Support an easy method for creating and delivering data-driven web apps.
-* A conduit between Node-RED and a front-end (browser) UI web app.
-* UI framework agnostic. While VueJS is often used with uibuilder, it isn't a necessary dependency. Indeed no framework will be needed to use uibuilder.
-* Providing some interface/data standards for exchanging data and controls with the UI.
+* Be a conduit between Node-RED and a front-end (browser) UI web app.
+* Be UI framework agnostic. While VueJS is often used with uibuilder, it isn't a necessary dependency. Indeed no framework will be needed to use uibuilder.
+* Provide interface/data standards for exchanging data and controls with the UI.
 
 The core features of uibuilder:
 
 * Provide a 2-way communications channel between the Node-RED server (back-end) and front-end UI code.
 * Provide a Node-RED node to act as the focus for communications.
 * Provide a front-end library to do the complex parts of the communications.
+* Provide templates for front-end code to enable people to get a quick start.
 * Allow management and serving of npm packages that provide front-end libraries consumable easily by front-end code.
 * Allow editing of front-end code (designed for small changes, use web development tools generally).
 
 The general direction of uibuilder (or associated modules) is likely to include:
 
 * An extensible security model.
-* A set of extension front-end components with well defined (reusable) data schemas for doing common UI tasks.
+* A set of extension front-end components with well defined (reusable) data schemas for doing common UI tasks. The defined data schema's would cover both the component content and configuration data so that both could be sent from Node-RED via uibuilder and any return data structures would similarly be well defined.
 * A capability to have configuration-driven (data-driven) UI's. Creating a framework for describing a UI and translating to actual code.
 * A UI designer allowing users without HTML/CSS/JS skills to create reasonable web apps without code.
 
@@ -64,6 +65,86 @@ Next immediate focus will be on:
 
 See also the [To Do Project](https://github.com/TotallyInformation/node-red-contrib-uibuilder/projects/1)
 
+
+----
+
+## Ideas based on v5/vNext development
+
+* Editor (uibuilder.html)
+  * [ ] Extend folder/file management
+  * [ ] Check for new versions of installed packages when entering the library manager
+  * [ ] Server info box doesn't update if nr restarts with different setting but editor not reloaded. Need to switch to an API call.
+  * [ ] When a template changes, run `npm install` - optional
+  * [ ] Custom locations for delivery folder (normally `src/` or `dist/`) and for api's folder (normally `api/`)
+
+* FE Changes
+  * [ ] How to add originator to the eventSend method? via an HTML data- attrib or use mapper?
+  * [ ] Add mapper to map component id to originator & extend `eventSend` accordingly
+
+* [ ] Allow client id to be set externally.
+
+* *Maybe*
+  * uibuilder.js
+    * ~~Add caching option to uibuilder - as a shared service so that other nodes could also use it - allow control via msg so that any msg could use/avoid the cache - may need additional option to say whether to cache by msg.topic or just cache all msgs. May also need persistance (use context vars, allow access to all store types) - offer option to limit the number of msgs retained~~ See other nodes below. Probably best kept as a separate node.
+    * add in/out msg counts to status? Maybe as an option.
+    * Add option to turn on/off connect/disconnect control msgs
+    * On change of URL - signal other nodes? As no map currently being maintained - probably not possible
+    * Maybe switch from static to rendering to allow dynamic content:
+  
+      ```js
+      var bodyParser = require('body-parser');
+      var express = require('express');
+      var app = express();
+
+      app.use(express.static(__dirname + '/'));
+      app.use(bodyParser.urlencoded({
+        extend: true
+      }));
+      app.engine('html', require('ejs').renderFile);
+      app.set('view engine', 'ejs');
+      app.set('views', __dirname);
+
+      app.get('/', function(req, res) {
+        res.render("index");
+      });
+      ```
+
+      Maybe set as optional with flag? Allow choice of render engine? Only render .ejs files instead of .html?
+    * Create some [HTML Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) to extend uib for modern browsers. Maybe replace Vue toast component for example?
+    * Trial use of [web-workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) since majority support goes back to 2014.
+
+  * Templates
+    * [ ] Add ability to load an example flow from a template (add list to package.json and create a drop-down in the editor?)
+    * [ ] Add option to auto-load npm dependencies on change of Template. [Issue #165](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/165)
+    * [ ] Add example flows - using the pluggable libraries feature of Node-RED v2.1
+    * [ ] Maybe move dependencies and other template meta-data into the template package.json file.
+      
+      Would require making sure that package.json always exists (e.g. after template change). May need to be able to reload package.json file as well.
+      
+      Couldn't use the dependencies prop because we dont want to install libraries in the instance root but rather the uibRoot. 
+      
+      Will need matching code in the Editor panel & a suitable API.
+
+
+  * Editor (uibuilder.html)
+    * Move folder management to a popup dialog (to save vertical space)
+  
+  * uibSender Node
+    * Allow multi-instance sending - send to multiple uibuilder nodes.
+    * Include schema checks - filter on available schema's from uib compatible components
+    * Allow sending to a cache node rather than just a uibuilder node.
+
+  * Other Nodes
+    * add alternate `uib-dashboard` node that uses web components and data-driven composition.
+  
+  * Add experimental flag - use settings.js and have an object of true/false values against a set of text keys for each feature.
+    * [ ] Update docs
+    * [ ] Add processing to nodes to be able to mark them as experimental.
+  
+  * Find a way to support wildcard URL patterns which would automatically add structured data and make it available to uibuilder flows. Possibly by adding the param data to all output msg's.
+  
+  * Add client IP address to trace messages on connection.
+  
 
 
 ----
