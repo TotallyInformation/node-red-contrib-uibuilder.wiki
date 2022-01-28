@@ -1,5 +1,6 @@
 - [Getting Started](Getting-Started)
 - [Cookbook Index](Cookbook-Index)
+- [[External Templates Catalogue]]
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - VueJS hints, tips and examples
