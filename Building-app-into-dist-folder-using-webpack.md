@@ -121,7 +121,7 @@ if (typeof require != "undefined") {
  require("./index.css")
 }
 ```
-Next check that nothing done so far has prevented the app running at <url>:1800/wptest by refreshing the browser on that page.
+Next check that nothing done so far has prevented the app running at <url>:1880/wptest by refreshing the browser on that page.
 
 Assuming that is ok then, still in the .node-red folder, run
 
