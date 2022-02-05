@@ -1,5 +1,7 @@
 **WARNING: This page is now hopelessly out of date and needs updating. If you know how to use webpack, please consider updating this page.**
 
+----
+
 **Note**: This page has not been updated for uibuilder v2 so may need some tweaking. If you use webpack, please consider updating this page.
 
 ### How to use webpack to bundle a uibuilder app into the dist folder for most efficient operation when page loading).
