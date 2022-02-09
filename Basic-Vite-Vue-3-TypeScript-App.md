@@ -70,35 +70,30 @@ File structure is:
 ## Add libraries
 With npm:
 
-Install uibuilder library
+Install uibuilder
+
 ```shell
 $ npm install node-red-contrib-uibuilder
 ```
+
+_Note: This is better done via Node-RED's palette manager._
+
 Install uibuilder dependency socket.io-client
 ```shell
 $ npm install socket.io-client
 ```
-Install plugin legacy in case your browser doesn't support Navite ESM( This is baseline for vite ). You can skip this if your browser support Native ESM.
+
+_WARNING: Take care to match the client version that uibuilder uses otherwise you may get hard to analyse problems. If you can, avoid installing the client and instead use the existing client that uibuilder has already installed. However, this requires some tweaking of your build._
+
+
+Install plugin legacy in case your browser doesn't support Navite ESM( This is baseline for vite ). You can skip this if your browser support Native ESM (which should be most current browsers).
+
 ```shell
 $ npm install @vitejs/plugin-legacy
 ```
 
-With yarn:
-
-Install uibuilder library
-```shell
-$ yarn add node-red-contrib-uibuilder
-```
-Install uibuilder dependency socket.io-client
-```shell
-$ yarn add socket.io-client
-```
-Install plugin legacy in case your browser doesn't support Navite ESM( This is baseline for vite ). You can skip this if your browser support Native ESM.
-```shell
-$ yarn add @vitejs/plugin-legacy
-```
-
 ## Modify vite.confg.ts
+
 ```typescript
 // vite.config.ts
 import { defineConfig } from 'vite'
@@ -180,7 +175,7 @@ export default {
        app is the result of createApp()
        options is user options passed in. We pass the uibuilder node url here for connection */
 
-    // get nameSpace the same as uibuilder node url. eg: '/vue3-app'
+    // get nameSpace the same as uibuilder node url. eg: '/vue3-app' - only needed for the Vite dev server
     const { nameSpace } = options;
 
 
