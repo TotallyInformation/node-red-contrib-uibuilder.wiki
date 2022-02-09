@@ -15,7 +15,9 @@ The concept of Typescript, Vue 3 plugin, Vue 3 CompositionApi, Vue 3 inject and 
 
 
 ## Create a vite project
+
 Change directory to uibuilder
+
 ```javascript
 // path: node-red setting projects enabled
 pathto/.node-red/projects/project-name/uibuilder/
@@ -23,6 +25,9 @@ pathto/.node-red/projects/project-name/uibuilder/
 // path: node-red setting projects disabled
 pathto/.node-red/uibuilder/
 ```
+
+_Note: Remember that you can also now change the `uibRoot` folder (which defaults to `~/.node-red/uibuilder/` when not using node-red projects) to any accessible folder by making a change to the settings.js file._
+
 Create a vite project
 
 With npm:
