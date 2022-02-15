@@ -2,7 +2,7 @@ Confused? Don't worry, that is my poor writing style not you!
 
 **Update 2022-01-19**: 
 
-**Refer to the [Tech Docs](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/) (also available within Node-RED) for more information and help.**
+**Refer to the [Tech Docs](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/) (also available within Node-RED) for more information and help.** Much of the general information in the WIKI (such as the To Do) is being moved to the tech docs and they are more likely to be up-to-date.
 
 Please note that some of the WIKI content is rather out-of-date. Some of the examples don't get updated unless someone shouts or provides an update (which anyone can do). Also don't forget that the tech docs have been greatly expanded in the last year or so. The live version of them is available [here on GitHub pages](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/) - that may not reflect the version of uibuilder you have installed though. The version that matches your installation is available from within Node-RED. My intent is to move anything in the WIKI that relates specifically to the configuration of uibuilder and using it in flows into the tech docs. Examples of use with different frameworks will stay here on the WIKI. Though some examples may be turned into external templates now that you can use an accessible Git repository as a template.
 
