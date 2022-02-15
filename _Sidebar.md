@@ -17,9 +17,9 @@
   - [Example: Embedded video player using VideoJS](./Using-Video.js-with-uibuilder-and-VueJS)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
   - [Simple Button Acknowledgement Example](./Simple-Button-Acknowledgement-Example) Thanks to [ringmybell](https://github.com/ringmybell)
-  - [Using Vue-Router without a build step](./Using-Vue-Router) Thanks to AFelix
-  - [Vue Canvas Knob Component](./vue-knob-for-uibuilder) Thanks to Klaus Zerbe
-  - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App)
+  - [Using Vue-Router without a build step](./Using-Vue-Router) Thanks to [AFelix](https://github.com/boisei0)
+  - [Vue Canvas Knob Component](./vue-knob-for-uibuilder) Thanks to [Klaus Zerbe](https://github.com/ambotaku)
+  - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App) Thanks to [newonejoe](https://github.com/newonejoe)
 - Examples for other frameworks
   - [Simple Caching Example](./Simple-Caching-Example)
   - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
