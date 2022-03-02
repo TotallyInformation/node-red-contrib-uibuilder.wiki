@@ -1,3 +1,7 @@
+UPDATE 2022: Please make sure that you are using vuex@3 and vue-router@3 - you need to specify the versions because both libraries have changed their defaults to work with VueJS v3 and you will most likely still be working with VueJS v2.
+
+---
+
 Reference [this discussion](https://discourse.nodered.org/t/uibuilder-and-vue-router/19269/6) on the Node-RED Forum.
 
 AFelix provided a detailed example:
