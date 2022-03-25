@@ -39,6 +39,7 @@
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
   - [How to use NGINX as a proxy for Node-RED](./NGINX-&-Proxying-Node-RED)
   - [How to manage packages manually](How-to-manage-packages-manually)
+  - [[How to upload a file from the browser to Node-RED]]
 - Outdated Pages (Historic only)
   - [Structure and types of control messages](./Control-Message-Structure)
   - [[Front-End Library - available properties and methods]]
