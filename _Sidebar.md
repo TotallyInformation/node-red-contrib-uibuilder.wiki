@@ -3,6 +3,7 @@
 - [[External Templates Catalogue]]
 - [In Progress and To Do](To-Do) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
+- [[Awesome uibuilder]] Examples, tutorials, templates and references.
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Really Simple Example (Quote of the Day)](./Simple-example)
