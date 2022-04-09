@@ -1,4 +1,4 @@
-- [Beginners Walkthrough <sup>🔗</sup>](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/walkthrough1) Getting started
+- [Walkthrough <sup>🔗</sup>](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/walkthrough1) Getting started
 - [Creating a web app using uibuilder <sup>🔗</sup>](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/web-app-workflow)
 - [Cookbook Index](Cookbook-Index)
 - [[External Templates Catalogue]]
