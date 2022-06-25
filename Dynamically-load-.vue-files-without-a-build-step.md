@@ -1,5 +1,7 @@
 _See also the WIKI article [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only)) for an alternative approach._
 
+> **NOTE** that http-vue-loader is for VueJS v2 only. For v3, try [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader).
+
 _Note_: If you want to use http-vue-loader locally rather than from a CDN. Install it using uibuilder's library manager and load it using the following statement in your index.html: `<script src="../uibuilder/vendor/http-vue-loader/src/httpVueLoader.js"></script>`.
 
 Many front-end frameworks require you to have a build step (using webpack or similar) in order to put everything together in a way that will work in all browsers. 
