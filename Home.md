@@ -1,5 +1,13 @@
 Confused? Don't worry, that is my poor writing style not you!
 
+**Update 2022-06-25**: 
+
+If you are using VueJS, please take note that the Vue project decided to switch from v2 as the default to v3. This has caused considerable confusion and mayhem since most supporting projects were nowhere near ready for the change. Notably, bootstrap-vue which is in some of the uibuilder examples still only supports Vue v2 as does http-vue-loader ([vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader) is an alternative for the latter). 
+
+My own preferences recently have been to move away from frameworks or at least to choose ones that use modern browser features and standards such as web components. I get too fed up of having to rewrite code every couple of years just because the framework has completely changed.
+
+**PLEASE CHECK WHETHER WIKI ARTICLES ARE STILL VALID FOR CURRENT VERSIONS OF THE FRAMEWORK AND FOR CURRENT UIBUILDER VERSIONS**. Thanks. Also, please feel free to update old WIKI articles and bring them up-to-date.
+
 **Update 2022-01-19**: 
 
 **Refer to the [Tech Docs](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/) (also available within Node-RED) for more information and help.** Much of the general information in the WIKI (such as the To Do) is being moved to the tech docs and they are more likely to be up-to-date.
