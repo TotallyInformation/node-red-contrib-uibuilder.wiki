@@ -1,3 +1,7 @@
-The standard way to manage packages used in front-end code is to use the package manager that is accessible from any uibuilder node in the node-red UI. However, it is sometimes necessary to manually control which packages get installed in the node-red `node_modules`, for example, when running a docker build. In this case, it is possible to manually make already-installed packages available for download by the front-end code.
+The standard way to manage packages used in front-end code is to use the library manager that is accessible from any uibuilder node in the node-red UI. 
 
-In uibuilder's .config folder (typically found at ~/.node-red/uibuilder/.config on a standard install without projects), there are two files `masterPackageList.json` and `packageList.json`. The master list is used when Node-RED starts up to check the installed packages, if it finds that any of the ones in the master list are installed, it will automatically serve them. When it does so, it adds them to the package list. The package list can also be changed manually.
+If you wish to install packages manually, you need to do so into the `uibRoot` folder. Typically `~/.node-red/uibuilder/` (though of course both the Node-RED userDir folder (`~/.node-red`) and the uibRoot folder can be changed.
+
+When installing manually, you need to restart Node-RED for uibuilder to be able to pick up the details.
+
+> Update for uibuilder v5.
