@@ -8,7 +8,8 @@
 - VueJS hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Really Simple Example (Quote of the Day)](./Simple-example)
-  - [Dynamically load .vue files without a build step](./Dynamically-load-.vue-files-without-a-build-step)
+  - [Dynamically load .vue files without a build step (Vue v2)](./Dynamically-load-.vue-files-without-a-build-step)
+  - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
   - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
