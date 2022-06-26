@@ -6,10 +6,10 @@
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [[Awesome uibuilder]] Examples, tutorials, templates and references.
 - VueJS general hints, tips and examples
-  - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
 - VueJS v3 hints, tips and examples
+  - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
   - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App) Thanks to [newonejoe](https://github.com/newonejoe)
 - VueJS v2 hints, tips and examples
   - [Dynamically load .vue files without a build step (Vue v2)](./Dynamically-load-.vue-files-without-a-build-step)
