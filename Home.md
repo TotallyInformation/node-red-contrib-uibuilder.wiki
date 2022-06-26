@@ -1,5 +1,7 @@
 Confused? Don't worry, that is my poor writing style not you!
 
+**The [Tech Docs](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/) (also available within Node-RED) now contain the most up-to-date information on how to configure and use uibuilder. Some of the entries in the WIKI now take you there.** The WIKI is now mostly used to allow people to record how-to entries for specific frameworks or to provide cookbook entries or links to interesting uibuilder-related articles/sites.
+
 **Update 2022-06-25**: 
 
 If you are using VueJS, please take note that the Vue project decided to switch from v2 as the default to v3. This has caused considerable confusion and mayhem since most supporting projects were nowhere near ready for the change. Notably, bootstrap-vue which is in some of the uibuilder examples still only supports Vue v2 as does http-vue-loader ([vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader) is an alternative for the latter). 
