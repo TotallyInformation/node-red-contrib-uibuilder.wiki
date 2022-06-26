@@ -5,12 +5,16 @@
 - [In Progress and To Do <sup>🔗</sup>](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/roadmap) What's coming up for uibuilder?
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [[Awesome uibuilder]] Examples, tutorials, templates and references.
-- VueJS hints, tips and examples
+- VueJS general hints, tips and examples
   - [Getting started with VueJS](./Getting-Started-with-VueJS)
   - [Really Simple Example (Quote of the Day)](./Simple-example)
-  - [Dynamically load .vue files without a build step (Vue v2)](./Dynamically-load-.vue-files-without-a-build-step)
   - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
+  - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
+- VueJS v3 hints, tips and examples
+  - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App) Thanks to [newonejoe](https://github.com/newonejoe)
+- VueJS v2 hints, tips and examples
+  - [Dynamically load .vue files without a build step (Vue v2)](./Dynamically-load-.vue-files-without-a-build-step)
   - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
@@ -18,12 +22,10 @@
   - [Example: debug messages using uibuilder & Vue](./Debug-messages-using-uibuilder)
   - [Example: knob/gauge widget for uibuilder & Vue](./vue-knob-for-uibuilder)
   - [Example: Embedded video player using VideoJS](./Using-Video.js-with-uibuilder-and-VueJS)
-  - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
   - [Simple Button Acknowledgement Example](./Simple-Button-Acknowledgement-Example) Thanks to [ringmybell](https://github.com/ringmybell)
   - [Using Vue-Router without a build step](./Using-Vue-Router) Thanks to [AFelix](https://github.com/boisei0)
   - [Vue Canvas Knob Component](./vue-knob-for-uibuilder) Thanks to [Klaus Zerbe](https://github.com/ambotaku)
-  - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App) Thanks to [newonejoe](https://github.com/newonejoe)
-- Examples for other frameworks
+- Examples for other frameworks (mostly out-of-date)
   - [Simple Caching Example](./Simple-Caching-Example)
   - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
   - [Basic MoonJS app](./Example:-MoonJS)
