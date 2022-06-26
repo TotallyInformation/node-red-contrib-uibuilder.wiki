@@ -1,4 +1,6 @@
-In the WIKI article [Dynamically load .vue files without a build step](./Dynamically-load-.vue-files-without-a-build-step), we show you how to load `.vue` files without needing to build them.
+In the WIKI article [Dynamically load .vue files without a build step](./Dynamically-load-.vue-files-without-a-build-step), we show you how to load `.vue` files without needing to build them (Vue v2 only, for v3, see [this page using ]().
+
+> Note that this approach also works with Vue v3 as well as v2.
 
 In this article, we show you how to use a modern browser to do something similar using HTML `modules`.
 
