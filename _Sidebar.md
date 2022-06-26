@@ -6,8 +6,6 @@
 - [Latest Changes](/TotallyInformation/node-red-contrib-uibuilder/blob/master/CHANGELOG.md)
 - [[Awesome uibuilder]] Examples, tutorials, templates and references.
 - VueJS general hints, tips and examples
-  - [Getting started with VueJS](./Getting-Started-with-VueJS)
-  - [Really Simple Example (Quote of the Day)](./Simple-example)
   - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
@@ -15,6 +13,7 @@
   - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App) Thanks to [newonejoe](https://github.com/newonejoe)
 - VueJS v2 hints, tips and examples
   - [Dynamically load .vue files without a build step (Vue v2)](./Dynamically-load-.vue-files-without-a-build-step)
+  - [Really Simple Example (Quote of the Day)](./Simple-example)
   - [Example charts using Chartkick, Chart.js, Google](./Integrating-Chartkick)
   - [Example Gauge using vue-svg-gauge](./Integrating-vue-svg-gauge)
   - [Example charts using ApexCharts](./Integrating-ApexCharts-with-VueJS)
