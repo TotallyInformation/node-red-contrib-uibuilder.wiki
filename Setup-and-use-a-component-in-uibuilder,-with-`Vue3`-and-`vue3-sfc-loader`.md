@@ -1,6 +1,6 @@
 Many thanks to Fabio Marzocca for this contribution.
 
-This page is the Vue v3 equivalent of using http-vue-loader with Vue v2.
+This page is the Vue v3 equivalent of [using http-vue-loader with Vue v2](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Dynamically-load-.vue-files-without-a-build-step).
 
 ---
 
