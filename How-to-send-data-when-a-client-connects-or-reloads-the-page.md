@@ -1,3 +1,5 @@
+**UPDATE June 2022**: Since uibuilder v5 was released, there is a new node called `uib-cache`. This can be used instead of the workaround shown here. This page may still be useful for reference however. Also note that uibuilder v5.1 will contain the source page reference when a client connects along with a stable client ID. These can be used to help ensure that only the correct cache data is sent to the correct client.
+
 ## The Issue
 Because of the partial disconnect with web apps between the front- and back-ends, it can be difficult to ensure that a new client browser - or one that simply forces a reload of the page - immediately receives data over the websocket channel.
 
