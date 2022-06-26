@@ -1,3 +1,7 @@
+Please see the updated article in the [Tech Docs](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/uib-security-nginx).
+
+---
+
 This article assumes the use of Debian Buster (10). It should probably also work on Rasbian Buster. It also assumes that you already have Node-RED installed and working (and therefore Node.js) and a working uibuilder node.
 
 > **WARNING** This configuration guide does **NOT** cover **SECURITY** of your server. Do not expose a server to the Internet without having a properly configured firewall and until you have hardened the OS configuration of your server.
