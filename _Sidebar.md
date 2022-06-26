@@ -13,13 +13,13 @@
   - [Cache without a helper node](Cache-and-Replay-Messages-without-using-node-red-contrib-infocache)
   - [Use webpack to optimise front-end libraries and code](Building-app-into-dist-folder-using-webpack)
   - [How to contribute & coding standards](How-to-Contribute-and-Coding-Standards)
-  - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
   - [How to use NGINX as a proxy for Node-RED](./NGINX-&-Proxying-Node-RED)
   - [How to manage packages manually](How-to-manage-packages-manually)
   - [[How to upload a file from the browser to Node-RED]]
 
 - VueJS general hints, tips and examples
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
+  - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
 
 - VueJS v3 hints, tips and examples
