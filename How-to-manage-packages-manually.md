@@ -4,4 +4,4 @@ If you wish to install packages manually, you need to do so into the `uibRoot` f
 
 When installing manually, you need to restart Node-RED for uibuilder to be able to pick up the details.
 
-> Update for uibuilder v5.
+> Updated for uibuilder v5.
