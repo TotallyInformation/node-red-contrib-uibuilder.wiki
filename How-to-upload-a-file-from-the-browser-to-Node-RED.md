@@ -2,11 +2,11 @@ If you want to use uibuilder/Node-RED to upload a file from a client device to t
 
 ## 1. Create an inbound endpoint in Node-RED
 
-Currently (as at uibuilder v4), there is no direct method to upload to Node-RED from the browser via uibuilder.
+Currently (as at uibuilder v5), there is no direct method to upload to Node-RED from the browser via uibuilder.
 
 Instead add a http-in and http-out connected pair of nodes to a flow. Make the http-in node use the POST method. Also change the settings for that node to allow file uploads.
 
-The output of the http-in node must go both to an http-out (which returns a success or fail http code) and to a set of node(s) to handle the incoming form data.
+The output of the http-in node must go _both_ to an http-out (which returns a success or fail http code) and to a set of node(s) to handle the incoming form data.
 
 See the example flow at the end of the page.
 
