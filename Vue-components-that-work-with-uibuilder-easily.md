@@ -9,3 +9,4 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 * [vue-cal](https://antoniandre.github.io/vue-cal/) - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3).
 * [vue-canvas-knob](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/vue-knob-for-uibuilder) - gauge/knob.
 * [Embedded video player](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-Video.js-with-uibuilder-and-VueJS) - not really a Vue component but it works anyway.
+* [Primevue](https://www.primefaces.org/primevue/) - a UI framework for Vue. The IIFE (script tag) version of the libraries work without a build step. Seems to delight in making you separately load all of the components and CSS files. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/5)
