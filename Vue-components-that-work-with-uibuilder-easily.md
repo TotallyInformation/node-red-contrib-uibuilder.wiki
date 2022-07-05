@@ -6,4 +6,4 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 
 * [bootstrap-vue](https://bootstrap-vue.org/) - an early inclusion with uibuilder itself because it works without any build-step needed and provides a great baseline for visuals and a large number of useful components. Only works with Vue v2 (as at July 2022).
 * [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step.
-* [vue-cal](https://antoniandre.github.io/vue-cal/] - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3)
+* [vue-cal](https://antoniandre.github.io/vue-cal/) - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3)
