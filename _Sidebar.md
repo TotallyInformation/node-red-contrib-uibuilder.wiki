@@ -50,9 +50,6 @@
   - [Basic ReactJS app](./Example:-ReactJS)
 
 - Outdated Pages (Historic only)
-  - [Structure and types of control messages](./Control-Message-Structure)
-  - [[Front-End Library - available properties and methods]]
-  - [Security Design v2 proposal](Security-Design-v2) & the original [Security Design proposal](Security-Design)
   - v1 Examples (these need updating to uibuilder v2/v3/v4/v5)
     - [Basic Riot app](./Example:-RiotJS)
     - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
