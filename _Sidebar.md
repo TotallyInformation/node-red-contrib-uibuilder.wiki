@@ -21,6 +21,7 @@
   - [Load Vue components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
+  - [Components that work](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-components-that-work-with-uibuilder-easily)
 
 - VueJS v3 hints, tips and examples
   - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
