@@ -8,8 +8,14 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 * [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step.
 * [vue-cal](https://antoniandre.github.io/vue-cal/) - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3).
 * [vue-canvas-knob](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/vue-knob-for-uibuilder) - gauge/knob.
-* [Embedded video player](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-Video.js-with-uibuilder-and-VueJS) - not really a Vue component but it works anyway.
 * [Primevue](https://www.primefaces.org/primevue/) - a UI framework for Vue. The IIFE (script tag) version of the libraries work without a build step. Seems to delight in making you separately load all of the components and CSS files. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/5)
 * [vgauge](https://github.com/amroessam/vgauge) - a Vue wrapper around [GaugeJS](https://github.com/bernii/gauge.js/). Can be used without a build step by including via script tag. [Thread](https://discourse.nodered.org/t/uibuilder-include-component/57884/10).
 * [vue-chartkick](https://chartkick.com/vue) - supports chart.js, Google charts and Highcharts. Can be included via a script tag.
 * [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. Can be included via a script tag.
+
+## JavaScript Libraries
+
+Not VueJS components but instead are plain JavaScript libraries that work with VueJS, Node-RED and uibuilder.
+
+* [PrismJS](https://prismjs.com/) - lightweight, extensible syntax highlighter. [Thread](https://discourse.nodered.org/t/uibuilder-how-to-add-and-use-prism-with-uibuilder/57626/7?u=totallyinformation) (shows how to get it working).
+* [video.js](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-Video.js-with-uibuilder-and-VueJS) - Embedded video player.
