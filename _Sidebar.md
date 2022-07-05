@@ -57,7 +57,3 @@
     - [Basic Riot app](./Example:-RiotJS)
     - [Slightly extended Riot app](Basic-uibuilder-RIOT-example-displaying-values,-switch-and-select-box)
     - [Umbrella JS and Picnic CSS](./Example-Umbrella-JS-and-Picnic-CSS)
-  - v2 Changes
-    - [v2 URI Paths](V2-URI-Paths)
-    - [v2 Breaking Changes](v2-Breaking-Changes)
-
