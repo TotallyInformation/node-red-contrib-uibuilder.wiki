@@ -6,6 +6,7 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 
 * [bootstrap-vue](https://bootstrap-vue.org/) - an early inclusion with uibuilder itself because it works without any build-step needed and provides a great baseline for visuals and a large number of useful components. Only works with Vue v2 (as at July 2022).
 * [vuex](https://vuex.vuejs.org/) - store/state management for VueJS. [Thread](https://discourse.nodered.org/t/need-help-with-uibuilder-vuex-and-map-helpers/52445). NOTE: Now in the process of being replaced by [Pinia](https://pinia.vuejs.org/) which works with both Vue v2 and v3.
+* [Vue Router](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-Vue-Router) - Single-page app "page" routing.
 * [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step.
 * [vue-cal](https://antoniandre.github.io/vue-cal/) - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3).
 * [vue-canvas-knob](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/vue-knob-for-uibuilder) - gauge/knob.
