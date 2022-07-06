@@ -15,7 +15,8 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 * [vue-chartkick](https://chartkick.com/vue) - supports chart.js, Google charts and Highcharts. Can be included via a script tag.
 * [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. Can be included via a script tag.
 * [vue-bottom-navigation](https://github.com/unborn-andy/uib-template-bottom-navigation) - Out of the box, this component was not very friendly. However, uibuilder friend [unborn-andy](https://github.com/unborn-andy) wrote up the process. Thanks Andy. [Thread](https://discourse.nodered.org/t/uibuilder-and-vue-bottom-navigation/57822).
-* [vue-http-loader
+* [http-vue-loader](https://github.com/FranckFreiburger/http-vue-loader) - Load .vue files directly. Vue v2 only. [Example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Dynamically-load-.vue-files-without-a-build-step).
+* [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). Load .vue files directly. Vue v2 & v3. [Example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader).
 
 ## JavaScript Libraries
 
