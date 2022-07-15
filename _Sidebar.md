@@ -25,6 +25,7 @@
 
 - VueJS v3 hints, tips and examples
   - [Highcharts and Quasar (no build) example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build))
+  - [ECharts and Quasar (no build) example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Apache-ECharts-(no-build))
   - [Dynamically load .vue files without a build step (Vue v3)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader)
   - [Basic Vite Vue 3 TypeScript App](./Basic-Vite-Vue-3-TypeScript-App) Thanks to [newonejoe](https://github.com/newonejoe)
 
