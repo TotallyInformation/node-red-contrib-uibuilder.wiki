@@ -7,7 +7,7 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 * [bootstrap-vue](https://bootstrap-vue.org/) - an early inclusion with uibuilder itself because it works without any build-step needed and provides a great baseline for visuals and a large number of useful components. Only works with Vue v2 (as at July 2022).
 * [vuex](https://vuex.vuejs.org/) - store/state management for VueJS. [Thread](https://discourse.nodered.org/t/need-help-with-uibuilder-vuex-and-map-helpers/52445). NOTE: Now in the process of being replaced by [Pinia](https://pinia.vuejs.org/) which works with both Vue v2 and v3.
 * [Vue Router](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-Vue-Router) - Single-page app "page" routing. [Vue3 Example](https://flows.nodered.org/flow/f930d699a09ed0ab52a2157570db5d71).
-* [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step. [Example)[https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build)]
+* [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step. [Example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build))
 * [vue-cal](https://antoniandre.github.io/vue-cal/) - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3).
 * [vue-canvas-knob](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/vue-knob-for-uibuilder) - gauge/knob.
 * [Primevue](https://www.primefaces.org/primevue/) - a UI framework for Vue. The IIFE (script tag) version of the libraries work without a build step. Seems to delight in making you separately load all of the components and CSS files. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/5)
@@ -18,7 +18,7 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 
 ### Charting
 
-* [vue-highcharts](https://github.com/highcharts/highcharts-vue) Official VueJS support from Highcharts. Works with Vue v2 & v3. While not well documented, can be used just by loading via a script link (no build needed). [Vue v2 example](https://jsfiddle.net/BlackLabel/ukc2kqnb/), [v3 example)[https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build)].
+* [vue-highcharts](https://github.com/highcharts/highcharts-vue) Official VueJS support from Highcharts. Works with Vue v2 & v3. While not well documented, can be used just by loading via a script link (no build needed). [Vue v2 example](https://jsfiddle.net/BlackLabel/ukc2kqnb/), [v3 example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build)).
 * [vue-chartkick](https://chartkick.com/vue) - supports chart.js, Google charts and Highcharts. Can be included via a script tag.
 * [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. Can be included via a script tag.
 
