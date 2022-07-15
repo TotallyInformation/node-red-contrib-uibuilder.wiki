@@ -7,16 +7,21 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 * [bootstrap-vue](https://bootstrap-vue.org/) - an early inclusion with uibuilder itself because it works without any build-step needed and provides a great baseline for visuals and a large number of useful components. Only works with Vue v2 (as at July 2022).
 * [vuex](https://vuex.vuejs.org/) - store/state management for VueJS. [Thread](https://discourse.nodered.org/t/need-help-with-uibuilder-vuex-and-map-helpers/52445). NOTE: Now in the process of being replaced by [Pinia](https://pinia.vuejs.org/) which works with both Vue v2 and v3.
 * [Vue Router](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Using-Vue-Router) - Single-page app "page" routing. [Vue3 Example](https://flows.nodered.org/flow/f930d699a09ed0ab52a2157570db5d71).
-* [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step.
+* [Quasar](https://quasar.dev/start/umd) - comprehensive Vue v3 framework that follows Google Material Design. The UMD variant works without a build-step. [Example)[https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build)]
 * [vue-cal](https://antoniandre.github.io/vue-cal/) - calendar component. Works with build step or script link. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/3).
 * [vue-canvas-knob](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/vue-knob-for-uibuilder) - gauge/knob.
 * [Primevue](https://www.primefaces.org/primevue/) - a UI framework for Vue. The IIFE (script tag) version of the libraries work without a build step. Seems to delight in making you separately load all of the components and CSS files. [Thread](https://discourse.nodered.org/t/nubie-using-components-in-uibuilder/63234/5)
 * [vgauge](https://github.com/amroessam/vgauge) - a Vue wrapper around [GaugeJS](https://github.com/bernii/gauge.js/). Can be used without a build step by including via script tag. [Thread](https://discourse.nodered.org/t/uibuilder-include-component/57884/10).
-* [vue-chartkick](https://chartkick.com/vue) - supports chart.js, Google charts and Highcharts. Can be included via a script tag.
-* [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. Can be included via a script tag.
 * [vue-bottom-navigation](https://github.com/unborn-andy/uib-template-bottom-navigation) - Out of the box, this component was not very friendly. However, uibuilder friend [unborn-andy](https://github.com/unborn-andy) wrote up the process. Thanks Andy. [Thread](https://discourse.nodered.org/t/uibuilder-and-vue-bottom-navigation/57822).
 * [http-vue-loader](https://github.com/FranckFreiburger/http-vue-loader) - Load .vue files directly. Vue v2 only. [Example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Dynamically-load-.vue-files-without-a-build-step).
 * [vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader). Load .vue files directly. Vue v2 & v3. [Example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Setup-and-use-a-component-in-uibuilder-with-Vue3-and-vue3-sfc-loader).
+
+### Charting
+
+* [vue-highcharts](https://github.com/highcharts/highcharts-vue) Official VueJS support from Highcharts. Works with Vue v2 & v3. While not well documented, can be used just by loading via a script link (no build needed). [Vue v2 example](https://jsfiddle.net/BlackLabel/ukc2kqnb/), [v3 example)[https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build)].
+* [vue-chartkick](https://chartkick.com/vue) - supports chart.js, Google charts and Highcharts. Can be included via a script tag.
+* [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. Can be included via a script tag.
+
 
 ## JavaScript Libraries
 
