@@ -21,7 +21,7 @@ PLEASE feel free to contribute to this page directly. The only rules are to foll
 * [vue-highcharts](https://github.com/highcharts/highcharts-vue) Official VueJS support from Highcharts. WARNING: Not free for commercial use. Works with Vue v2 & v3. While not well documented, can be used just by loading via a script link (no build needed). [Vue v2 example](https://jsfiddle.net/BlackLabel/ukc2kqnb/), [v3 example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Highcharts-(no-build)).
 * [Apache ECharts](https://github.com/ecomfe/vue-echarts) - Official VueJS support. Works with Vue v2 & v3. Note that you have to set the height of the containing `div` and possibly the background colour too. [37 chart types](https://echarts.apache.org/examples/en/index.html) as at July 2022. [v3 example](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-v3-Apache-ECharts-(no-build))
 * [vue-chartkick](https://chartkick.com/vue) - supports chart.js, Google charts and Highcharts. Can be included via a script tag.
-* [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. ~~Can be included via a script tag~~ May no longer be the case, there are no instructions to do so any more.
+* [vue-chartjs](https://vue-chartjs.org/) - a wrapper just for chart.js. ~~Can be included via a script tag~~ May no longer be the case, there are no instructions to do so any more. Urgh - setting the chart canvas background colour for ChartJS is horrid!
 
 
 ## JavaScript Libraries
