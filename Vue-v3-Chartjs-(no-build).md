@@ -139,6 +139,10 @@ const app = Vue.createApp({
 })
 
 app.use(Quasar, { config: {} })
-app.mount('#my-app')```
-<img width="638" alt="Schermata 2022-07-16 alle 11 31 07" src="https://user-images.githubusercontent.com/8530030/179349801-7efd6d41-ce87-48c9-88bf-6971b1b04372.png">
+app.mount('#my-app')
+```
+<img width="638" alt="Schermata 2022-07-16 alle 11 31 07" src="https://user-images.githubusercontent.com/8530030/179350711-b2df9dea-ce12-4b49-91e6-2d094942d133.png">
+
+
+
 
