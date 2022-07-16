@@ -4,7 +4,7 @@ This page is the Vue v3 equivalent of [using http-vue-loader with Vue v2](https:
 
 ---
 
-Setup and use a component in uibuilder, with `Vue3` and `vue3-sfc-loader`.  I'd rather not to mess up things in your wiki (do not suggest to load the library in Library Manager, but use the CDN instead).
+Setup and use a component in uibuilder, with `Vue3` and `vue3-sfc-loader`.  
 
 index.html
 ```
