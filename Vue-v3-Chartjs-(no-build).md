@@ -2,7 +2,7 @@ This is an example of using [Chartjs](https://www.chartjs.org/) with Node-Red, u
 
 Note that it uses the IIFE version of the uibuilder front-end library from uibuilder v5.1.1+.
 
-The function `loadChartData()` shows how to correctly feed data into the chart and how to update it when a new data arrives.
+The function `loadChartData()` shows how to correctly feed data into the chart, while `updateChartData()` provides to update it when a new data arrives.
 
 
 ## `index.html`
@@ -117,10 +117,21 @@ const app = Vue.createApp({
                 historyChartjs.data.datasets[1].data.push(Math.random() * 201)
             })
             historyChartjs.update()
-        }
+        },
+
+        updateChartData: function (obj) {
+            historyChartjs.data.labels.push(obj.x);
+            historyChartjs.data.datasets[0].data.push(obj.y)
+            /* random dataset */
+            historyChartjs.data.datasets[1].data.push(Math.random() * 201)
+            historyChartjs.update();
+        },
     },
 
     mounted: function () {
+        uibuilder.onChange('msg', (msg) => {
+            if (msg.topic === 'chart/newdata') { this.updateChartData(msg.payload) } //a new chart value has arrived. Update it
+        })
         window.historyChartjs = new Chart(document.getElementById("uibChart"), configLine);
         this.loadChartData(this.myChartData);
     }
@@ -128,7 +139,6 @@ const app = Vue.createApp({
 })
 
 app.use(Quasar, { config: {} })
-app.mount('#my-app')
-```
+app.mount('#my-app')```
 <img width="638" alt="Schermata 2022-07-16 alle 11 31 07" src="https://user-images.githubusercontent.com/8530030/179349801-7efd6d41-ce87-48c9-88bf-6971b1b04372.png">
 
