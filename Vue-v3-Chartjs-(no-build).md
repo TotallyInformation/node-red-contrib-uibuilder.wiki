@@ -136,12 +136,6 @@ const app = Vue.createApp({
         })
         window.historyChartjs = new Chart(document.getElementById("uibChart"), configLine);
         this.loadChartData(myChartData);
-        document.addEventListener('uibuilder:socket:disconnected', function (evt) {
-            console.log('>> EVENT uibuilder:socket:disconnected >>', evt.detail)
-        })
-        document.addEventListener('uibuilder:socket:connected', function (evt) {
-            console.log('>> EVENT uibuilder:socket:connected >>', evt.detail)
-        })
     }
 
 })
