@@ -1,3 +1,18 @@
+UPDATE 2022-10-15 - The example below only updates the Pie chart. If you want to update a more complex chart such as bar or line, the ApexChart series data is more complex than VueJS recalculate options can deal with. The reasons are explained here: https://v2.vuejs.org/v2/guide/reactivity.html#For-Arrays. To get round that, either force VueJS to update or replace the whole series:
+
+```
+        uibuilder.onChange('msg', function (newVal) {
+            if ( typeof newVal.payload === 'number' ){
+                const data = vueApp.dseries[0].data
+                data.push(newVal.payload)
+                data.shift()
+                vueApp.dseries = [{ data: data }]
+            }
+        })
+```
+
+
+
 UPDATE 2021-03-01 - I've had reports that ApexCharts doesn't work with Android Chrome or Android Firefox.
 
 ---
