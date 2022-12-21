@@ -1,6 +1,12 @@
 # Example: ReactJS
 This is a quick introduction on how you can use Node-red, uibuilder and react all together.
 
+> NOTE 2022-12-21:
+> 
+> Please see both the updated version of this at [github.com/gaillarddamien/uibuilder-react-example](https://github.com/gaillarddamien/uibuilder-react-example) AND also the issues raised on [Issue #2 on that repo](https://github.com/gaillarddamien/uibuilder-react-example/issues/2) (unless the repo has been updated).
+> 
+> Also see the [ReactJS example with no build step required](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Example:-REACTJS-with-No-Build-Step) on this WIKI.
+
 ## Installation & Configuration
 
 NB: I will assume that you are using Linux and have installed Node-RED in the default way (globally). I also assume that your `<userDir>` folder is in the default location (`~/.node-red`) and that you are **not** using projects. Adjust the example paths if some of that isn't true.
