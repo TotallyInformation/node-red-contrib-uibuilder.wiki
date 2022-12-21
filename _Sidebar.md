@@ -51,6 +51,7 @@
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
   - [Basic ReactJS app](./Example:-ReactJS)
+  - [ReactJS with no build](./Example:-REACTJS-with-No-Build-Step) - updated for uibuilder v5/6
 
 - Outdated Pages (Historic only)
   - v1 Examples (these need updating to uibuilder v2/v3/v4/v5)
