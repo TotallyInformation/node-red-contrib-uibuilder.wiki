@@ -106,7 +106,7 @@ import React, {Component} from 'react';
 //import ReactDOM from 'react-dom';
 //import { findDOMNode } from 'react-dom';
 
-import uibuilder from 'node-red-contrib-uibuilder/front-end/src/uibuilderfe'
+import uibuilder from 'node-red-contrib-uibuilder/front-end/uibuilderfe'
 
 class UserData extends Component {
     constructor(props) {
