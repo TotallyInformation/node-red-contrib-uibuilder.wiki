@@ -18,8 +18,8 @@ cd ~/.node-red/uibuilder
 # create a new react app, using the default template (see https://github.com/facebook/create-react-app for details)
 npx create-react-app react_ui
 cd react_ui
-# install node-red-contrib-uibuilder as a local/relative dependency
-npm install ../../node_modules/node-red-contrib-uibuilder --save
+# install node-red-contrib-uibuilder as a local/relative dev dependency
+npm install ../../node_modules/node-red-contrib-uibuilder --save-dev
 ```
 
 ### `~/.node-red/uibuilder/react_ui/.env`
