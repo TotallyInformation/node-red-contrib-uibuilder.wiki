@@ -14,3 +14,5 @@ When contributing code, please use the following coding standards:
 * Indents must be 4 spaces
 * Strings must be single quoted not double
 * Semi-colons should not be used unless absolutely necessary (see [here](https://mislav.net/2010/05/semicolons/) for guide)
+
+Better still, please see the various `.eslint.js` files in the repo, they continue to be updated to provide the best linting available for the different back- and front-end code.
