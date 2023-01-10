@@ -1,3 +1,5 @@
+**Update 2023-01-10**: uib-cache went live with uibuilder v5 as expected and has been improved since then. Caching leverages Node-RED's native context storage and so can be persistent across restarts if desired. Some of the other uibuilder nodes can also now use the same caching capabilities. uib-cache will continue to improve and so it strongly recommended that you use it rather than creating your own scheme.
+
 **Update 2022-01-19**: When v5 goes live, a new node `uib-cache` will be available which could be used instead of a function node.
 
 ---
