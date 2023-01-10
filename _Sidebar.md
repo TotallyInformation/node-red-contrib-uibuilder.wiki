@@ -18,7 +18,7 @@
   - [[How to upload a file from the browser to Node-RED]]
 
 - VueJS general hints, tips and examples
-  - [Load Vue (v2 or v3) components without a build step (modern browsers only)](./Load-Vue-components-without-a-build-step-(modern-browsers-only))
+  - [Load Vue (v2 or v3) components without a build step (modern browsers only)](./Load-Vue-(v2-or-v3)-components-without-a-build-step-(modern-browsers-only))
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
   - [[Awesome VueJS]] - Tips, info & libraries for working with Vue
   - [Components that work](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki/Vue-components-that-work-with-uibuilder-easily)
