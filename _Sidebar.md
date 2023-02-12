@@ -17,6 +17,9 @@
   - [How to manage packages manually](How-to-manage-packages-manually)
   - [[How to upload a file from the browser to Node-RED]]
 
+- Vanilla HTML/JavaScript examples
+  - [Smart gauges using the canvas-gauges library]()
+
 - VueJS general hints, tips and examples
   - [Load Vue (v2 or v3) components without a build step (modern browsers only)](./Load-Vue-(v2-or-v3)-components-without-a-build-step-(modern-browsers-only))
   - [How to use webpack with VueJS (or other frameworks)](Using-VueJS-with-Webpack)
