@@ -1,5 +1,7 @@
 The [canvas-gauges library](https://canvas-gauges.com/) allows you to create a nice-looking gauge (dial or linear) using vanilla HTML and JavaScript. Here is an example.
 
+**UPDATE**: Please also see [this Node-RED Forum thread](https://discourse.nodered.org/t/i-am-unable-to-make-responsive-gauge-or-ui-template/75014/17?u=totallyinformation) for extended versions of this along with a low-code method and a more complete coded method that automatically creates the gauges for you. 🧙‍♂️
+
 Add a uibuilder node by importing from the Node-RED examples - the "blank" example is fine. Change the inject node, add a topic and change the payload to be a JSONata expression field containing `$formatInteger($random() * 100, "0")` so that you get a new random number each time you press the input button. Set it to auto-repeat if you prefer.
 
 Once the uibuilder node has been given a url and deployed, you can now edit your front-end code like so:
