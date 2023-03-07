@@ -47,14 +47,16 @@
   - [Using Vue-Router without a build step](./Using-Vue-Router) Thanks to [AFelix](https://github.com/boisei0)
   - [Vue Canvas Knob Component](./vue-knob-for-uibuilder) Thanks to [Klaus Zerbe](https://github.com/ambotaku)
 
-- Examples for other frameworks (mostly out-of-date)
+- Examples for other frameworks (check version before trying)
+  - [Basic jQuery example](./Example:-JQuery) - Updated for uibuilder v6.1
+  - [ReactJS with no build](./Example:-REACTJS-with-No-Build-Step) - updated for uibuilder v5/6
+
+- Examples for other frameworks (may not work, out-of-date)  
   - [Simple Caching Example](./Simple-Caching-Example)
-  - [Basic JQuery app](./Example:-JQuery) - Uses the built-in JQuery and Normalize.CSS libraries
   - [Basic MoonJS app](./Example:-MoonJS)
   - [Slightly extended MoonJS example](./Example,-MoonJS-with-Mini.CSS)
   - [Example Show MQTT device info using Moon with caching](Example-Show-MQTT-device-info-using-Moon-with-caching)
   - [Basic ReactJS app](./Example:-ReactJS)
-  - [ReactJS with no build](./Example:-REACTJS-with-No-Build-Step) - updated for uibuilder v5/6
 
 - Outdated Pages (Historic only)
   - v1 Examples (these need updating to uibuilder v2/v3/v4/v5)
