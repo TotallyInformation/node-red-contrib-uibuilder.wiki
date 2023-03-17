@@ -1,5 +1,7 @@
 # Basic Vite Vue3 Typescript App
 
+> Editors note: Please remember that if you are using Vite's live dev server to run your uibuilder app, you will need to give the uibuilder client a hint as to the correct Socket.IO namespace. This is done by including the namespace in a `start` function early in your custom code. For example, if your uibuilder url is `aa` and you are testing locally, `uibuilder.start({ioNamespace:'http://localhost:1880/aa'})`. You can and should remove this when running normally.
+
 In this article, a app would build with the combination of `Vite` + `Vue 3` + `TypeScript` + `Uibuilder`. 
 
 The concept of Typescript, Vue 3 plugin, Vue 3 CompositionApi, Vue 3 inject and provide would be touched. 
