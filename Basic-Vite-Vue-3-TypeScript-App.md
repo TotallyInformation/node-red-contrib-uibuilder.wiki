@@ -1,6 +1,8 @@
 # Basic Vite Vue3 Typescript App
 
 > Editors note: Please remember that if you are using Vite's live dev server to run your uibuilder app, you will need to give the uibuilder client a hint as to the correct Socket.IO namespace. This is done by including the namespace in a `start` function early in your custom code. For example, if your uibuilder url is `aa` and you are testing locally, `uibuilder.start({ioNamespace:'http://localhost:1880/aa'})`. You can and should remove this when running normally.
+>
+> See the [documentation](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/front-end-builds?id=using-a-build-development-server) for details.
 
 In this article, a app would build with the combination of `Vite` + `Vue 3` + `TypeScript` + `Uibuilder`. 
 
