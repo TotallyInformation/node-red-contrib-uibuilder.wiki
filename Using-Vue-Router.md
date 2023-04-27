@@ -1,3 +1,5 @@
+UPDATE 2023: The below uses the old client - this still works but you will miss out on the new features. Also, take note that if you are using Vue v2 as in this example, you have to use vue-router v3 - yes, you can't make this stuff up! The vue-router documentation doesn't tell you how to install the correct version.
+
 UPDATE 2022: Please make sure that you are using vuex@2 and vue-router@2 - you need to specify the versions because both libraries have changed their defaults to work with VueJS v3 and you will most likely still be working with VueJS v2.
 
 ---
