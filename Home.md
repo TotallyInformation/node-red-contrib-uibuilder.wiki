@@ -1,3 +1,7 @@
+> [!WARNING]
+> 
+> **PLEASE CHECK WHETHER WIKI ARTICLES ARE STILL VALID FOR CURRENT VERSIONS OF THE FRAMEWORK AND FOR CURRENT UIBUILDER VERSIONS**. Thanks. Also, please feel free to update old WIKI articles and bring them up-to-date.
+
 Confused? Don't worry, that is my poor writing style not you!
 
 **The [uibuilder Documentation](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/) (also available within Node-RED) now contains the most up-to-date information on how to configure and use uibuilder. Some of the entries in the WIKI now take you there.** The WIKI is now mostly used to allow people to record how-to entries for specific frameworks or to provide cookbook entries or links to interesting uibuilder-related articles/sites.
@@ -9,8 +13,6 @@ Don't forget to check the example flows included when you install uibuilder. The
 If you are using VueJS, please take note that the Vue project decided to switch from v2 as the default to v3. This has caused considerable confusion and mayhem since most supporting projects were nowhere near ready for the change. Notably, bootstrap-vue which is in some of the uibuilder examples still only supports Vue v2 as does http-vue-loader ([vue3-sfc-loader](https://github.com/FranckFreiburger/vue3-sfc-loader) is an alternative for the latter). 
 
 My own preferences recently have been to move away from frameworks or at least to choose ones that use modern browser features and standards such as web components. I get too fed up of having to rewrite code every couple of years just because the framework has completely changed.
-
-**PLEASE CHECK WHETHER WIKI ARTICLES ARE STILL VALID FOR CURRENT VERSIONS OF THE FRAMEWORK AND FOR CURRENT UIBUILDER VERSIONS**. Thanks. Also, please feel free to update old WIKI articles and bring them up-to-date.
 
 **Update 2022-01-19**: 
 
