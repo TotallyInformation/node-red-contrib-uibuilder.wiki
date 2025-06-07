@@ -1,3 +1,5 @@
+UPDATE 2025-06-07 - Please note the age of this example. It should still work however, you will need to make sure you are using locally installed (via the UIBUILDER Library Manager) `vue@v2` (not the default v3), and `bootstrap-vue`.
+
 UPDATE 2022-12-21 - Updated the code to use the latest uibuilder v6 FE library. Also added a Line chart with expanding data and updated both the Line and Bar chart to update correctly. Noting that ApexChart uses far too complex a data object in many cases and this does not play nicely with VueJS. This means having to jump through hoops to get the chart to update dynamically. Also, while the ApexChart examples on their website _look_ comprehensive - they have far too many missing pieces that make learning much too hard for beginners.
 
 UPDATE 2021-03-01 - I've had reports that ApexCharts doesn't work with Android Chrome or Android Firefox. But I've no idea how true that is.
