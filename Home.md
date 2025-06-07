@@ -1,6 +1,6 @@
 > [!WARNING]
 > 
-> **PLEASE CHECK WHETHER WIKI ARTICLES ARE STILL VALID FOR CURRENT VERSIONS OF UIBUILDER and any front-end frameworks referenced**. Thanks.
+> **PLEASE CHECK WHETHER WIKI ARTICLES ARE STILL VALID FOR CURRENT VERSIONS OF UIBUILDER AND ANY FRONT-END FRAMEWORKS REFERENCED**. Thanks.
 >
 > Also, please feel free to update old WIKI articles and bring them up-to-date.
 
