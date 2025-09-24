@@ -1,7 +1,7 @@
 Use this page to keep a central record of publicly accessible external uibuilder templates for people to use.
 
-* [TotallyInformation/uib-template-test](https://github.com/TotallyInformation/uib-template-test) - An example test external template for node-red-contrib-uibuilder. Please use as a base for creating other external templates.
-* [TotallyInformation/uib-template-svelte-simple](https://github.com/TotallyInformation/uib-template-svelte-simple) - A simplistic template for using Svelte (with a build step).
+* Use [this GitHub search link](https://github.com/TotallyInformation?tab=repositories&q=uib-) to view Totally Information's standard and test external templates.
+
 * [donpedro/svelte-uibuilder](https://github.com/donpedro/svelte-uibuilder) - Based on [svelte-basic](https://github.com/TotallyInformation/node-red-contrib-uibuilder/tree/v6.0.0/templates/svelte-basic). "_The goal was to use the latest version of svelte and all of the current best practices and tooling. Everything looks great, except unfortunately I couldn't get Vite's dev mode to play nice with the Node-RED/uibuilder server; it won't auto-reload the browser in that scenario. It does automatically rebuild when changes are made, you just have to then reload the browser_". (See [discussion](https://github.com/TotallyInformation/node-red-contrib-uibuilder/discussions/183)).
 
 Please see [Creating Templates](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/creating-templates) in the tech docs for help on creating new templates. Please feel free to add your template repo link to the list above or let me know about it and I can add it for you.
